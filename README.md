@@ -18,7 +18,7 @@ See everything: `npm install && npm run dev`, then `/` for Vue and `/react.html`
 ## Set up a Vue app
 
 ```bash
-npm install https://codeload.github.com/askmeidentitycorp/arythmatic-ui/tar.gz/refs/tags/v0.1.0
+npm install https://codeload.github.com/askmeidentitycorp/arythmatic-ui/tar.gz/refs/tags/v0.1.1
 ```
 
 ```ts

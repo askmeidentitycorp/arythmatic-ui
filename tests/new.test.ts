@@ -1,5 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { Editor } from '@tiptap/core'
+import { readFileSync } from 'node:fs'
 import { afterEach, expect, it, vi } from 'vitest'
 import { DistBar, distParts, EntityCard, percent } from '../src'
 import { chartOption, type ChartProps } from '../src/chartOption'
@@ -79,4 +80,9 @@ it('RichTextEditor takes a new value without reporting it back', async () => {
   await fields.setValue('name')
   expect(w.emitted('update:modelValue')!.at(-1)![0]).toContain('{{name}}')
   vi.restoreAllMocks()
+})
+
+it("the frame's styles don't reach the page inside it", () => {
+  const css = readFileSync('src/css/components.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  expect(css.match(/\.ary-shell[\w.:()-]* +[.:][^,{]*/g)).toBeNull()
 })

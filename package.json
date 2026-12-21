@@ -1,6 +1,6 @@
 {
   "name": "@arythmatic/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Arythmatic's shared look: theme tokens and fonts for any app, and matching Vue 3 (Ant Design Vue) and React components.",
   "private": true,
   "license": "UNLICENSED",

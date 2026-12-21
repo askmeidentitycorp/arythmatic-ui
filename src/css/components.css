@@ -150,7 +150,8 @@ a.ary-person__name:hover { color: var(--primary-ink); }
 .ary-logo-box { display: block; height: 100%; }
 .ary-logo { display: block; height: 100%; width: auto; flex: none; }
 
-/* ---- AppShell ---- */
+/* ---- AppShell ----
+   Always through .sidebar or .mobile-bar: the page sits inside .ary-shell too, and may have its own .item or .group. */
 .ary-shell { --side-w: 236px; display: flex; min-height: 100vh; }
 .ary-shell.collapsed { --side-w: 76px; }
 .ary-shell > .main { flex: 1; min-width: 0; }
@@ -158,32 +159,32 @@ a.ary-person__name:hover { color: var(--primary-ink); }
   padding: 16px 12px; background: var(--sidebar-bg); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
   border-inline-end: 1px solid var(--line); overflow: hidden; z-index: 30; }
 .ary-shell > .sidebar .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-inline: 4px 2px; min-height: 36px; }
-.ary-shell .brand { display: flex; align-items: center; color: var(--ink); text-decoration: none; }
-.ary-shell .wordmark { display: block; height: 18px; }
-.ary-shell .mark { display: block; height: 26px; }
-.ary-shell .icon-btn { width: 32px; height: 32px; padding: 0; border-radius: 10px; border: 0; background: transparent; display: grid; place-items: center; color: var(--muted); font-size: 16px; cursor: pointer; flex: none; }
-.ary-shell .icon-btn:hover { background: var(--hover); color: var(--primary-ink); }
+.ary-shell > :is(.sidebar, .mobile-bar) .brand { display: flex; align-items: center; color: var(--ink); text-decoration: none; }
+.ary-shell > :is(.sidebar, .mobile-bar) .wordmark { display: block; height: 18px; }
+.ary-shell > :is(.sidebar, .mobile-bar) .mark { display: block; height: 26px; }
+.ary-shell > :is(.sidebar, .mobile-bar) .icon-btn { width: 32px; height: 32px; padding: 0; border-radius: 10px; border: 0; background: transparent; display: grid; place-items: center; color: var(--muted); font-size: 16px; cursor: pointer; flex: none; }
+.ary-shell > :is(.sidebar, .mobile-bar) .icon-btn:hover { background: var(--hover); color: var(--primary-ink); }
 .ary-shell > .sidebar .nav { flex: 1; display: flex; flex-direction: column; gap: 2px; overflow: hidden auto; scrollbar-width: thin; margin: 0 -6px; padding: 0 6px; }
-.ary-shell .section { font-size: 12px; font-weight: 600; color: var(--muted); padding: 14px 10px 6px; white-space: nowrap; }
-.ary-shell .item { position: relative; display: flex; align-items: center; gap: 12px; height: 40px; flex: none; box-sizing: border-box; padding: 0 12px; border-radius: var(--radius-sm); color: var(--text-2);
+.ary-shell > :is(.sidebar, .mobile-bar) .section { font-size: 12px; font-weight: 600; color: var(--muted); padding: 14px 10px 6px; white-space: nowrap; }
+.ary-shell > :is(.sidebar, .mobile-bar) .item { position: relative; display: flex; align-items: center; gap: 12px; height: 40px; min-height: 32px; box-sizing: border-box; padding: 0 12px; border-radius: var(--radius-sm); color: var(--text-2);
   font: inherit; font-size: 14px; font-weight: 500; border: 1px solid transparent; background: transparent; cursor: pointer; width: 100%; text-align: start; text-decoration: none;
   transition: background .12s, color .12s, box-shadow .12s; }
-.ary-shell .item:hover { background: var(--hover); color: var(--ink); }
-.ary-shell .item.active { background: var(--active-bg); color: var(--ink); font-weight: 600; border-color: var(--active-border); box-shadow: var(--active-shadow); }
-.ary-shell .item-icon { font-size: 17px; flex: none; }
-.ary-shell .item.active .item-icon { color: var(--primary); }
-.ary-shell .badge { margin-inline-start: auto; min-width: 20px; box-sizing: border-box; padding: 0 6px; border-radius: 10px; background: var(--primary); color: var(--on-primary); font-size: 11px; font-weight: 600; line-height: 20px; text-align: center; }
+.ary-shell > :is(.sidebar, .mobile-bar) .item:hover { background: var(--hover); color: var(--ink); }
+.ary-shell > :is(.sidebar, .mobile-bar) .item.active { background: var(--active-bg); color: var(--ink); font-weight: 600; border-color: var(--active-border); box-shadow: var(--active-shadow); }
+.ary-shell > :is(.sidebar, .mobile-bar) .item-icon { font-size: 17px; flex: none; }
+.ary-shell > :is(.sidebar, .mobile-bar) .item.active .item-icon { color: var(--primary); }
+.ary-shell > :is(.sidebar, .mobile-bar) .badge { margin-inline-start: auto; min-width: 20px; box-sizing: border-box; padding: 0 6px; border-radius: 10px; background: var(--primary); color: var(--on-primary); font-size: 11px; font-weight: 600; line-height: 20px; text-align: center; }
 .ary-shell > .sidebar .bottom { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding: 10px 6px 0; margin: 0 -6px; }
-.ary-shell .me { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; padding: 6px; border-radius: var(--radius-sm); cursor: pointer; font: inherit; text-align: start; }
-.ary-shell .me:hover { background: var(--hover); }
-.ary-shell .me-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; color: var(--ink); font-size: 13px; }
-.ary-shell :is(.item, .me, .icon-btn, .brand):focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: 10px; }
+.ary-shell > :is(.sidebar, .mobile-bar) .me { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; padding: 6px; border-radius: var(--radius-sm); cursor: pointer; font: inherit; text-align: start; }
+.ary-shell > :is(.sidebar, .mobile-bar) .me:hover { background: var(--hover); }
+.ary-shell > :is(.sidebar, .mobile-bar) .me-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; color: var(--ink); font-size: 13px; }
+.ary-shell > :is(.sidebar, .mobile-bar) :is(.item, .me, .icon-btn, .brand):focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: 10px; }
 
-.ary-shell.collapsed .label { display: none; }
+.ary-shell.collapsed > :is(.sidebar, .mobile-bar) .label { display: none; }
 .ary-shell.collapsed > .sidebar .top { flex-direction: column; padding: 0; }
-.ary-shell.collapsed :is(.item, .me) { justify-content: center; padding-inline: 0; }
-.ary-shell.collapsed .section { padding: 0; height: 1px; flex: none; margin: 10px; background: var(--line); }
-.ary-shell.collapsed .badge { position: absolute; top: 4px; inset-inline-end: 4px; min-width: 16px; padding: 0 4px; font-size: 10px; line-height: 16px; }
+.ary-shell.collapsed > :is(.sidebar, .mobile-bar) :is(.item, .me) { justify-content: center; padding-inline: 0; }
+.ary-shell.collapsed > :is(.sidebar, .mobile-bar) .section { padding: 0; height: 1px; flex: none; margin: 10px; background: var(--line); }
+.ary-shell.collapsed > :is(.sidebar, .mobile-bar) .badge { position: absolute; top: 4px; inset-inline-end: 4px; min-width: 16px; padding: 0 4px; font-size: 10px; line-height: 16px; }
 
 .ary-shell > .mobile-bar { display: none; }
 @media (max-width: 860px) {
@@ -195,7 +196,7 @@ a.ary-person__name:hover { color: var(--primary-ink); }
   [dir="rtl"] .ary-shell:not(.open) > .sidebar { transform: translateX(100%); }
   .ary-shell.open > .sidebar { visibility: visible; transform: none; }
   .ary-shell > .scrim { position: fixed; inset: 0; border: 0; background: var(--scrim); z-index: 25; }
-  .ary-shell .collapse { display: none; }
+  .ary-shell > :is(.sidebar, .mobile-bar) .collapse { display: none; }
 }
 @media print { .ary-shell > :is(.sidebar, .mobile-bar) { display: none; } }
 
@@ -320,8 +321,8 @@ a.ary-person__name:hover { color: var(--primary-ink); }
 .ary-icon { display: inline-flex; line-height: 0; }
 .ary-icon svg { display: block; }
 .ary-shell { font-family: var(--font); color: var(--text); }
-.ary-shell .group { display: contents; }
-.ary-shell .item-icon { display: inline-flex; }
+.ary-shell > :is(.sidebar, .mobile-bar) .group { display: contents; }
+.ary-shell > :is(.sidebar, .mobile-bar) .item-icon { display: inline-flex; }
 .ary-spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: ary-spin .8s linear infinite; }
 @keyframes ary-spin { to { transform: rotate(360deg); } }
 .ary-segmented { display: flex; padding: 3px; border-radius: 999px; background: var(--surface-3); }
