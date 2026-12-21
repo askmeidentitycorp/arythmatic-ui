@@ -1,0 +1,138 @@
+{
+  "name": "@arythmatic/ui",
+  "version": "0.1.0",
+  "description": "Arythmatic's shared look: theme tokens and fonts for any app, and matching Vue 3 (Ant Design Vue) and React components.",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./chart": {
+      "types": "./dist/chart.d.ts",
+      "default": "./dist/chart.js"
+    },
+    "./editor": {
+      "types": "./dist/editor.d.ts",
+      "default": "./dist/editor.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./react/chart": {
+      "types": "./dist/react/chart.d.ts",
+      "default": "./dist/react/chart.js"
+    },
+    "./react/editor": {
+      "types": "./dist/react/editor.d.ts",
+      "default": "./dist/react/editor.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./react.css": "./dist/react.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./fonts.css": "./dist/fonts.css"
+  },
+  "scripts": {
+    "dev": "vite playground --config vite.config.ts",
+    "type-check": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "build": "vue-tsc --noEmit && vite build && vue-tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "@tiptap/core": "^3.14.0",
+    "@tiptap/extension-image": "^3.14.0",
+    "@tiptap/extensions": "^3.14.0",
+    "@tiptap/pm": "^3.14.0",
+    "@tiptap/react": "^3.14.0",
+    "@tiptap/starter-kit": "^3.14.0",
+    "@tiptap/vue-3": "^3.14.0",
+    "ant-design-vue": "^4.2.6",
+    "echarts": ">=5.6",
+    "react": ">=19",
+    "react-dom": ">=19",
+    "vue": "^3.5.0",
+    "vue-router": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/extension-image": {
+      "optional": true
+    },
+    "@tiptap/extensions": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "@tiptap/react": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "@tiptap/vue-3": {
+      "optional": true
+    },
+    "ant-design-vue": {
+      "optional": true
+    },
+    "echarts": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    },
+    "vue-router": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@arythmatic/icons": "https://codeload.github.com/askmeidentitycorp/arythmatic-icons/tar.gz/refs/tags/v1.9.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.0",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/extensions": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "@tiptap/vue-3": "^3.35.2",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-vue": "^6.0.3",
+    "@vue/test-utils": "^2.4.6",
+    "ant-design-vue": "^4.2.6",
+    "echarts": "^6.0.0",
+    "jsdom": "^27.0.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.18",
+    "vue": "^3.5.45",
+    "vue-router": "^4.6.4",
+    "vue-tsc": "^3.2.4"
+  }
+}

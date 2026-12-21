@@ -1,0 +1,234 @@
+/* ------------------------------------------------------------------ *
+ * Arythmatic theme tokens.
+ * Three styles (normal, clay, glass) x two modes (light, dark), keyed off
+ * <html data-style="…" data-mode="…">. With neither set you get Normal, light.
+ * Use these variables, never raw colours. src/theme.ts holds the matching Ant Design values.
+ * ------------------------------------------------------------------ */
+:root {
+  /* Arythmatic brand type: Stack Sans Text for UI, Stack Sans Headline for headings, names and big numbers */
+  --font: 'Stack Sans Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Stack Sans Headline', 'Stack Sans Text', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* ---- Normal · light (default): plain white canvas, Arythmatic amber accent ---- */
+  --bg: #ffffff;
+  --bg-art: none;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-2: #fafaf8;
+  --surface-3: #f2f0eb;
+  --hover: #f6f4ef;
+  --ink: #171713;
+  --text: #29221c;
+  --text-2: #5c5346;
+  --muted: #736a5d; /* 4.7:1 on --surface-3, 5.3:1 on white (was #8a8173, 3.8:1) */
+  --faint: #b0a89f;
+  --line: #eeebe4;
+  --line-strong: #e4e0d6;
+  --primary: #ffaa00;
+  --primary-2: #ffc53d;
+  --primary-3: #ff8a00;
+  --primary-soft: #fff1cc;
+  --primary-ink: #8a5a00;
+  --primary-line: #f3d28a;
+  --primary-glow: rgba(255, 170, 0, .35);
+  --on-primary: #171713;
+  --placeholder: #757067;
+  --row-hover: #fbfaf6;
+  --mint: #ffcf70;
+  --dot-track: #f0ede6;
+  --chip-wash: rgba(255, 255, 255, .86);
+  --up-bg: #e3f6ea; --up-fg: #137a4f;
+  --down-bg: #fde8e4; --down-fg: #b8322b;
+  --danger: #c93136; /* text on white 5.3:1 (was #e5484d, 3.9:1) */
+  --warning: #946000; /* 5.3:1 (was #b97400, 3.8:1) */
+  --success: #22a06b;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --card-border: 1px solid var(--line);
+  --card-shadow: 0 1px 2px rgba(41, 34, 28, .04);
+  --card-blur: none;
+  --shadow-sm: var(--card-shadow);
+  --shadow-pop: 0 12px 32px rgba(41, 34, 28, .10);
+  --sidebar-bg: #fbfaf7;
+  --active-bg: #ffffff;
+  --active-border: var(--primary-line);
+  --active-shadow: 0 2px 8px rgba(255, 170, 0, .18);
+  --assist-bg: #fff7e3;
+  --assist-border: #f6e2b4;
+  --tile-bg: #ffffff;
+  /* Card covers without a picture, and a card under the pointer */
+  --tint-1: #fde7c2; --tint-1-ink: #7a4f00;
+  --tint-2: #dbe8f5; --tint-2-ink: #2a5580;
+  --tint-3: #dcefe2; --tint-3-ink: #275f40;
+  --tint-4: #ece3f6; --tint-4-ink: #563a7d;
+  --tint-5: #f6e0d6; --tint-5-ink: #7d4227;
+  --card-lift: 0 10px 28px rgba(41, 34, 28, .10);
+  /* A filled destructive button, with white text; the layer behind drawers and dialogs. The same in light and dark. */
+  --danger-fill: #c93136; --danger-fill-2: #ae262b; --on-danger: #fff;
+  --scrim: rgba(10, 9, 8, .5);
+}
+
+/* ---- Normal · dark — warm brown-black, amber accent ---- */
+:root[data-mode="dark"] {
+  --danger: #ff6b70; /* the light red is 4.3:1 on dark panels */
+  --placeholder: #a39a8b;
+  --bg: #171513;
+  --bg-art: none;
+  --surface: #211d19;
+  --surface-solid: #211d19;
+  --surface-2: #25211c;
+  --surface-3: #322b24;
+  --hover: #2d2721;
+  --ink: #f9fafb;
+  --text: #ebe5da;
+  --text-2: #c2b9aa;
+  --muted: #a39a8b; /* 5.0:1 on --surface-3 (was #978d7e, 4.3:1) */
+  --faint: #6f6659;
+  --line: #2f2923;
+  --line-strong: #3a332b;
+  --primary-soft: rgba(255, 170, 0, .14);
+  --primary-ink: #ffc860;
+  --primary-line: rgba(255, 170, 0, .38);
+  --row-hover: #27221d;
+  --mint: #c98a12;
+  --dot-track: #2c2620;
+  --chip-wash: rgba(33, 29, 25, .78);
+  --up-bg: rgba(34, 160, 107, .16); --up-fg: #5bd69f;
+  --down-bg: rgba(229, 72, 77, .16); --down-fg: #ff8a8e;
+  --warning: #ffb733;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, .5);
+  --sidebar-bg: rgba(23, 21, 19, .86);
+  --active-bg: #2d2721;
+  --active-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+  --assist-bg: #2a2418;
+  --assist-border: #4a3a1c;
+  --tile-bg: rgba(255, 255, 255, .05);
+  --tint-1: #3a2d16; --tint-1-ink: #ffc860;
+  --tint-2: #1d2c3b; --tint-2-ink: #9cc3e6;
+  --tint-3: #1c3226; --tint-3-ink: #8fd3aa;
+  --tint-4: #2c2238; --tint-4-ink: #c9b0ea;
+  --tint-5: #3a251c; --tint-5-ink: #f1b393;
+  --card-lift: 0 10px 28px rgba(0, 0, 0, .5);
+}
+
+/* ---- Clay · light: puffy sand surfaces, warm double shadows, no hairlines ---- */
+:root[data-style="clay"] {
+  --bg: #f0efeb;
+  --bg-art: none;
+  --surface: #f7f6f2;
+  --surface-solid: #f7f6f2;
+  --surface-2: #f3f2ee;
+  --surface-3: #e8e6e0;
+  --hover: #efede8;
+  --line: #e8e6e0;
+  --line-strong: #dedbd3;
+  --row-hover: #f3f1ec;
+  --dot-track: #e9e7e1;
+  --chip-wash: rgba(247, 246, 242, .84);
+  --radius: 24px;
+  --radius-sm: 16px;
+  --card-border: 1px solid rgba(255, 255, 255, .65);
+  --card-shadow: inset 2px 2px 4px rgba(255, 255, 255, .95), inset -3px -3px 7px rgba(120, 110, 90, .10), 4px 4px 12px rgba(120, 110, 90, .10), -4px -4px 12px rgba(255, 255, 255, .85);
+  --shadow-pop: inset 2px 2px 4px rgba(255, 255, 255, .95), 8px 8px 20px rgba(120, 110, 90, .16), -6px -6px 16px rgba(255, 255, 255, .9);
+  --sidebar-bg: #f0efeb;
+  --active-bg: #f7f6f2;
+  --active-border: transparent;
+  --active-shadow: inset 1px 1px 2px rgba(255, 255, 255, .95), inset -2px -2px 4px rgba(120, 110, 90, .10), 3px 3px 8px rgba(120, 110, 90, .12), -3px -3px 8px rgba(255, 255, 255, .9);
+  --assist-bg: #f7f1e2;
+  --assist-border: rgba(255, 255, 255, .7);
+  --tile-bg: #f7f6f2;
+}
+/* ---- Clay · dark ---- */
+:root[data-style="clay"][data-mode="dark"] {
+  --bg: #1c1916;
+  --bg-art: none;
+  --surface: #26211c;
+  --surface-solid: #26211c;
+  --surface-2: #2a241e;
+  --surface-3: #1f1b17;
+  --hover: #2f2923;
+  --line: #322b24;
+  --line-strong: #3b342c;
+  --row-hover: #2b2520;
+  --dot-track: #2f2924;
+  --chip-wash: rgba(38, 33, 28, .78);
+  --card-border: 1px solid rgba(255, 255, 255, .04);
+  --card-shadow: 10px 10px 22px rgba(0, 0, 0, .5), -6px -6px 16px rgba(255, 240, 210, .03),
+    inset 1px 1px 2px rgba(255, 240, 210, .06), inset -2px -2px 4px rgba(0, 0, 0, .25);
+  --shadow-pop: 14px 14px 30px rgba(0, 0, 0, .6), -6px -6px 18px rgba(255, 240, 210, .03);
+  --sidebar-bg: #1f1b18;
+  --active-bg: #2f2923;
+  --active-shadow: 5px 5px 12px rgba(0, 0, 0, .5), -3px -3px 8px rgba(255, 240, 210, .03), inset 1px 1px 2px rgba(255, 240, 210, .06);
+  --assist-bg: #2e2719;
+  --assist-border: rgba(255, 255, 255, .04);
+  --tile-bg: #2f2923;
+}
+
+/* ---- Glass · light: warm amber/honey canvas, frosted translucent panels ---- */
+:root[data-style="glass"] {
+  --bg: #f3f2ee;
+  --bg-art: none;
+  --surface: rgba(255, 255, 255, .62);
+  --surface-solid: #fbfaf8;
+  --surface-2: rgba(255, 255, 255, .4);
+  --surface-3: rgba(41, 34, 28, .07);
+  --hover: rgba(255, 255, 255, .75);
+  --text-2: #544b3f;
+  --muted: #736a5d; /* 4.7:1 on --bg (the CRM has #7a7164, 4.3:1) */
+  --line: rgba(41, 34, 28, .08);
+  --line-strong: rgba(41, 34, 28, .13);
+  --row-hover: rgba(255, 255, 255, .55);
+  --dot-track: rgba(41, 34, 28, .08);
+  --chip-wash: rgba(255, 255, 255, .8);
+  --radius: 20px;
+  --radius-sm: 14px;
+  --card-border: 1px solid rgba(255, 255, 255, .95);
+  --card-shadow: 0 1px 1px rgba(41, 34, 28, .03), 0 12px 32px -12px rgba(41, 34, 28, .16), inset 0 1px 0 #fff;
+  --card-blur: blur(18px) saturate(1.5);
+  --shadow-pop: 0 18px 40px -12px rgba(41, 34, 28, .22);
+  --sidebar-bg: rgba(255, 255, 255, .55);
+  --active-bg: rgba(255, 255, 255, .92);
+  --active-border: rgba(255, 255, 255, .9);
+  --assist-bg: rgba(255, 246, 222, .7);
+  --assist-border: rgba(255, 255, 255, .95);
+  --tile-bg: rgba(255, 255, 255, .7);
+}
+/* ---- Glass · dark ---- */
+:root[data-style="glass"][data-mode="dark"] {
+  --bg: #120f0c;
+  --bg-art: none;
+  --surface: rgba(41, 34, 28, .5);
+  --surface-solid: #221d18;
+  --surface-2: rgba(255, 255, 255, .04);
+  --surface-3: rgba(255, 255, 255, .08);
+  --hover: rgba(255, 255, 255, .07);
+  --ink: #fbfaf7;
+  --text: #ece6db;
+  --text-2: #c8bfb0;
+  --muted: #a1978a;
+  --faint: #7a7166;
+  --line: rgba(255, 255, 255, .07);
+  --line-strong: rgba(255, 255, 255, .12);
+  --primary-soft: rgba(255, 170, 0, .16);
+  --primary-ink: #ffc860;
+  --primary-line: rgba(255, 170, 0, .42);
+  --row-hover: rgba(255, 255, 255, .05);
+  --mint: #c98a12;
+  --dot-track: rgba(255, 255, 255, .07);
+  --chip-wash: rgba(30, 25, 21, .72);
+  --up-bg: rgba(34, 160, 107, .18); --up-fg: #5bd69f;
+  --down-bg: rgba(229, 72, 77, .18); --down-fg: #ff8a8e;
+  --warning: #ffb733;
+  --card-border: 1px solid rgba(255, 255, 255, .09);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .06);
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, .55);
+  --sidebar-bg: rgba(23, 19, 16, .48);
+  --active-bg: rgba(255, 255, 255, .1);
+  --active-border: rgba(255, 255, 255, .14);
+  --active-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+  --assist-bg: rgba(255, 170, 0, .10);
+  --assist-border: rgba(255, 255, 255, .1);
+  --tile-bg: rgba(255, 255, 255, .07);
+}
+

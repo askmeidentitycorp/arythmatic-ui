@@ -1,0 +1,98 @@
+/* Page defaults and Ant Design fixes, for the Vue apps. */
+::selection { background: var(--primary); color: var(--on-primary); }
+button, input, textarea, select { font-family: inherit; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 14px;
+  background-color: var(--bg);
+  background-image: var(--bg-art);
+  background-attachment: fixed;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .2s;
+}
+h1, h2, h3, .ant-card-head-title, .ant-statistic-content, .ant-modal-title, .ant-drawer-title { font-family: var(--font-display); }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+
+/* ---- Ant Design ---- */
+.ant-card {
+  background: var(--surface); border: var(--card-border); box-shadow: var(--card-shadow); border-radius: var(--radius);
+  -webkit-backdrop-filter: var(--card-blur); backdrop-filter: var(--card-blur);
+}
+/* Empty tables, selects and lists (ThemeProvider): a quiet line, no illustration */
+.ary-empty-quiet { padding: 20px 12px; text-align: center; font-size: 13px; color: var(--muted); }
+.ant-select-dropdown .ary-empty-quiet { padding: 8px 12px; text-align: start; }
+.ant-layout { background: transparent; }
+.ant-card-head { border-bottom-color: var(--line) !important; min-height: 52px; }
+.ant-card-head-title { font-weight: 600; color: var(--ink); font-size: 15px; }
+.ant-tabs-ink-bar { height: 3px !important; border-radius: 3px; }
+/* Amber fills take dark text (brand rule from arythmatic.cloud: white on amber is unreadable) */
+.ant-btn.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous), .ant-btn.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):hover { color: var(--on-primary); }
+.ant-checkbox-checked .ant-checkbox-inner::after { border-color: var(--on-primary); }
+.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled),
+.ant-radio-group-solid .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled),
+.ant-radio-group-solid .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled):hover { color: var(--on-primary); }
+/* Selected tab: ink text, amber underline (amber text on white is 1.9:1). */
+.ant-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn { color: var(--ink); }
+.ant-tabs .ant-tabs-tab:hover { color: var(--ink); }
+/* Placeholders were the library's #bfbfbf (1.8:1). */
+.ant-input::placeholder, .ant-input-affix-wrapper input::placeholder, textarea.ant-input::placeholder,
+.ant-picker input::placeholder, .ant-input-number-input::placeholder, input::placeholder, textarea::placeholder { color: var(--placeholder); opacity: 1; }
+.ant-select-selection-placeholder { color: var(--placeholder) !important; }
+.ant-empty-description, .ant-empty-normal .ant-empty-description { color: var(--muted); }
+/* Light preset tags whose text fails on their own wash (antd defaults ~2.8–3.9:1). */
+:root:not([data-mode="dark"]) .ant-tag-gold { color: #8a5a00; }
+:root:not([data-mode="dark"]) .ant-tag-orange { color: #a14a00; }
+:root:not([data-mode="dark"]) .ant-tag-volcano { color: #a8300a; }
+:root:not([data-mode="dark"]) .ant-tag-green { color: #2a7a0b; }
+:root:not([data-mode="dark"]) .ant-tag-lime { color: #4f7300; }
+:root:not([data-mode="dark"]) .ant-tag-cyan { color: #00706f; }
+.ant-segmented { border-radius: 999px; padding: 3px; }
+.ant-segmented .ant-segmented-item, .ant-segmented .ant-segmented-thumb { border-radius: 999px; }
+/* Ant darkens its red in dark mode, below 4.5:1 */
+[data-mode="dark"] .ant-form-item-explain-error, [data-mode="dark"] .ant-btn-dangerous:not(.ant-btn-primary, :disabled) { color: var(--danger); }
+[data-mode="dark"] .ant-btn-primary.ant-btn-dangerous:not(:disabled) { background: var(--danger-fill); }
+[data-mode="dark"] .ant-btn-primary.ant-btn-dangerous:not(:disabled):hover { background: var(--danger-fill-2); }
+/* DataTable. The doubled class outranks Ant's own table rules. */
+.ary-table.ary-surface .ant-table { background: transparent; border-radius: 0; }
+.ary-table.ary-surface .ant-table-container { border-radius: 0; }
+.ary-table.ary-surface .ant-table-thead > tr > th { background: transparent; color: var(--muted); font-weight: 500; font-size: 12px; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ary-table.ary-surface .ant-table-thead > tr > th::before { display: none; }
+.ary-table.ary-surface .ant-table-tbody > tr > td { background: transparent; border-bottom: 1px solid var(--line); padding: 6px 12px; }
+.ary-table.ary-surface .ant-table-tbody > tr.ant-table-row > td { height: 40px; }
+.ary-table.ary-surface .ant-table-tbody > tr:last-child > td { border-bottom: 0; }
+.ary-table.ary-surface .ant-table-tbody > tr.ant-table-row:hover > td { background: var(--row-hover); }
+.ary-table.ary-surface .ant-table-tbody > tr.ant-table-row-selected > td { background: var(--primary-soft); }
+.ary-table.ary-surface .ant-table-summary > tr > td { background: var(--surface-2); border-top: 1px solid var(--line); padding: 8px 12px; }
+.ary-table.ary-surface .ant-pagination { padding: 0 12px; }
+/* Pinned cells must be opaque or the ones scrolling under them show through, so tints go over the solid surface. */
+.ary-table.ary-surface :is(th, td):is(.ant-table-cell-fix-left, .ant-table-cell-fix-right) { background: var(--surface-solid); }
+.ary-table.ary-surface .ant-table-tbody > tr.ant-table-row:hover > td:is(.ant-table-cell-fix-left, .ant-table-cell-fix-right) { background: linear-gradient(var(--row-hover), var(--row-hover)), var(--surface-solid); }
+.ary-table.ary-surface .ant-table-tbody > tr.ant-table-row-selected > td:is(.ant-table-cell-fix-left, .ant-table-cell-fix-right) { background: linear-gradient(var(--primary-soft), var(--primary-soft)), var(--surface-solid); }
+:is(.ary-filters, .ary-header) :is(.ant-input-affix-wrapper, .ant-picker,
+  .ant-select:not(.ant-select-customize-input) .ant-select-selector) { border-radius: 999px !important; }
+.ant-drawer-content, .ant-modal .ant-modal-content { border-radius: var(--radius); }
+/* Glass: frost the pop-overs too */
+:root[data-style="glass"] :is(.ant-dropdown-menu, .ant-select-dropdown, .ant-popover-inner, .ant-picker-dropdown .ant-picker-panel-container) { -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
+/* Clay: puffy primary buttons */
+:root[data-style="clay"] .ant-btn-primary { box-shadow: 4px 4px 10px rgba(255, 170, 0, .35), inset 1px 1px 2px rgba(255, 255, 255, .35), inset -2px -2px 4px rgba(0, 0, 0, .12); }
+.ant-dropdown .ant-dropdown-menu { border-radius: 12px; padding: 6px; }
+
+/* The assistant widget (<ary-tutor>) in the app's own colours and type */
+ary-tutor {
+  --ary-tutor-accent: var(--primary);
+  --ary-tutor-accent-ink: var(--primary-ink);
+  --ary-tutor-surface: var(--surface-solid);
+  --ary-tutor-font: var(--font);
+}
+
+/* Pressed state for buttons, and no motion for people who ask for none */
+.ant-btn:not(:disabled):active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important; }
+}
+@media print {
+  .ant-layout, body { background: #fff !important; }
+  .ary-page { padding: 0 !important; }
+}
