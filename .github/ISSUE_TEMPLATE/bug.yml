@@ -1,0 +1,20 @@
+name: Bug
+description: A component or look that is wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what should
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: App, page and look
+      placeholder: CRM, Customers, Glass dark
+  - type: input
+    id: version
+    attributes:
+      label: Library version
+      placeholder: 0.2.0
