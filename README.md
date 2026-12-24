@@ -103,6 +103,22 @@ In Vue, for everything else (buttons, forms, modals, dates) use Ant Design Vue d
 
 **Editor:** `npm install @tiptap/vue-3 @tiptap/pm @tiptap/core @tiptap/starter-kit @tiptap/extension-image @tiptap/extensions` (`@tiptap/react` for React). It gives HTML; clean it on the server before showing it to others. Formatting it has no button for (colours, alignment, tables) is dropped when old text is opened, so check your saved content before switching to it.
 
+## Navigation and data
+
+React needs `npm install @radix-ui/react-dropdown-menu` for `@arythmatic/ui/react` (DropdownMenu and RowActionsMenu sit on it), and `npm install react-day-picker@9 @radix-ui/react-popover` for the date pickers, which come from `@arythmatic/ui/react/dates`. Vue needs nothing new.
+
+| Component | Use it for | Not for | Replaces |
+|---|---|---|---|
+| `DataTable` (React) `sort`, `pageSize` | Sorting: give a column `sort: (a, b) => …` and the table sorts; `sort: true` with `sort`/`onSortChange` and the server sorts. Pages: `pageSize`; add `total`, `page`, `onPageChange` when the server pages. Headers are buttons with `aria-sort`. | Lists of cards: `Pagination` under a `CardGrid` | Sorting and page buttons each React app writes around its table |
+| `Pagination` (React) | Pages under any list: "1–20 of 128", previous and next, numbers with gaps, a page-size menu. "Page 3 of 7" on phones. | Infinite feeds; under 2 pages (it still shows "1–8 of 8") | Hand-built pagers in the React apps |
+| `DropdownMenu` (React) | A button's menu: groups with headings, separators, ticks (`type: 'checkbox'`, stays open), submenus, shortcuts, red rows last. Keyboard and typeahead from Radix. | Choosing a value in a form: `SelectField`. A row's ⋮: `RowActionsMenu`, which is now this menu with its old props | Hand-built menus: `Popover` + `MenuItems`, the learner dashboard's `DropdownMenu` in `HomePage.tsx` |
+| `DatePicker`, `DateRangePicker` (React) | A day, typed (in the reader's order, or 2026-12-24) or picked; `min`, `max`, `isDisabled`. Alt+↓ opens the calendar; arrows, Page Up and Page Down move. | Date and time together; a year or a month on its own | `<input type="date">` fields in the React apps |
+| `Breadcrumb` (React) | Where a page sits, in `PageHeader`'s `breadcrumb`. The last item is the page (`aria-current`); on phones the middle folds into "…". | A single back link: use a link | The learner dashboard's breadcrumb markup in `app/docs/[category]/page.tsx` and `CourseDetails.tsx` |
+| `Badge` (React) | A count or dot on an icon or button: `max` gives "99+"; `label` is what a screen reader hears. Tones `danger` (default), `brand`, `neutral`, `success`. | A row's state: `StatusPill`. Counts in tabs and the sidebar: they draw their own | Counts drawn with `ary-chip` or app CSS |
+| `CommandPalette` (Vue and React) | Ctrl+K (Cmd+K on a Mac) to jump or act: `commands` with `group`, `keywords`, `description`, `shortcut`, `icon`, `disabled`; `recentKey` remembers the last five; `:filter="false"` with `loading` and `query` for server results. `hotkey` changes or (null) removes the shortcut. Mount it once in the frame. | Searching a list's own rows: `FilterBar` | Meetings' `CommandPalette.vue` and the LMS dashboard's `SearchCommand.vue` with its store |
+
+In Vue, the date picker, menus, pagination, breadcrumb and badge are Ant's (`a-date-picker`, `a-dropdown`, `a-pagination`, `a-breadcrumb`, `a-badge`); `style.css` now gives them the React ones' look: round days, amber-filled current page and picked day, chevrons between crumbs.
+
 ## Design rules
 
 - **Use the variables, never raw colours.** That is what makes all six looks work.
