@@ -48,6 +48,12 @@
   --card-shadow: 0 1px 2px rgba(41, 34, 28, .04);
   --card-blur: none;
   --shadow-sm: var(--card-shadow);
+  /* Clay and Glass put their effect on controls, not on every card (the Figma Meetings screens):
+     --fx-raised for buttons, icon buttons and the selected tab or nav item; --fx-raised-accent for filled buttons;
+     --fx-avatar for avatars. Normal has none. */
+  --fx-raised: none;
+  --fx-raised-accent: none;
+  --fx-avatar: none;
   --shadow-pop: 0 12px 32px rgba(41, 34, 28, .10);
   --sidebar-bg: #fbfaf7;
   --active-bg: #ffffff;
@@ -112,7 +118,7 @@
   --card-lift: 0 10px 28px rgba(0, 0, 0, .5);
 }
 
-/* ---- Clay · light: puffy sand surfaces, warm double shadows, no hairlines ---- */
+/* ---- Clay · light: sand surfaces, flat cards, soft pressed-in controls ---- */
 :root[data-style="clay"] {
   --bg: #f0efeb;
   --bg-art: none;
@@ -128,13 +134,18 @@
   --chip-wash: rgba(247, 246, 242, .84);
   --radius: 24px;
   --radius-sm: 16px;
-  --card-border: 1px solid rgba(255, 255, 255, .65);
-  --card-shadow: inset 2px 2px 4px rgba(255, 255, 255, .95), inset -3px -3px 7px rgba(120, 110, 90, .10), 4px 4px 12px rgba(120, 110, 90, .10), -4px -4px 12px rgba(255, 255, 255, .85);
+  /* Cards stay flat; the clay is on the controls. Values are the Figma file's, one-to-one (Figma's shadow blur is
+     CSS's blur radius): light from straight above, a bright inner edge on top, a shaded one below, a 1-2 px contact shadow. */
+  --card-border: 1px solid var(--line);
+  --card-shadow: none;
+  --fx-raised: inset 0 -1px 2px rgba(0, 0, 0, .25), inset 0 2px 4px rgba(255, 255, 255, .35), 0 1px 2px rgba(0, 0, 0, .25);
+  --fx-raised-accent: inset 0 -1.25px 2.5px rgba(0, 0, 0, .25), inset 0 1.25px 3.75px rgba(255, 255, 255, .25), 0 1.25px 1.25px rgba(0, 0, 0, .30);
+  --fx-avatar: 0 1px 2px rgba(0, 0, 0, .25), inset 0 -1px 2px rgba(0, 0, 0, .25), inset 0 1px 3px rgba(255, 255, 255, .25);
   --shadow-pop: inset 2px 2px 4px rgba(255, 255, 255, .95), 8px 8px 20px rgba(120, 110, 90, .16), -6px -6px 16px rgba(255, 255, 255, .9);
   --sidebar-bg: #f0efeb;
   --active-bg: #f7f6f2;
   --active-border: transparent;
-  --active-shadow: inset 1px 1px 2px rgba(255, 255, 255, .95), inset -2px -2px 4px rgba(120, 110, 90, .10), 3px 3px 8px rgba(120, 110, 90, .12), -3px -3px 8px rgba(255, 255, 255, .9);
+  --active-shadow: var(--fx-raised);
   --assist-bg: #f7f1e2;
   --assist-border: rgba(255, 255, 255, .7);
   --tile-bg: #f7f6f2;
@@ -153,13 +164,13 @@
   --row-hover: #2b2520;
   --dot-track: #2f2924;
   --chip-wash: rgba(38, 33, 28, .78);
-  --card-border: 1px solid rgba(255, 255, 255, .04);
-  --card-shadow: 10px 10px 22px rgba(0, 0, 0, .5), -6px -6px 16px rgba(255, 240, 210, .03),
-    inset 1px 1px 2px rgba(255, 240, 210, .06), inset -2px -2px 4px rgba(0, 0, 0, .25);
+  --card-border: 1px solid var(--line);
+  --card-shadow: none;
+  --fx-raised: inset 0 -1px 3px rgba(0, 0, 0, .30), inset 0 1px 3px rgba(255, 255, 255, .25), 0 1px 2px rgba(0, 0, 0, .25);
   --shadow-pop: 14px 14px 30px rgba(0, 0, 0, .6), -6px -6px 18px rgba(255, 240, 210, .03);
   --sidebar-bg: #1f1b18;
   --active-bg: #2f2923;
-  --active-shadow: 5px 5px 12px rgba(0, 0, 0, .5), -3px -3px 8px rgba(255, 240, 210, .03), inset 1px 1px 2px rgba(255, 240, 210, .06);
+  --active-shadow: var(--fx-raised);
   --assist-bg: #2e2719;
   --assist-border: rgba(255, 255, 255, .04);
   --tile-bg: #2f2923;
@@ -168,7 +179,8 @@
 /* ---- Glass · light: warm amber/honey canvas, frosted translucent panels ---- */
 :root[data-style="glass"] {
   --bg: #f3f2ee;
-  --bg-art: none;
+  /* Glass needs something behind it to bend and frost: soft amber light on the canvas. */
+  --bg-art: radial-gradient(60% 50% at 12% 8%, rgba(255, 197, 61, .38), transparent 70%), radial-gradient(55% 45% at 92% 88%, rgba(255, 138, 64, .26), transparent 70%), radial-gradient(40% 35% at 70% 20%, rgba(255, 220, 150, .30), transparent 70%);
   --surface: rgba(255, 255, 255, .62);
   --surface-solid: #fbfaf8;
   --surface-2: rgba(255, 255, 255, .4);
@@ -187,6 +199,10 @@
   --card-shadow: 0 1px 1px rgba(41, 34, 28, .03), 0 12px 32px -12px rgba(41, 34, 28, .16), inset 0 1px 0 #fff;
   --card-blur: blur(18px) saturate(1.5);
   --shadow-pop: 0 18px 40px -12px rgba(41, 34, 28, .22);
+  /* The rim every browser gets; glass.ts adds the lit edge and, in Chromium, the bending. */
+  --fx-raised: inset 1px 1px 2px rgba(255, 255, 255, .5), inset -1px -1px 2px rgba(255, 255, 255, .3), 0 1px 2px rgba(41, 34, 28, .08);
+  --fx-raised-accent: inset 1px 1px 2px rgba(255, 255, 255, .45), inset -1px -1px 2px rgba(255, 255, 255, .2), 0 2px 8px rgba(255, 170, 0, .25);
+  --fx-avatar: inset 1px 1px 2px rgba(255, 255, 255, .5), inset -1px -1px 2px rgba(255, 255, 255, .3);
   --sidebar-bg: rgba(255, 255, 255, .55);
   --active-bg: rgba(255, 255, 255, .92);
   --active-border: rgba(255, 255, 255, .9);
@@ -197,7 +213,7 @@
 /* ---- Glass · dark ---- */
 :root[data-style="glass"][data-mode="dark"] {
   --bg: #120f0c;
-  --bg-art: none;
+  --bg-art: radial-gradient(60% 50% at 12% 8%, rgba(166, 106, 0, .42), transparent 70%), radial-gradient(55% 45% at 92% 88%, rgba(154, 58, 12, .36), transparent 70%), radial-gradient(40% 35% at 70% 20%, rgba(120, 80, 20, .30), transparent 70%);
   --surface: rgba(41, 34, 28, .5);
   --surface-solid: #221d18;
   --surface-2: rgba(255, 255, 255, .04);
@@ -223,6 +239,9 @@
   --card-border: 1px solid rgba(255, 255, 255, .09);
   --card-shadow: 0 8px 32px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .06);
   --shadow-pop: 0 16px 40px rgba(0, 0, 0, .55);
+  --fx-raised: inset 1px 1px 2px rgba(255, 255, 255, .14), inset -1px -1px 2px rgba(255, 255, 255, .08), 0 1px 3px rgba(0, 0, 0, .3);
+  --fx-raised-accent: inset 1px 1px 2px rgba(255, 255, 255, .35), inset -1px -1px 2px rgba(255, 255, 255, .15), 0 2px 10px rgba(255, 170, 0, .25);
+  --fx-avatar: inset 1px 1px 2px rgba(255, 255, 255, .14), inset -1px -1px 2px rgba(255, 255, 255, .08);
   --sidebar-bg: rgba(23, 19, 16, .48);
   --active-bg: rgba(255, 255, 255, .1);
   --active-border: rgba(255, 255, 255, .14);

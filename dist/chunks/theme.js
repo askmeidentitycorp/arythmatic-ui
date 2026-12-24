@@ -1,6 +1,7 @@
 "use client";
 import { jsxs, jsx } from "react/jsx-runtime";
 import { useState, useMemo, use, useEffect, useLayoutEffect, createContext } from "react";
+import { s as syncGlass } from "./glass.js";
 import { STYLES, MODES, readTheme, applyTheme, saveTheme } from "../theme.js";
 import { w as words } from "./words.js";
 const labels = { ...words };
@@ -27,7 +28,9 @@ function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, link = 
   const style = fixed ? "normal" : choice.style;
   const dark = !fixed && (choice.mode === "system" ? systemDark : choice.mode === "dark");
   useBrowserLayoutEffect(() => {
-    if (ready) applyTheme(style, dark);
+    if (!ready) return;
+    applyTheme(style, dark);
+    syncGlass(style === "glass");
   }, [ready, style, dark]);
   const theme = useMemo(() => ({
     style,

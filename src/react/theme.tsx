@@ -1,4 +1,5 @@
 import { createContext, use, useEffect, useLayoutEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react'
+import { syncGlass } from '../glass'
 import { applyTheme, MODES, readTheme, saveTheme, STYLES, type ThemeChoice } from '../theme'
 import { words } from '../words'
 
@@ -45,7 +46,11 @@ export function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, 
   const style = fixed ? 'normal' : choice.style
   const dark = !fixed && (choice.mode === 'system' ? systemDark : choice.mode === 'dark')
   // Not before the saved choice is read, or the first paint would undo the no-flash script.
-  useBrowserLayoutEffect(() => { if (ready) applyTheme(style, dark) }, [ready, style, dark])
+  useBrowserLayoutEffect(() => {
+    if (!ready) return
+    applyTheme(style, dark)
+    syncGlass(style === 'glass') // the lit rim and, in Chromium, the bending (glass.ts)
+  }, [ready, style, dark])
   const theme = useMemo<Theme>(() => ({
     style, mode: choice.mode, dark,
     set(p) { const next = { ...choice, ...p }; setChoice(next); saveTheme(storageKey, next) },
