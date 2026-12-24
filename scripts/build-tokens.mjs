@@ -58,6 +58,19 @@ const value = (look, spec) => {
 }
 const pick = (look, map) => Object.fromEntries(Object.entries(map).filter(([k]) => !k.startsWith('$')).map(([k, spec]) => [k, value(look, spec)]))
 
+/** `top` laid over the opaque `bottom`, as #rrggbb. Takes #rgb, #rrggbb and rgb(a). */
+export function over(top, bottom) {
+  const rgba = (c) => {
+    c = c.trim()
+    if (c.startsWith('#')) { const h = c.length === 4 ? [...c.slice(1)].map((x) => x + x).join('') : c.slice(1); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).concat(1) }
+    const p = c.match(/\(([^)]+)\)/)[1].split(/[\s,/]+/).filter(Boolean).map(Number)
+    return [p[0], p[1], p[2], p[3] ?? 1]
+  }
+  const [r, g, b, a] = rgba(top)
+  const [R, G, B] = rgba(bottom)
+  return `#${[[r, R], [g, G], [b, B]].map(([x, y]) => Math.round(x * a + y * (1 - a)).toString(16).padStart(2, '0')).join('')}`
+}
+
 /** Everything generated.ts holds, as plain data. */
 export function generatedData(json) {
   const look = (s, m) => resolvedVars(json, s, m)
@@ -67,6 +80,11 @@ export function generatedData(json) {
     chartColors: json.chart.series,
     chartInk: Object.fromEntries(MODES.map((m) => [m, { ...pick(look('normal', m), json.chart.ink), grid: json.chart.grid[m] }])),
     peopleColors: json.people.colors,
+    accentText: pick(look('normal', 'light'), json.accent.text),
+    accentGrounds: Object.fromEntries(MODES.map((m) => [m, [...new Set(STYLES.flatMap((s) => {
+      const v = look(s, m)
+      return json.accent.grounds.map((g) => over(v[g], v['--bg']))
+    }))]])),
   }
 }
 
@@ -112,6 +130,8 @@ export function renderTs(json) {
     out('chartColors', d.chartColors, json.chart.$comment),
     out('chartInk', d.chartInk, "Axis text, grid, tooltip and card colours for charts, from Normal's tokens."),
     out('peopleColors', d.peopleColors, json.people.$comment),
+    out('accentText', d.accentText, 'The two text colours setAccent() picks --on-primary from.'),
+    out('accentGrounds', d.accentGrounds, "Every look's surfaces, opaque, by mode: --primary-ink has to read on all of them."),
   ].join('\n')
 }
 

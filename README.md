@@ -82,6 +82,10 @@ The library keys its looks off `<html data-style data-mode>`. An app whose own C
 
 `base.css` is the only part of the library that styles the app's own elements: the body's font, size, colours and the Glass background, headings in the display font, the amber text selection, placeholder colour, form controls in the page font, and, for people who ask for reduced motion, no transitions or animations anywhere. `style.css` includes it, so Vue apps look as they did. An app with its own page styles uses `scoped.css` instead (and can still add `base.css` on its own). `react.css` leaves it out; add `import '@arythmatic/ui/base.css'` if you want it. Everything else is scoped to `.ary-*` and `.ant-*`, and reduced motion there only stops the library's and Ant's own transitions; a test checks a plain page looks the same with and without the library's CSS.
 
+### A tenant's own colour (`setAccent`)
+
+Learner and Connect brand each tenant. `setAccent('#2563eb')` (from `@arythmatic/ui/theme`, or either entry) puts the tenant's colour in place of amber in every look, light and dark: it sets `--primary` and works out `--primary-2`, `--primary-3`, `--primary-soft`, `--primary-line`, `--primary-glow`, `--on-primary` (dark or white, whichever reads 4.5:1 or better on it) and `--primary-ink` (accent-coloured text, darkened or lightened until it is 4.5:1 on every surface), and points `--focus-ring` at the ink. A colour nothing reads on (a mid grey) is nudged just far enough that text does. `setAccent(null)` goes back to amber; `accentTokens(color)` gives the values without touching the page. In Vue, pass it to `ThemeProvider`'s `accent` instead, so Ant's buttons and links follow (`antTheme(style, dark, ant, accent)` if you build Ant's theme yourself); React's `ThemeProvider` takes `accent` too.
+
 ## Set up a React app
 
 ```tsx

@@ -2,7 +2,8 @@
  * The theme without a framework: which look a person picked, putting it on <html>, and the Ant Design values that go
  * with it. No framework imports, so React apps (`antd` takes the same token names) and plain pages can use it too.
  */
-import { antLooks, antShared } from './tokens/generated'
+import { alpha, contrast, mix, towards } from './color'
+import { accentGrounds, accentText, antLooks, antShared } from './tokens/generated'
 
 export type ThemeStyle = 'normal' | 'clay' | 'glass'
 /** What apps call a style: 'solid' is Meetings' and Notes' name for Normal. */
@@ -86,9 +87,12 @@ export function antTokens(style: ThemeStyleName, dark: boolean) {
  *
  *   import { theme as ant } from 'ant-design-vue' // or 'antd'
  *   antTheme('normal', false, ant)
+ *
+ * `accent`: a tenant's colour, as given to setAccent(), so Ant's buttons and links match.
  */
-export function antTheme<A>(style: ThemeStyleName, dark: boolean, ant: { defaultAlgorithm: A; darkAlgorithm: A }) {
-  const t = antTokens(style, dark)
+export function antTheme<A>(style: ThemeStyleName, dark: boolean, ant: { defaultAlgorithm: A; darkAlgorithm: A }, accent?: string | null) {
+  const a = accent ? accentTokens(accent)[dark ? 'dark' : 'light'] : null
+  const t = { ...antTokens(style, dark), ...(a && { primary: a['--primary'], link: a['--primary-ink'] }) }
   return {
     algorithm: dark ? ant.darkAlgorithm : ant.defaultAlgorithm,
     token: {
@@ -122,4 +126,58 @@ export function antTheme<A>(style: ThemeStyleName, dark: boolean, ant: { default
       Tabs: { itemSelectedColor: t.text, inkBarColor: t.primary, itemHoverColor: t.text, itemActiveColor: t.text },
     },
   }
+}
+
+/** The variables setAccent() sets, for light and for dark. */
+export type AccentTokens = Record<'light' | 'dark', Record<'--primary' | '--primary-2' | '--primary-3' | '--primary-soft' | '--primary-ink' | '--primary-line' | '--primary-glow' | '--on-primary' | '--focus-ring', string>>
+
+/**
+ * A tenant's accent in place of Arythmatic amber, worked out so text stays readable:
+ *   --on-primary   dark or white, whichever reads better on it (4.5:1 or more; if neither does, the accent is
+ *                  moved just far enough from that text colour that it does)
+ *   --primary-2    the hover fill, a step further from the text on it; --primary-3 a deeper shade
+ *   --primary-soft, --primary-line, --primary-glow   tints of it
+ *   --primary-ink  accent-coloured text: darkened (light mode) or lightened (dark mode) until it is 4.5:1 on every
+ *                  surface of every look and on --primary-soft
+ *   --focus-ring   the same as --primary-ink, so the ring matches and stays 3:1 or more
+ * Pure: setAccent() puts the result on the page.
+ */
+export function accentTokens(color: string): AccentTokens {
+  const [ink, white] = [accentText.dark, accentText.light]
+  let primary = mix(color, color, 0) // #rgb to #rrggbb, and a bad colour throws here
+  const on = contrast(ink, primary) >= contrast(white, primary) ? ink : white
+  const away = on === ink ? white : ink
+  if (contrast(on, primary) < 4.5) primary = towards(primary, away, (c) => contrast(on, c) >= 4.5)
+  const base = { '--primary': primary, '--primary-2': mix(primary, away, 0.2), '--primary-3': mix(primary, ink, 0.15), '--on-primary': on, '--primary-glow': alpha(primary, 0.35) }
+  const readable = (grounds: string[]) => (c: string) => grounds.every((g) => contrast(c, g) >= 4.5)
+  // Light: soft and line are the accent over white; ink darkens towards the text colour.
+  const lightSoft = mix(primary, white, 0.82)
+  const lightInk = towards(primary, ink, readable([...accentGrounds.light, lightSoft]))
+  // Dark: soft and line are see-through; ink lightens towards white, and must read on the soft tint over every surface.
+  const darkSoftOver = accentGrounds.dark.map((g) => mix(g, primary, 0.14))
+  const darkInk = towards(primary, white, readable([...accentGrounds.dark, ...darkSoftOver]))
+  return {
+    light: { ...base, '--primary-soft': lightSoft, '--primary-line': mix(primary, white, 0.5), '--primary-ink': lightInk, '--focus-ring': lightInk },
+    dark: { ...base, '--primary-soft': alpha(primary, 0.14), '--primary-line': alpha(primary, 0.38), '--primary-ink': darkInk, '--focus-ring': darkInk },
+  }
+}
+
+/**
+ * Use a tenant's colour as the accent everywhere (Learner and Connect brand each tenant): setAccent('#2563eb').
+ * It adds one <style> to <head> that outranks every look in tokens.css, so it holds in light and dark and in all
+ * three styles. setAccent(null) goes back to amber. Pass the same colour to ThemeProvider's `accent` (or to
+ * antTheme) so Ant's components match. Returns the values it set.
+ */
+export function setAccent(color: string | null, doc: Document = document): AccentTokens | null {
+  const id = 'ary-accent'
+  doc.getElementById(id)?.remove()
+  if (!color) return null
+  const t = accentTokens(color)
+  const decl = (v: Record<string, string>) => Object.entries(v).map(([k, x]) => `${k}: ${x};`).join(' ')
+  const el = doc.createElement('style')
+  el.id = id
+  // :root four times outranks the looks' selectors (three at most), so it wins wherever the sheet loads.
+  el.textContent = `:root:root:root:root { ${decl(t.light)} }\n:root:root:root:root[data-mode="dark"] { ${decl(t.dark)} }\n`
+  doc.head.append(el)
+  return t
 }

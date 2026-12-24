@@ -33,3 +33,12 @@ export const chartInk = {
 
 /** Avatar colours (personColor): all dark enough for white text, in both modes. */
 export const peopleColors = [ "#3b6a8f", "#2b7a4b", "#946000", "#a8455a", "#7d4f7a", "#2a7570", "#b4501d", "#4f4840" ]
+
+/** The two text colours setAccent() picks --on-primary from. */
+export const accentText = { dark: "#171713", light: "#fff" }
+
+/** Every look's surfaces, opaque, by mode: --primary-ink has to read on all of them. */
+export const accentGrounds = {
+  light: [ "#ffffff", "#fafaf8", "#f2f0eb", "#f6f4ef", "#fbfaf6", "#f0efeb", "#f7f6f2", "#fbfaf7", "#f3f2ee", "#e8e6e0", "#efede8", "#f3f1ec", "#fafaf9", "#fbfaf8", "#f8f7f5", "#e5e3df", "#fcfcfb", "#faf9f7", "#fefefe" ],
+  dark: [ "#171513", "#211d19", "#2a241f", "#25211c", "#322b24", "#2d2721", "#27221d", "#1c1916", "#26211c", "#2f2923", "#2a241e", "#1f1b17", "#2b2520", "#120f0c", "#1e1914", "#221d18", "#1b1916", "#25221f", "#23201d", "#1e1b18", "#2a2724" ]
+}

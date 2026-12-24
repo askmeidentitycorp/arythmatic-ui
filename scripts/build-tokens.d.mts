@@ -8,6 +8,7 @@ export interface TokensJson {
   ant: { look: Record<string, string>; shared: Record<string, string> }
   chart: { series: Record<'light' | 'dark', string[]>; ink: Record<string, string>; grid: Record<'light' | 'dark', string> }
   people: { colors: string[] }
+  accent: { text: Record<'dark' | 'light', string>; grounds: string[] }
 }
 export const JSON_PATH: string
 export const CSS_PATH: string
@@ -16,6 +17,7 @@ export const STYLES: ('normal' | 'clay' | 'glass')[]
 export const MODES: ('light' | 'dark')[]
 export const SELECTORS: Record<string, string>
 export function readJson(): TokensJson
+export function over(top: string, bottom: string): string
 export function lookVars(json: TokensJson, style: string, mode: string): Record<string, string>
 export function resolvedVars(json: TokensJson, style: string, mode: string): Record<string, string>
 export function generatedData(json: TokensJson): Record<string, unknown>

@@ -1,6 +1,6 @@
 import { createContext, use, useEffect, useLayoutEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react'
 import { syncGlass } from '../glass'
-import { applyTheme, MODES, readTheme, saveTheme, STYLES, toStyle, type ThemeAttrs, type ThemeChoice, type ThemeMode, type ThemeStyleName } from '../theme'
+import { applyTheme, MODES, readTheme, saveTheme, setAccent, STYLES, toStyle, type ThemeAttrs, type ThemeChoice, type ThemeMode, type ThemeStyleName } from '../theme'
 import { words, type Direction, type Labels } from '../words'
 
 /** Words the components say on their own, in English. Give ThemeProvider `messages` to change them; `Object.assign(labels, {…})` before the first render still works. */
@@ -44,10 +44,11 @@ const DEFAULTS: ThemeChoice = { style: 'normal', mode: 'light' }
  * `darkClass`, `lightClass`, `themeAttr`, `styleAttr`, `normalName`: also put the look on <html> under the app's own names,
  * so its CSS keeps working (ThemeAttrs in theme.ts): <ThemeProvider storageKey="connect.theme" themeAttr="data-theme">
  * `messages`: the components' words in the app's language, over `labels`. `direction`: 'rtl' sets dir on <html> and mirrors the shell.
+ * `accent`: a tenant's colour in place of amber (setAccent in theme.ts); null goes back to amber.
  */
-export function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, link = 'a', children, messages, direction, darkClass, lightClass, themeAttr, styleAttr, normalName }: {
+export function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, link = 'a', children, messages, direction, accent, darkClass, lightClass, themeAttr, styleAttr, normalName }: {
   storageKey: string; defaults?: { style: ThemeStyleName; mode: ThemeMode }; fixed?: boolean; link?: LinkComponent; children: ReactNode
-  messages?: Partial<Labels>; direction?: Direction
+  messages?: Partial<Labels>; direction?: Direction; accent?: string | null
 } & ThemeAttrs) {
   const [choice, setChoice] = useState<ThemeChoice>(() => ({ style: toStyle(defaults.style) ?? 'normal', mode: defaults.mode }))
   const [systemDark, setSystemDark] = useState(false)
@@ -72,6 +73,8 @@ export function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, 
     syncGlass(style === 'glass') // the lit rim and, in Chromium, the bending (glass.ts)
   }, [ready, style, dark, darkClass, lightClass, themeAttr, styleAttr, normalName])
   useBrowserLayoutEffect(() => { if (direction) document.documentElement.dir = direction }, [direction])
+  // Only when given: an app may call setAccent() itself.
+  useBrowserLayoutEffect(() => { if (accent !== undefined) setAccent(accent) }, [accent])
   const theme = useMemo<Theme>(() => ({
     style, mode: choice.mode, dark,
     set(p) {

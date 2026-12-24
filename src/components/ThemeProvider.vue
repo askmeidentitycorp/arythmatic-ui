@@ -9,17 +9,18 @@
  * names, so its CSS keeps working (see ThemeAttrs in theme.ts): <ThemeProvider dark-class="dark" theme-attr="data-theme">
  * `messages`: the components' words in the app's language, over `labels`: <ThemeProvider :messages="{ retry: t('retry') }">
  * `direction`: 'rtl' sets dir on <html>, mirrors the shell and Ant's components.
+ * `accent`: a tenant's colour in place of amber (setAccent in theme.ts), in the CSS and in Ant; null goes back to amber.
  */
 import { ConfigProvider, theme as ant } from 'ant-design-vue'
 import type { ThemeConfig } from 'ant-design-vue/es/config-provider/context'
 import { computed, h, watchEffect } from 'vue'
 import { syncGlass } from '../glass'
 import { provideDirection, provideMessages, useLabels } from '../locale'
-import { antTheme, applyTheme, type ThemeAttrs } from '../theme'
+import { antTheme, applyTheme, setAccent, type ThemeAttrs } from '../theme'
 import { useTheme } from '../useTheme'
 import type { Direction, Labels } from '../words'
 
-const props = defineProps<{ fixed?: boolean; messages?: Partial<Labels>; direction?: Direction } & ThemeAttrs>()
+const props = defineProps<{ fixed?: boolean; messages?: Partial<Labels>; direction?: Direction; accent?: string | null } & ThemeAttrs>()
 provideMessages(() => props.messages)
 provideDirection(() => props.direction)
 // Ant's empty lists render here, above the provider: they need the messages directly.
@@ -34,8 +35,10 @@ watchEffect(() => {
   syncGlass(style.value === 'glass') // the lit rim and, in Chromium, the bending (glass.ts)
 })
 watchEffect(() => { if (props.direction) document.documentElement.dir = props.direction })
+// Only when given: an app may call setAccent() itself.
+watchEffect(() => { if (props.accent !== undefined) setAccent(props.accent) })
 // The cast: ant-design-vue's types lack the Tabs tokens, which React's antd reads.
-const config = computed(() => antTheme(style.value, dark.value, ant) as ThemeConfig)
+const config = computed(() => antTheme(style.value, dark.value, ant, props.accent) as ThemeConfig)
 
 const PICKERS = ['Select', 'Cascader', 'TreeSelect', 'AutoComplete']
 const renderEmpty = (name?: string) =>
