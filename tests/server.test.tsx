@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { renderToString } from 'react-dom/server'
 import { expect, it } from 'vitest'
-import { AppShell, EntityCard, RelativeTime, RowActionsMenu, ThemeProvider } from '../src/react'
+import { Alert, AppShell, Banner, DataTable, EntityCard, IconButton, RelativeTime, RowActionsMenu, SkeletonCards, Spinner, StatusPill, ThemeProvider, ToastHost, Tooltip } from '../src/react'
 import { Chart } from '../src/react/chart'
 import { RichTextEditor } from '../src/react/editor'
 
@@ -13,4 +13,13 @@ it('renders on the server, as Next.js does first', () => {
     </AppShell></ThemeProvider>,
   )
   for (const text of ['Asha Rao', 'Course', 'Revenue']) expect(html).toContain(text)
+})
+
+it('renders the feedback components on the server', () => {
+  const html = renderToString(
+    <ThemeProvider storageKey="t"><Banner tone="warning" onDismiss={() => {}}>Trial ends soon</Banner><Alert title="Heads up">Body</Alert>
+      <Tooltip content="Tip"><button>Info</button></Tooltip><IconButton label="Delete" icon={null} /><Spinner /><SkeletonCards count={1} />
+      <DataTable rows={[]} loading rowKey={() => 1} columns={[]} /><StatusPill tone="live">Live</StatusPill><ToastHost /></ThemeProvider>,
+  )
+  for (const text of ['Trial ends soon', 'Heads up', 'aria-label="Delete"', 'Notifications', 'ary-pill live', 'ary-skel-table']) expect(html).toContain(text)
 })
