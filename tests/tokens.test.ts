@@ -9,6 +9,7 @@ import { antTheme, antTokens } from '../src/theme'
 import { cssTokens, looks, norm } from './helpers'
 
 const json = readJson()
+const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]))
 
 it('the generated files are up to date with tokens.json (run npm run tokens)', () => {
   for (const [file, text] of Object.entries(outputs(json))) expect(readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), file).toBe(text)
@@ -42,9 +43,19 @@ it('chart and avatar colours are the JSON ones', () => {
 it('no colour is typed by hand in the TypeScript outside tokens.json', () => {
   // The logo is artwork, and glass.ts draws a neutral displacement map: neither is a theme colour.
   const skip = ['generated.ts', 'logo.ts', 'glass.ts']
-  const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]))
   for (const file of files('src').filter((f) => /\.(ts|tsx|vue)$/.test(f) && !skip.some((s) => f.endsWith(s)))) {
     const code = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '').replace(/<!--[\s\S]*?-->/g, '')
     expect(code.match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b(?![\w-])|rgba?\(\s*\d/gi), file).toBeNull()
   }
+})
+
+it('every token is used by the library, or kept on purpose', () => {
+  const names = [json.shared, json.scales, ...Object.values(json.looks).map((l) => l.tokens)].flat()
+    .flatMap((l) => (typeof l === 'object' ? Object.keys(l).filter((k) => k.startsWith('--')) : []))
+  const code = files('src').filter((f) => /\.(css|ts|tsx|vue)$/.test(f) && !/generated\.ts$/.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n')
+  const used = (n: string) => code.includes(`var(${n})`) || code.includes(`var(${n},`)
+  // The scales are the vocabulary for everyone; the tints are picked by number (format.ts tint()); the rest are read by the
+  // apps' own CSS (checked in Learner, Connect, Notes, Meetings, CRM and the LMS dashboard) or set by setAccent.
+  const kept = [/^--(space|text|leading|weight|z|dur|ease|bp)-/, /^--tint-\d(-ink)?$/, /^--(assist-bg|assist-border|dot-track|faint|mint|primary-3|primary-glow|shadow-sm)$/]
+  expect([...new Set(names)].filter((n) => !used(n) && !kept.some((k) => k.test(n)))).toEqual([])
 })

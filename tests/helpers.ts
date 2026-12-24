@@ -48,7 +48,7 @@ const lum = (c: string) => {
 export const contrast = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x! + 0.05) / (y! + 0.05) }
 
 /** The surfaces things sit on in a look, made opaque over the page background. */
-export const SURFACES = ['--bg', '--surface', '--surface-solid', '--surface-raised', '--surface-2', '--surface-3', '--hover', '--row-hover', '--sidebar-bg', '--active-bg', '--tile-bg']
+export const SURFACES = ['--bg', '--surface', '--surface-solid', '--surface-raised', '--surface-2', '--surface-3', '--hover', '--row-hover', '--sidebar-bg', '--active-bg']
 export function grounds(c: Record<string, string>, names = SURFACES): Record<string, string> {
   return Object.fromEntries(names.map((n) => [n, n === '--bg' ? c['--bg']! : over(c[n]!, c['--bg']!)]))
 }

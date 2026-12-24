@@ -65,7 +65,6 @@
   --active-shadow: 0 2px 8px rgba(255, 170, 0, .18);
   --assist-bg: #fff7e3;
   --assist-border: #f6e2b4;
-  --tile-bg: #ffffff;
   /* Card covers without a picture, and a card under the pointer */
   --tint-1: #fde7c2; --tint-1-ink: #7a4f00;
   --tint-2: #dbe8f5; --tint-2-ink: #2a5580;
@@ -136,7 +135,6 @@
   --active-shadow: 0 2px 10px rgba(0, 0, 0, .4);
   --assist-bg: #2a2418;
   --assist-border: #4a3a1c;
-  --tile-bg: rgba(255, 255, 255, .05);
   --tint-1: #3a2d16; --tint-1-ink: #ffc860;
   --tint-2: #1d2c3b; --tint-2-ink: #9cc3e6;
   --tint-3: #1c3226; --tint-3-ink: #8fd3aa;
@@ -179,7 +177,6 @@
   --active-shadow: var(--fx-raised);
   --assist-bg: #f7f1e2;
   --assist-border: rgba(255, 255, 255, .7);
-  --tile-bg: #f7f6f2;
 }
 
 /* ---- Clay · dark ---- */
@@ -208,7 +205,6 @@
   --active-shadow: var(--fx-raised);
   --assist-bg: #2e2719;
   --assist-border: rgba(255, 255, 255, .04);
-  --tile-bg: #2f2923;
 }
 
 /* ---- Glass · light: warm amber/honey canvas, frosted translucent panels ---- */
@@ -246,7 +242,6 @@
   --active-border: rgba(255, 255, 255, .9);
   --assist-bg: rgba(255, 246, 222, .7);
   --assist-border: rgba(255, 255, 255, .95);
-  --tile-bg: rgba(255, 255, 255, .7);
 }
 
 /* ---- Glass · dark ---- */
@@ -289,5 +284,4 @@
   --active-shadow: 0 2px 10px rgba(0, 0, 0, .3);
   --assist-bg: rgba(255, 170, 0, .10);
   --assist-border: rgba(255, 255, 255, .1);
-  --tile-bg: rgba(255, 255, 255, .07);
 }
