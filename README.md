@@ -46,16 +46,35 @@ The fonts come with the CSS: remove any Google Fonts links. In `index.html`, app
     try {
       var t = JSON.parse(localStorage.getItem('crm.theme') || '{}') // same key as setupTheme
       var dark = t.mode === 'dark' || (t.mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+      var style = ['clay', 'glass'].indexOf(t.style) >= 0 ? t.style : 'normal' // 'solid' and anything else is Normal
       var el = document.documentElement
-      el.dataset.style = ['clay', 'glass'].indexOf(t.style) >= 0 ? t.style : 'normal'
+      el.dataset.style = style
       el.dataset.mode = dark ? 'dark' : 'light'
       el.style.colorScheme = dark ? 'dark' : 'light'
+      // Only if you pass ThemeProvider your app's own names (see "Your app's theme names"); keep the lines you use:
+      // el.classList.toggle('dark', dark)                                           // darkClass="dark"
+      // el.classList.toggle('light', !dark)                                         // lightClass="light"
+      // el.setAttribute('data-theme', dark ? 'dark' : 'light')                      // themeAttr="data-theme"
+      // el.setAttribute('data-visual-style', style === 'normal' ? 'solid' : style) // styleAttr="data-visual-style" normalName="solid"
     } catch (e) {}
   })()
 </script>
 ```
 
 `useTheme()` gives `style`, `mode`, `dark` and `set({ mode: 'dark' })`, the same as the CRM's old Pinia store.
+
+### Your app's theme names
+
+The library keys its looks off `<html data-style data-mode>`. An app whose own CSS reads other names keeps them while it moves over: `ThemeProvider` (Vue and React) and `applyTheme(style, dark, attrs)` also set them. `'solid'` is taken as `'normal'` wherever a style comes in (saved choices, `defaults`, `set()`).
+
+| App | Its names | Pass |
+|---|---|---|
+| Learner | `class="dark"` / `class="light"` on `<html>` | `darkClass="dark" lightClass="light"` |
+| Connect | `data-theme="light\|dark"` | `themeAttr="data-theme"` |
+| Notes | `class="dark"`, `data-theme`, `data-visual-style="solid\|clay\|glass"` | `darkClass="dark" themeAttr="data-theme" styleAttr="data-visual-style" normalName="solid"` |
+| Meetings | `data-theme`, `data-visual-style="solid\|clay\|glass"` | `themeAttr="data-theme" styleAttr="data-visual-style" normalName="solid"` |
+
+(Learner also puts the class on `<body>`; the provider sets `<html>` only.) Add the matching lines to the no-flash script above.
 
 ### Page defaults (`base.css`)
 

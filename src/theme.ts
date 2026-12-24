@@ -5,6 +5,8 @@
 import { antLooks, antShared } from './tokens/generated'
 
 export type ThemeStyle = 'normal' | 'clay' | 'glass'
+/** What apps call a style: 'solid' is Meetings' and Notes' name for Normal. */
+export type ThemeStyleName = ThemeStyle | 'solid'
 export type ThemeMode = 'light' | 'dark' | 'system'
 export interface ThemeChoice { style: ThemeStyle; mode: ThemeMode }
 
@@ -15,16 +17,23 @@ export const MODES: { value: ThemeMode; label: string }[] = [
   { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'system', label: 'System' },
 ]
 
-/** The choice saved under `key`; `defaults` fills in whatever is missing or unknown. */
-export function readTheme(key: string, defaults: ThemeChoice = { style: 'normal', mode: 'light' }): ThemeChoice {
+/** A style by any of its names ('solid' is 'normal'); undefined when it isn't one. */
+export function toStyle(name: unknown): ThemeStyle | undefined {
+  if (name === 'solid') return 'normal'
+  return STYLES.find((s) => s.value === name)?.value
+}
+
+/** The choice saved under `key`; `defaults` fills in whatever is missing or unknown. A saved 'solid' reads as 'normal'. */
+export function readTheme(key: string, defaults: { style: ThemeStyleName; mode: ThemeMode } = { style: 'normal', mode: 'light' }): ThemeChoice {
+  const fallback = { style: toStyle(defaults.style) ?? 'normal', mode: defaults.mode }
   try {
     const v = JSON.parse(localStorage.getItem(key) || '{}')
     return {
-      style: STYLES.some((s) => s.value === v?.style) ? v.style : defaults.style,
-      mode: MODES.some((m) => m.value === v?.mode) ? v.mode : defaults.mode,
+      style: toStyle(v?.style) ?? fallback.style,
+      mode: MODES.some((m) => m.value === v?.mode) ? v.mode : fallback.mode,
     }
   } catch {
-    return { ...defaults }
+    return fallback
   }
 }
 
@@ -32,17 +41,44 @@ export function saveTheme(key: string, { style, mode }: ThemeChoice) {
   try { localStorage.setItem(key, JSON.stringify({ style, mode })) } catch { /* private mode */ }
 }
 
-/** Put a look on <html>; tokens.css does the rest. */
-export function applyTheme(style: ThemeStyle, dark: boolean) {
+/**
+ * The app's own names for the look, set on <html> beside the library's data-style and data-mode, so the app's
+ * CSS keeps working while it moves over. Each app's current names:
+ *   Learner          { darkClass: 'dark', lightClass: 'light' }
+ *   Connect          { themeAttr: 'data-theme' }
+ *   Notes            { darkClass: 'dark', themeAttr: 'data-theme', styleAttr: 'data-visual-style', normalName: 'solid' }
+ *   Meetings         { themeAttr: 'data-theme', styleAttr: 'data-visual-style', normalName: 'solid' }
+ */
+export interface ThemeAttrs {
+  /** A class on <html> in dark mode, e.g. 'dark' (Tailwind's dark: variant) */
+  darkClass?: string
+  /** A class on <html> in light mode, e.g. 'light' */
+  lightClass?: string
+  /** An attribute set to 'light' or 'dark', e.g. 'data-theme' */
+  themeAttr?: string
+  /** An attribute set to the style, e.g. 'data-visual-style' */
+  styleAttr?: string
+  /** What styleAttr calls Normal: 'solid' in Meetings and Notes. Default 'normal'. */
+  normalName?: string
+}
+
+/** Put a look on <html>; tokens.css does the rest. `attrs` also sets the app's own names for it. */
+export function applyTheme(style: ThemeStyleName, dark: boolean, attrs: ThemeAttrs = {}) {
   const el = document.documentElement
-  el.dataset.style = style
-  el.dataset.mode = dark ? 'dark' : 'light'
-  el.style.colorScheme = dark ? 'dark' : 'light'
+  const s = toStyle(style) ?? 'normal'
+  const mode = dark ? 'dark' : 'light'
+  el.dataset.style = s
+  el.dataset.mode = mode
+  el.style.colorScheme = mode
+  if (attrs.darkClass) el.classList.toggle(attrs.darkClass, dark)
+  if (attrs.lightClass) el.classList.toggle(attrs.lightClass, !dark)
+  if (attrs.themeAttr) el.setAttribute(attrs.themeAttr, mode)
+  if (attrs.styleAttr) el.setAttribute(attrs.styleAttr, s === 'normal' ? (attrs.normalName ?? 'normal') : s)
 }
 
 /** Ant Design works out its own palette and can't read CSS variables, so the build writes each look's values from tokens.json (src/tokens/generated.ts). */
-export function antTokens(style: ThemeStyle, dark: boolean) {
-  return antLooks[style][dark ? 'dark' : 'light']
+export function antTokens(style: ThemeStyleName, dark: boolean) {
+  return antLooks[toStyle(style) ?? 'normal'][dark ? 'dark' : 'light']
 }
 
 /**
@@ -51,7 +87,7 @@ export function antTokens(style: ThemeStyle, dark: boolean) {
  *   import { theme as ant } from 'ant-design-vue' // or 'antd'
  *   antTheme('normal', false, ant)
  */
-export function antTheme<A>(style: ThemeStyle, dark: boolean, ant: { defaultAlgorithm: A; darkAlgorithm: A }) {
+export function antTheme<A>(style: ThemeStyleName, dark: boolean, ant: { defaultAlgorithm: A; darkAlgorithm: A }) {
   const t = antTokens(style, dark)
   return {
     algorithm: dark ? ant.darkAlgorithm : ant.defaultAlgorithm,

@@ -1,6 +1,6 @@
 import { createContext, use, useEffect, useLayoutEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react'
 import { syncGlass } from '../glass'
-import { applyTheme, MODES, readTheme, saveTheme, STYLES, type ThemeChoice } from '../theme'
+import { applyTheme, MODES, readTheme, saveTheme, STYLES, toStyle, type ThemeAttrs, type ThemeChoice, type ThemeMode, type ThemeStyleName } from '../theme'
 import { words } from '../words'
 
 /** Words the components say on their own. In a translated app, `Object.assign(labels, {…})` before the first render. */
@@ -8,7 +8,8 @@ export const labels = { ...words }
 
 export interface Theme extends ThemeChoice {
   dark: boolean
-  set: (p: Partial<ThemeChoice>) => void
+  /** 'solid' is taken as 'normal' */
+  set: (p: { style?: ThemeStyleName; mode?: ThemeMode }) => void
 }
 /** What a link is drawn with: Next's Link, or a plain <a>. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -25,11 +26,13 @@ const DEFAULTS: ThemeChoice = { style: 'normal', mode: 'light' }
 /**
  * Wrap the app in this once, in the root layout: <ThemeProvider storageKey="notes.theme" link={Link}>…</ThemeProvider>
  * `fixed`: always Normal, light, for pages customers see. The server renders Normal, light too; the no-flash script in the README covers the gap.
+ * `darkClass`, `lightClass`, `themeAttr`, `styleAttr`, `normalName`: also put the look on <html> under the app's own names,
+ * so its CSS keeps working (ThemeAttrs in theme.ts): <ThemeProvider storageKey="connect.theme" themeAttr="data-theme">
  */
-export function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, link = 'a', children }: {
-  storageKey: string; defaults?: ThemeChoice; fixed?: boolean; link?: LinkComponent; children: ReactNode
-}) {
-  const [choice, setChoice] = useState(defaults)
+export function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, link = 'a', children, darkClass, lightClass, themeAttr, styleAttr, normalName }: {
+  storageKey: string; defaults?: { style: ThemeStyleName; mode: ThemeMode }; fixed?: boolean; link?: LinkComponent; children: ReactNode
+} & ThemeAttrs) {
+  const [choice, setChoice] = useState<ThemeChoice>(() => ({ style: toStyle(defaults.style) ?? 'normal', mode: defaults.mode }))
   const [systemDark, setSystemDark] = useState(false)
   const [ready, setReady] = useState(false)
   useBrowserLayoutEffect(() => {
@@ -48,12 +51,16 @@ export function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, 
   // Not before the saved choice is read, or the first paint would undo the no-flash script.
   useBrowserLayoutEffect(() => {
     if (!ready) return
-    applyTheme(style, dark)
+    applyTheme(style, dark, { darkClass, lightClass, themeAttr, styleAttr, normalName })
     syncGlass(style === 'glass') // the lit rim and, in Chromium, the bending (glass.ts)
-  }, [ready, style, dark])
+  }, [ready, style, dark, darkClass, lightClass, themeAttr, styleAttr, normalName])
   const theme = useMemo<Theme>(() => ({
     style, mode: choice.mode, dark,
-    set(p) { const next = { ...choice, ...p }; setChoice(next); saveTheme(storageKey, next) },
+    set(p) {
+      const next = { style: toStyle(p.style) ?? choice.style, mode: p.mode ?? choice.mode }
+      setChoice(next)
+      saveTheme(storageKey, next)
+    },
   }), [choice, style, dark, storageKey])
   return <ThemeContext value={theme}><LinkContext value={link}>{children}</LinkContext></ThemeContext>
 }

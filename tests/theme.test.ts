@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { beforeEach, expect, it } from 'vitest'
-import { antTokens, applyTheme, readTheme, saveTheme } from '../src/theme'
+import { antTokens, applyTheme, readTheme, saveTheme, toStyle } from '../src/theme'
 import { contrast, cssTokens, grounds, looks, over } from './helpers'
 
 it.each(looks)('text is readable (4.5:1): %s, dark %s', (style, dark) => {
@@ -48,4 +48,26 @@ it('puts the look on <html>', () => {
   applyTheme('glass', true)
   expect({ ...document.documentElement.dataset }).toEqual({ style: 'glass', mode: 'dark' })
   expect(document.documentElement.style.colorScheme).toBe('dark')
+})
+
+it("puts the app's own names on <html> too", () => {
+  const el = document.documentElement
+  applyTheme('clay', true, { darkClass: 'dark', lightClass: 'light', themeAttr: 'data-theme', styleAttr: 'data-visual-style' })
+  expect([el.classList.contains('dark'), el.classList.contains('light'), el.dataset.theme, el.dataset.visualStyle]).toEqual([true, false, 'dark', 'clay'])
+  applyTheme('normal', false, { darkClass: 'dark', lightClass: 'light', themeAttr: 'data-theme', styleAttr: 'data-visual-style', normalName: 'solid' })
+  expect([el.classList.contains('dark'), el.classList.contains('light'), el.dataset.theme, el.dataset.visualStyle]).toEqual([false, true, 'light', 'solid'])
+  // without options it leaves the app's names alone
+  applyTheme('glass', true)
+  expect([el.dataset.style, el.dataset.theme, el.classList.contains('dark')]).toEqual(['glass', 'light', false])
+})
+
+it("takes 'solid' as Normal, wherever a style comes in", () => {
+  applyTheme('solid', false)
+  expect(document.documentElement.dataset.style).toBe('normal')
+  localStorage.setItem('k', '{"style":"solid","mode":"dark"}')
+  expect(readTheme('k')).toEqual({ style: 'normal', mode: 'dark' })
+  expect(readTheme('none', { style: 'solid', mode: 'light' })).toEqual({ style: 'normal', mode: 'light' })
+  expect(toStyle('solid')).toBe('normal')
+  expect(toStyle('neon')).toBeUndefined()
+  expect(antTokens('solid', true)).toEqual(antTokens('normal', true))
 })
