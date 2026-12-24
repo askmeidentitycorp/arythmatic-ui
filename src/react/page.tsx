@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { compactCount, distParts, exactDateTime, initials, money, percent, personColor, relativeTime, tint, toDate, toneColor, type DistPart, type PillTone } from '../format'
+import { clampPage } from '../paging'
 import { Button, cx, MenuItems, Own, Popover, RowActionsMenu, type RowAction } from './basics'
+import { Pagination } from './pagination'
 import { labels, useLink } from './theme'
 
 /** The top of every page: title, one line saying what it holds right now, actions. */
@@ -234,20 +236,66 @@ export function EntityCard({ title, href, variant = 'cover', image, tintKey, cov
   )
 }
 
-export interface Column<T> { key: string; title: ReactNode; width?: number; align?: 'end'; render: (row: T) => ReactNode }
-/**
- * The one table look, with its loading, empty and error states.
- *
- *   <DataTable rows={rows} rowKey={(r) => r.id} columns={[{ key: 'name', title: 'Name', render: (r) => <PersonCell name={r.name} /> }]}
- *     loading={loading} error={error} onRetry={load} empty={<EmptyState title="No payments yet" />} />
- */
-export function DataTable<T>({ rows = [], rowKey, columns, loading, error, errorTitle, onRetry, empty, selected, onSelect, rowLabel }: {
+export type SortOrder = 'asc' | 'desc'
+export interface TableSort { key: string; order: SortOrder }
+export interface Column<T> {
+  key: string; title: ReactNode; width?: number; align?: 'end'; render: (row: T) => ReactNode
+  /** Sorts the rows here: (a, b) => a.amount - b.amount, written for ascending. `true` only marks it sortable; `onSortChange` sorts on the server. */
+  sort?: ((a: T, b: T) => number) | true
+}
+const ARIA_SORT = { asc: 'ascending', desc: 'descending' } as const
+// Ascending, descending, then back to how the rows came: Ant's order, as in the Vue table.
+const nextSort = (key: string, now: TableSort | null): TableSort | null =>
+  now?.key !== key ? { key, order: 'asc' } : now.order === 'asc' ? { key, order: 'desc' } : null
+const SortMark = () => <svg className="ary-table__sort-mark" viewBox="0 0 8 12" width="8" height="12" aria-hidden><path className="up" d="M4 1 7 5H1z" /><path className="down" d="M4 11 1 7h6z" /></svg>
+
+export interface DataTableProps<T> {
   rows?: T[]; rowKey: (row: T) => string | number; columns: Column<T>[]; loading?: boolean; error?: string | null; errorTitle?: string; onRetry?: () => void; empty?: ReactNode
   /** Row keys. With `onSelect`, adds the checkboxes */
   selected?: (string | number)[]; onSelect?: (keys: (string | number)[]) => void
   /** Names a row's checkbox: (r) => r.name */
   rowLabel?: (row: T) => string
-}) {
+  /** The sorted column. Leave it out and the table keeps its own, starting from `defaultSort`. */
+  sort?: TableSort | null; defaultSort?: TableSort | null; onSortChange?: (sort: TableSort | null) => void
+  /** Turns pages on. Without `total` the table pages `rows` itself. */
+  pageSize?: number
+  /** Server paging: `rows` is one page and this is the count of all of them */
+  total?: number
+  /** The page, from 1. Leave it out and the table keeps its own. */
+  page?: number; onPageChange?: (page: number, pageSize: number) => void
+  /** Adds the page-size menu */
+  pageSizes?: number[]
+}
+/**
+ * The one table look, with its loading, empty and error states, sorting and pages.
+ *
+ *   <DataTable rows={rows} rowKey={(r) => r.id} columns={[{ key: 'name', title: 'Name', sort: (a, b) => a.name.localeCompare(b.name), render: (r) => <PersonCell name={r.name} /> }]}
+ *     pageSize={20} loading={loading} error={error} onRetry={load} empty={<EmptyState title="No payments yet" />} />
+ *
+ * Server side: give `sort`, `onSortChange`, `page`, `total` and `onPageChange`, mark columns `sort: true`, and pass one page of rows.
+ */
+export function DataTable<T>({ rows = [], rowKey, columns, loading, error, errorTitle, onRetry, empty, selected, onSelect, rowLabel,
+  sort, defaultSort = null, onSortChange, pageSize, total, page, onPageChange, pageSizes }: DataTableProps<T>) {
+  const [ownSort, setOwnSort] = useState<TableSort | null>(defaultSort)
+  const [ownPage, setOwnPage] = useState(1)
+  const [ownSize, setOwnSize] = useState(pageSize)
+  useEffect(() => setOwnSize(pageSize), [pageSize])
+  const sorted = sort === undefined ? ownSort : sort
+  const size = ownSize ?? pageSize
+  const server = total !== undefined
+  const count = server ? total : rows.length
+  const at = size ? clampPage(page ?? ownPage, count, size) : 1
+  function setPage(p: number, s = size!) {
+    if (page === undefined) setOwnPage(p)
+    if (s !== size) setOwnSize(s)
+    onPageChange?.(p, s)
+  }
+  function sortBy(key: string) {
+    const next = nextSort(key, sorted)
+    if (sort === undefined) setOwnSort(next)
+    onSortChange?.(next)
+    if (size && at !== 1) setPage(1)
+  }
   if (error) return <ErrorState title={errorTitle} message={error} retrying={loading} onRetry={onRetry} />
   if (!rows.length && loading) {
     return (
@@ -257,29 +305,42 @@ export function DataTable<T>({ rows = [], rowKey, columns, loading, error, error
       </div>
     )
   }
-  if (!rows.length) return <div className="ary-surface ary-table">{empty ?? <EmptyState title={labels.nothingHere} />}</div>
-  const keys = rows.map(rowKey)
+  if (!rows.length && !(server && count > 0)) return <div className="ary-surface ary-table">{empty ?? <EmptyState title={labels.nothingHere} />}</div>
+  const compare = columns.find((c) => c.key === sorted?.key)?.sort
+  let shown = typeof compare === 'function' && !server ? [...rows].sort((a, b) => (sorted!.order === 'asc' ? 1 : -1) * compare(a, b)) : rows
+  if (size && !server) shown = shown.slice((at - 1) * size, at * size)
+  const keys = shown.map(rowKey)
   const on = new Set(selected)
-  const count = keys.filter((k) => on.has(k)).length
+  const picked = keys.filter((k) => on.has(k)).length
   // Rows picked on another page or behind a filter stay picked.
   const others = (selected ?? []).filter((k) => !keys.includes(k))
   return (
-    <div className="ary-surface ary-table ary-table__scroll" aria-busy={loading}>
-      <table>
-        <thead><tr>
-          {onSelect && <th className="ary-table__check"><input type="checkbox" aria-label={labels.selectAll} checked={count === keys.length} ref={(el) => { if (el) el.indeterminate = count > 0 && count < keys.length }} onChange={(e) => onSelect(e.target.checked ? [...others, ...keys] : others)} /></th>}
-          {columns.map((c) => <th key={c.key} scope="col" style={{ width: c.width, textAlign: c.align }}>{c.title}</th>)}
-        </tr></thead>
-        <tbody>{rows.map((r, i) => {
-          const k = keys[i]!
-          return (
-            <tr key={k} className={on.has(k) ? 'selected' : undefined}>
-              {onSelect && <td className="ary-table__check"><input type="checkbox" aria-label={`${labels.select}: ${rowLabel?.(r) ?? k}`} checked={on.has(k)} onChange={(e) => onSelect(e.target.checked ? [...(selected ?? []), k] : (selected ?? []).filter((x) => x !== k))} /></td>}
-              {columns.map((c) => <td key={c.key} style={{ textAlign: c.align }}>{c.render(r)}</td>)}
-            </tr>
-          )
-        })}</tbody>
-      </table>
+    <div className="ary-surface ary-table">
+      <div className="ary-table__scroll" aria-busy={loading}>
+        <table>
+          <thead><tr>
+            {onSelect && <th className="ary-table__check"><input type="checkbox" aria-label={labels.selectAll} checked={picked === keys.length} ref={(el) => { if (el) el.indeterminate = picked > 0 && picked < keys.length }} onChange={(e) => onSelect(e.target.checked ? [...others, ...keys] : others)} /></th>}
+            {columns.map((c) => {
+              const order = sorted?.key === c.key ? sorted.order : undefined
+              return (
+                <th key={c.key} scope="col" style={{ width: c.width, textAlign: c.align }} aria-sort={order ? ARIA_SORT[order] : undefined}>
+                  {c.sort ? <button type="button" className={cx('ary-table__sort', order)} onClick={() => sortBy(c.key)}>{c.title}<SortMark /></button> : c.title}
+                </th>
+              )
+            })}
+          </tr></thead>
+          <tbody>{shown.map((r, i) => {
+            const k = keys[i]!
+            return (
+              <tr key={k} className={on.has(k) ? 'selected' : undefined}>
+                {onSelect && <td className="ary-table__check"><input type="checkbox" aria-label={`${labels.select}: ${rowLabel?.(r) ?? k}`} checked={on.has(k)} onChange={(e) => onSelect(e.target.checked ? [...(selected ?? []), k] : (selected ?? []).filter((x) => x !== k))} /></td>}
+                {columns.map((c) => <td key={c.key} style={{ textAlign: c.align }}>{c.render(r)}</td>)}
+              </tr>
+            )
+          })}</tbody>
+        </table>
+      </div>
+      {size ? <Pagination className="ary-table__pager" page={at} total={count} pageSize={size} pageSizes={pageSizes} onChange={setPage} /> : null}
     </div>
   )
 }

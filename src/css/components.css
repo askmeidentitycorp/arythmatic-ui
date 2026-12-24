@@ -343,11 +343,11 @@ a.ary-person__name:hover { color: var(--primary-ink); }
 .ary-search input::placeholder { color: var(--placeholder); opacity: 1; }
 /* relative: or the hidden "Actions" header widens the page on phones */
 .ary-table__scroll { position: relative; overflow-x: auto; }
-.ary-table > table { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--text); }
-.ary-table > table th { padding: 10px 12px; color: var(--muted); font-size: 12px; font-weight: 500; text-align: start; white-space: nowrap; }
-.ary-table > table td { height: 40px; padding: 6px 12px; border-top: 1px solid var(--line); }
-.ary-table > table tbody tr:hover { background: var(--row-hover); }
-.ary-table > table tbody tr.selected { background: var(--primary-soft); }
+.ary-table__scroll > table { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--text); }
+.ary-table__scroll > table th { padding: 10px 12px; color: var(--muted); font-size: 12px; font-weight: 500; text-align: start; white-space: nowrap; }
+.ary-table__scroll > table td { height: 40px; padding: 6px 12px; border-top: 1px solid var(--line); }
+.ary-table__scroll > table tbody tr:hover { background: var(--row-hover); }
+.ary-table__scroll > table tbody tr.selected { background: var(--primary-soft); }
 .ary-table tr:is(.selected, .ant-table-row-selected) .ary-muted { color: var(--text-2); }
 .ary-table__check { width: 20px; }
 .ary-table__check input { display: block; width: 16px; height: 16px; margin: 0; accent-color: var(--primary); cursor: pointer; }
@@ -415,6 +415,18 @@ a.ary-person__name:hover { color: var(--primary-ink); }
   .ary-pager__compact { display: inline; }
   .ary-pager__pages { margin-inline-start: 0; }
 }
+
+/* DataTable: sortable headers and its pages */
+.ary-table__sort { display: inline-flex; align-items: center; gap: var(--space-1); margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-2)); padding: var(--space-1) var(--space-2); border: 0; border-radius: var(--space-2);
+  background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+.ary-table__sort:hover { background: var(--hover); color: var(--ink); }
+.ary-table__sort:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: 0; }
+.ary-table__sort.asc, .ary-table__sort.desc { color: var(--ink); }
+.ary-table__sort-mark { flex: none; fill: currentColor; }
+.ary-table__sort-mark path { opacity: .35; }
+.ary-table__sort.asc .up, .ary-table__sort.desc .down { opacity: 1; }
+th[style*="end"] .ary-table__sort { flex-direction: row-reverse; }
+.ary-table__pager { padding: var(--space-3); border-top: 1px solid var(--line); }
 
 /* Glass: frost the pop-overs, as Ant's */
 :root[data-style="glass"] :is(.ary-menu, .ary-cal-pop, .ary-cmdk__box) { -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
