@@ -1,0 +1,47 @@
+# Tag a version (git tag v0.3.0 && git push --tags, after the version bump and CHANGELOG entry are merged) and
+# this checks it, publishes it to GitHub Packages and makes a GitHub release with the CHANGELOG entry.
+#
+# GitHub Packages only takes packages named after the account, so it is published as
+# @askmeidentitycorp/arythmatic-ui. Apps keep importing "@arythmatic/ui" through an npm alias:
+#   "@arythmatic/ui": "npm:@askmeidentitycorp/arythmatic-ui@^0.3.0"
+# with an .npmrc line "@askmeidentitycorp:registry=https://npm.pkg.github.com" (and a read:packages token in CI).
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  packages: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@askmeidentitycorp'
+      - run: npm ci
+      - name: Tag matches package.json
+        run: |
+          v="$(node -p 'require("./package.json").version')"
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "::error::Tag $GITHUB_REF_NAME but package.json says $v"; exit 1; }
+      - run: npm test
+      - run: npm run build
+      - name: Publish to GitHub Packages
+        # package.json stays private and named @arythmatic/ui, so nothing can reach the public npm registry by mistake.
+        run: |
+          npm pkg set name=@askmeidentitycorp/arythmatic-ui
+          npm pkg delete private
+          npm pkg set publishConfig.registry=https://npm.pkg.github.com
+          npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: GitHub release
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" '$0 ~ "^## \\[?" v "\\]?" {on=1; next} on && /^## / {exit} on' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,24 @@
+name: Component request
+description: Something two or more apps need, or an app's own copy that should move into the library
+labels: [component]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What it is for
+      description: The screen or task, and what people do with it.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where the apps have it today
+      description: Repo and file of each app's own copy, so the library can take the richest API.
+    validations:
+      required: true
+  - type: dropdown
+    id: frameworks
+    attributes:
+      label: Needed in
+      multiple: true
+      options: [Vue, React]

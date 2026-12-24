@@ -120,4 +120,10 @@ In Vue, for everything else (buttons, forms, modals, dates) use Ant Design Vue d
 
 1. Edit `src/`. A colour lives in `src/css/tokens.css` and, for Ant, in `antTokens()`; a test fails if the two disagree or text gets too faint.
 2. Look at it with `npm run dev` in all three styles, light and dark, and at phone width.
-3. `npm test && npm run build`, then commit `src/` and `dist/` together (apps install `dist/` straight from the tag) and tag a new version.
+3. `npm test && npm run build`, then commit `src/` and `dist/` together (apps install `dist/` straight from the tag). `npm run pages` checks every playground page in all six looks with axe and saves screenshots in `shots/`.
+4. Add a line under **Unreleased** in `CHANGELOG.md`. Start it with `BREAKING:` if apps must change code.
+5. Open a PR to `main`; nothing goes to `main` directly. CI runs the type check, tests, build, a check that `dist/` was rebuilt, and the page check, and attaches before-and-after screenshots of every look ("visual-diff").
+
+**Releasing:** bump `version` in `package.json`, move the Unreleased notes under the new version in `CHANGELOG.md`, merge, then tag `vX.Y.Z` on `main`. The Release workflow publishes it to GitHub Packages as `@askmeidentitycorp/arythmatic-ui` and makes a GitHub release. Versions follow semver; before 1.0 a minor version may break, and says so in the changelog.
+
+**Asking for something:** open an issue (component request or bug). A component a second app needs moves into the library rather than being copied.
