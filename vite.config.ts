@@ -13,11 +13,14 @@ export default defineConfig({
     vue(),
     {
       name: 'stylesheets', apply: 'build',
-      // style.css for Vue, react.css without the page and Ant rules, and the fonts both start with. The font files stay files: Vite would inline them.
+      // style.css for Vue (with the page defaults in base.css, as before), scoped.css the same without them, react.css
+      // without the page and Ant rules, and the fonts they all start with. The font files stay files: Vite would inline them.
       async closeBundle() {
         const fonts = '@import "./fonts.css";\n'
-        writeFileSync(at('./dist/style.css'), fonts + await minify(css('tokens') + css('ant') + css('components')))
+        writeFileSync(at('./dist/style.css'), fonts + await minify(css('tokens') + css('base') + css('ant') + css('components')))
+        writeFileSync(at('./dist/scoped.css'), fonts + await minify(css('tokens') + css('ant') + css('components')))
         writeFileSync(at('./dist/react.css'), fonts + await minify(css('tokens') + css('components')))
+        writeFileSync(at('./dist/base.css'), await minify(css('base')))
         for (const f of ['tokens.css', 'fonts.css', 'fonts']) cpSync(at(`./src/css/${f}`), at(`./dist/${f}`), { recursive: true })
       },
     },

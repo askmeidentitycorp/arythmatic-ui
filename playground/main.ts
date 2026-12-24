@@ -1,6 +1,7 @@
 import 'ant-design-vue/dist/reset.css' // before the library's CSS, as in the apps
 import '../src/css/fonts.css'
 import '../src/css/tokens.css'
+import '../src/css/base.css' // style.css includes it
 import '../src/css/ant.css'
 import '../src/css/components.css'
 import { createApp } from 'vue'

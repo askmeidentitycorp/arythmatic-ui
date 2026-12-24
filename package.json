@@ -41,6 +41,8 @@
       "default": "./dist/react/editor.js"
     },
     "./style.css": "./dist/style.css",
+    "./scoped.css": "./dist/scoped.css",
+    "./base.css": "./dist/base.css",
     "./react.css": "./dist/react.css",
     "./tokens.css": "./dist/tokens.css",
     "./fonts.css": "./dist/fonts.css"

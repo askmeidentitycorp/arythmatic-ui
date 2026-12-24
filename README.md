@@ -8,7 +8,9 @@ See everything: `npm install && npm run dev`, then `/` for Vue and `/react.html`
 |---|---|---|
 | `@arythmatic/ui` | The Vue components, plus everything in `theme` | Vue 3.5, Ant Design Vue 4, vue-router 4 or 5 |
 | `@arythmatic/ui/chart`, `/editor` | Vue `Chart`, `RichTextEditor` | ECharts; Tiptap 3 |
-| `@arythmatic/ui/style.css` | For Vue: fonts, tokens, page defaults, Ant Design fixes, component styles | |
+| `@arythmatic/ui/style.css` | For Vue: fonts, tokens, page defaults (`base.css`), Ant Design fixes, component styles | |
+| `@arythmatic/ui/scoped.css` | `style.css` without the page defaults: changes nothing outside `.ary-*` and `.ant-*` | |
+| `@arythmatic/ui/base.css` | Only the page defaults (see below) | |
 | `@arythmatic/ui/react` | The React components, plus everything in `theme` | React 19 |
 | `@arythmatic/ui/react/chart`, `/react/editor` | React `Chart`, `RichTextEditor` | ECharts; Tiptap 3 |
 | `@arythmatic/ui/react.css` | For React: fonts, tokens, component styles. No page defaults, so it sits beside Tailwind | |
@@ -54,6 +56,10 @@ The fonts come with the CSS: remove any Google Fonts links. In `index.html`, app
 ```
 
 `useTheme()` gives `style`, `mode`, `dark` and `set({ mode: 'dark' })`, the same as the CRM's old Pinia store.
+
+### Page defaults (`base.css`)
+
+`base.css` is the only part of the library that styles the app's own elements: the body's font, size, colours and the Glass background, headings in the display font, the amber text selection, placeholder colour, form controls in the page font, and, for people who ask for reduced motion, no transitions or animations anywhere. `style.css` includes it, so Vue apps look as they did. An app with its own page styles uses `scoped.css` instead (and can still add `base.css` on its own). `react.css` leaves it out; add `import '@arythmatic/ui/base.css'` if you want it. Everything else is scoped to `.ary-*` and `.ant-*`, and reduced motion there only stops the library's and Ant's own transitions; a test checks a plain page looks the same with and without the library's CSS.
 
 ## Set up a React app
 

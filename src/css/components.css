@@ -372,7 +372,11 @@ a.ary-person__name:hover { color: var(--primary-ink); }
   .ary-btn.icon { width: 44px; }
   .ary-editor__tool { min-width: 40px; height: 40px; }
 }
-@media (prefers-reduced-motion: reduce) { [class^="ary-"], [class*=" ary-"], .ary-shell * { transition: none !important; } .ary-spinner { animation-duration: 3s; } }
+/* No motion for people who ask for none: the library's own elements only, never the app's pages inside the shell. */
+@media (prefers-reduced-motion: reduce) {
+  :is([class^="ary-"], [class*=" ary-"]), .ary-shell > :is(.sidebar, .mobile-bar, .scrim), .ary-shell > :is(.sidebar, .mobile-bar) * { transition: none !important; }
+  .ary-spinner { animation-duration: 3s; }
+}
 
 /* ---- Glass (glass.ts): the lit edge, every browser; refraction is set inline in Chromium ----
    The highlight is a background layer, not a pseudo-element, so it can't collide with a control's own ::before/::after.
