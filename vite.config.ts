@@ -30,7 +30,7 @@ export default defineConfig({
     emptyOutDir: true,
     minify: false,
     lib: {
-      entry: { index: at('./src/index.ts'), chart: at('./src/chart.ts'), editor: at('./src/editor.ts'), theme: at('./src/theme.ts'),
+      entry: { index: at('./src/index.ts'), core: at('./src/core.ts'), shell: at('./src/shell.ts'), chart: at('./src/chart.ts'), editor: at('./src/editor.ts'), theme: at('./src/theme.ts'),
         'react/index': at('./src/react/index.tsx'), 'react/chart': at('./src/react/chart.tsx'), 'react/editor': at('./src/react/editor.tsx') },
       formats: ['es'],
     },

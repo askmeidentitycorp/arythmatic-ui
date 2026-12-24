@@ -7,6 +7,8 @@ See everything: `npm install && npm run dev`, then `/` for Vue and `/react.html`
 | Import | What | Needs |
 |---|---|---|
 | `@arythmatic/ui` | The Vue components, plus everything in `theme` | Vue 3.5, Ant Design Vue 4, vue-router 4 or 5 |
+| `@arythmatic/ui/core` | The same without what needs Ant or the router: `theme`, `labels` and `useLabels`, the helpers, `svgIcon`, and `PageHeader`, `StatCards`, `StatusTabs`, `CardGrid`, `DistBar`, `EmptyState`, `StatusPill`, `PersonAvatar`, `ProgressCell`, `MoneyCell`, `RelativeTime` | Vue 3.5 |
+| `@arythmatic/ui/shell` | `AppShell` on its own | Vue 3.5, Ant Design Vue 4, vue-router |
 | `@arythmatic/ui/chart`, `/editor` | Vue `Chart`, `RichTextEditor` | ECharts; Tiptap 3 |
 | `@arythmatic/ui/style.css` | For Vue: fonts, tokens, page defaults (`base.css`), Ant Design fixes, component styles | |
 | `@arythmatic/ui/scoped.css` | `style.css` without the page defaults: changes nothing outside `.ary-*` and `.ant-*` | |
@@ -117,7 +119,7 @@ Each file in `src/components` opens with an example.
 | Text | `RichTextEditor` |
 | A table cell | `StatusPill`, `PersonCell`, `PersonAvatar`, `ProgressCell`, `MoneyCell`, `RelativeTime`, `RowActionsMenu` |
 | Actions | `IconButton`, `confirmDanger()` |
-| Helpers | `money`, `relativeTime`, `exactDateTime`, `initials`, `humanize`, `tagTone`, `actionsColumn` |
+| Helpers | `money`, `relativeTime`, `exactDateTime`, `initials`, `humanize`, `tagTone`, `actionsColumn`, `svgIcon` (Vue: an `@arythmatic/icons` SVG as a component Ant lays out like its own) |
 | CSS classes | `ary-page`, `ary-surface`, `ary-chip`, `ary-date-chip` (`late`, `ok`), `ary-delta` (`up`, `down`, `flat`), `ary-ref`, `ary-muted`, `ary-small`, `ary-ellipsis`, `ary-sr` |
 
 In Vue, for everything else (buttons, forms, modals, dates) use Ant Design Vue directly: `ThemeProvider` and `style.css` already give it the look. Don't wrap an Ant component only to restyle it.
