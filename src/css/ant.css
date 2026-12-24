@@ -103,6 +103,9 @@ ary-tutor {
 
 /* ---- feedback: Ant's Tooltip, Spin, Skeleton and Alert in the library's look (see components.css) ---- */
 /* :root lifts these over Ant's own rules, which have the same weight. */
+:root .ant-tooltip { --antd-arrow-background-color: var(--ink); }
+:root .ant-tooltip .ant-tooltip-inner { min-height: 0; padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm); background-color: var(--ink); color: var(--bg);
+  box-shadow: var(--shadow-pop); font-size: var(--text-sm); line-height: var(--leading-normal); }
 /* Spin's four dots become the Spinner's ring; a custom indicator is left alone. */
 :root .ant-spin .ant-spin-dot:has(> .ant-spin-dot-item) { box-sizing: border-box; border: 2px solid var(--line-strong); border-top-color: var(--primary-ink); border-radius: 50%; }
 :root .ant-spin .ant-spin-dot-item { display: none; }

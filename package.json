@@ -52,6 +52,7 @@
     "build": "vue-tsc --noEmit && vite build && vue-tsc -p tsconfig.build.json"
   },
   "peerDependencies": {
+    "@radix-ui/react-tooltip": "^1.2.0",
     "@tiptap/core": "^3.14.0",
     "@tiptap/extension-image": "^3.14.0",
     "@tiptap/extensions": "^3.14.0",
@@ -67,6 +68,9 @@
     "vue-router": ">=4"
   },
   "peerDependenciesMeta": {
+    "@radix-ui/react-tooltip": {
+      "optional": true
+    },
     "@tiptap/core": {
       "optional": true
     },
@@ -109,6 +113,7 @@
   },
   "devDependencies": {
     "@arythmatic/icons": "https://codeload.github.com/askmeidentitycorp/arythmatic-icons/tar.gz/refs/tags/v1.9.0",
+    "@radix-ui/react-tooltip": "^1.5.1",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.3.0",
     "@tiptap/core": "^3.35.2",
@@ -124,6 +129,7 @@
     "@vitejs/plugin-vue": "^6.0.3",
     "@vue/test-utils": "^2.4.6",
     "ant-design-vue": "^4.2.6",
+    "axe-core": "^4.14.1",
     "echarts": "^6.0.0",
     "jsdom": "^27.0.0",
     "react": "^19.2.4",
