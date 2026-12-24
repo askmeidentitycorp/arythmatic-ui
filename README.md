@@ -9,7 +9,7 @@ See everything: `npm install && npm run dev`, then `/` for Vue and `/react.html`
 | `@arythmatic/ui` | The Vue components, plus everything in `theme` | Vue 3.5, Ant Design Vue 4, vue-router 4 or 5 |
 | `@arythmatic/ui/chart`, `/editor` | Vue `Chart`, `RichTextEditor` | ECharts; Tiptap 3 |
 | `@arythmatic/ui/style.css` | For Vue: fonts, tokens, page defaults, Ant Design fixes, component styles | |
-| `@arythmatic/ui/react` | The React components, plus everything in `theme` | React 19 |
+| `@arythmatic/ui/react` | The React components, plus everything in `theme` | React 19, `@radix-ui/react-tooltip` |
 | `@arythmatic/ui/react/chart`, `/react/editor` | React `Chart`, `RichTextEditor` | ECharts; Tiptap 3 |
 | `@arythmatic/ui/react.css` | For React: fonts, tokens, component styles. No page defaults, so it sits beside Tailwind | |
 | `@arythmatic/ui/theme` | Read, save and apply a person's look; `antTheme()` for Ant's ConfigProvider | Nothing: any app |
@@ -77,7 +77,7 @@ export const AppFrame = ({ children }) => (
 
 Put the same no-flash script in the layout's `<head>`, and `suppressHydrationWarning` on `<html>`. The page background and text colour are yours to set: `background: var(--bg); color: var(--text); font-family: var(--font)`.
 
-Names and looks match the Vue ones. React has no Ant Design here, so it also gets `Button`, `TextField`, `TextArea`, `SelectField`, `Modal`, `Popover` and a plain `DataTable`.
+Names and looks match the Vue ones. React has no Ant Design here, so it also gets `Button`, `TextField`, `TextArea`, `SelectField`, `Modal`, `Popover` and a plain `DataTable`, plus `Tooltip` and `Alert`.
 
 ## Components
 
@@ -92,6 +92,7 @@ Each file in `src/components` opens with an example.
 | Text | `RichTextEditor` |
 | A table cell | `StatusPill`, `PersonCell`, `PersonAvatar`, `ProgressCell`, `MoneyCell`, `RelativeTime`, `RowActionsMenu` |
 | Actions | `IconButton`, `confirmDanger()` |
+| Feedback | `toast()` with `ToastHost`, `Banner`, `Spinner`, `SkeletonText`, `SkeletonTable`, `SkeletonCards`, `SkeletonList`; React also `Tooltip`, `Alert` |
 | Helpers | `money`, `relativeTime`, `exactDateTime`, `initials`, `humanize`, `tagTone`, `actionsColumn` |
 | CSS classes | `ary-page`, `ary-surface`, `ary-chip`, `ary-date-chip` (`late`, `ok`), `ary-delta` (`up`, `down`, `flat`), `ary-ref`, `ary-muted`, `ary-small`, `ary-ellipsis`, `ary-sr` |
 
@@ -100,6 +101,15 @@ In Vue, for everything else (buttons, forms, modals, dates) use Ant Design Vue d
 **Other languages:** the few words the components say themselves are in `labels`. Set them with `Object.assign(labels, { retry: t('common.retry') })`, again when the language changes.
 
 **Charts:** `npm install echarts`. Two measures on different scales are two charts, never two axes; parts of a whole are a `DistBar`, not a pie. At most five series, always in the same order.
+
+**Feedback** (see each file's opening comment; the Feedback page in `npm run dev` shows every state):
+
+- **Toast**: `toast.success('Invoice sent', { action: { label: 'Undo', onClick } })`, also `.info`, `.warning`, `.error`, `.loading`, `.promise(p, { loading, success, error })`, `.dismiss(id?)`. A string second argument is the description, as the LMS store has it. Put one `<ToastHost />` at the app's root; the same store serves Vue and React. For something that just happened and passes. Not for a field's error (say it at the field), a choice the person must make (a modal) or a state of the account (a Banner). Replaces the LMS `toast.store`, Ant's `message` and `notification`, and the React apps' toast libraries.
+- **Spinner**: a short wait in a small place. Vue: `<a-spin>` already looks like it (style.css); `Spinner` is for inline spots and has the same markup as React's. Waiting for a table, cards or a list? Use its skeleton: it shows the shape that is coming.
+- **Skeletons**: `SkeletonTable` (DataTable shows it on its own for the first load), `SkeletonCards` (CardGrid and EntityCard), `SkeletonList`, `SkeletonText`. Only for the first load; a reload keeps what is there. Replaces the apps' own grey boxes and `a-skeleton` blocks shaped by hand (Ant's `a-skeleton` is restyled too).
+- **Tooltip**: a few words on hover, keyboard focus or long press. `IconButton` shows its name as one; `noTooltip` turns that off. Vue uses `<a-tooltip>` (restyled); React gets `Tooltip` on Radix. Never the only place something is said.
+- **Alert and Banner**: `info`, `success`, `warning`, `error`. An alert is about one part of a page and stays until fixed: Vue uses `<a-alert show-icon>` (restyled), React `Alert`. A `Banner` is about the whole app or account, full width at the top, one at a time; it replaces the LMS `TrialBanner` and `BillingStatusBanner` shells. Errors are read out at once.
+- **StatusPill** has `info` and Meetings' `live` (a pulsing red dot, still for reduced motion), `scheduled`, `soon`. Meetings' map: in_progress and live to `live`, waiting to `soon`, ended to `neutral`, cancelled to `danger`.
 
 **Editor:** `npm install @tiptap/vue-3 @tiptap/pm @tiptap/core @tiptap/starter-kit @tiptap/extension-image @tiptap/extensions` (`@tiptap/react` for React). It gives HTML; clean it on the server before showing it to others. Formatting it has no button for (colours, alignment, tables) is dropped when old text is opened, so check your saved content before switching to it.
 
