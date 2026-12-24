@@ -1,7 +1,9 @@
-export type PillTone = 'success' | 'neutral' | 'warn' | 'danger' | 'brand'
+/** `info`: LMS's blue notes. `live`, `scheduled`, `soon`: a meeting's or webinar's time (Meetings' status map); `live` pulses. */
+export type PillTone = 'success' | 'neutral' | 'warn' | 'danger' | 'brand' | 'info' | 'live' | 'scheduled' | 'soon'
 /** StatusPill's solid colour for each tone. */
 export const toneColor: Record<PillTone, string> = {
   success: 'var(--success)', neutral: 'var(--muted)', warn: 'var(--warning)', danger: 'var(--danger)', brand: 'var(--primary)',
+  info: 'var(--tint-2-ink)', live: 'var(--danger)', scheduled: 'var(--primary)', soon: 'var(--warning)',
 }
 
 const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [

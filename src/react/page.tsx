@@ -16,9 +16,9 @@ export const PageHeader = ({ title, summary, breadcrumb, actions }: { title: str
   </header>
 )
 
-/** A row's state: a coloured dot on a soft tint. `color` for sets of stages with one colour each. */
+/** A row's state: a coloured dot on a soft tint. `color` for sets of stages with one colour each; `live` pulses (not with reduced motion). */
 export const StatusPill = ({ tone = 'neutral', color, children }: { tone?: PillTone; color?: string; children: ReactNode }) =>
-  <span className="ary-pill" style={{ backgroundColor: color ?? toneColor[tone] }}><span className="ary-pill__text">{children}</span></span>
+  <span className={cx('ary-pill', tone === 'live' && 'live')} style={{ backgroundColor: color ?? toneColor[tone] }}><span className="ary-pill__text">{children}</span></span>
 
 export interface StatCard { label: string; value: string | number; hint?: string; /** Good or bad, not the sign: fewer refunds is `up` */ trend?: { text: string; direction: 'up' | 'down' | 'flat' } }
 export const StatCards = ({ stats, loading }: { stats: StatCard[]; loading?: boolean }) => (

@@ -487,3 +487,9 @@ a.ary-person__name:hover { color: var(--primary-ink); }
 :is(.ary-alert, .ary-banner).warning :is(.ary-alert__icon, .ary-banner__icon) { color: var(--warning); }
 :is(.ary-alert, .ary-banner).error :is(.ary-alert__icon, .ary-banner__icon) { color: var(--down-fg); }
 :is(.ary-alert, .ary-banner, .ary-toast) .ary-dismiss { color: var(--text-2); }
+
+/* ---- StatusPill: live ---- */
+.ary-pill.live { text-transform: uppercase; letter-spacing: .04em; }
+.ary-pill.live::before { animation: ary-live calc(var(--dur-slow) * 5) var(--ease-out) infinite; }
+@keyframes ary-live { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 60%, transparent); } to { box-shadow: 0 0 0 var(--space-1) transparent; } }
+@media (prefers-reduced-motion: reduce) { .ary-pill.live::before { animation: none; } }
