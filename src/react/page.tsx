@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { isValidElement, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { compactCount, distParts, exactDateTime, initials, money, percent, personColor, relativeTime, tint, toDate, toneColor, type DistPart, type PillTone } from '../format'
 import { clampPage } from '../paging'
 import { Button, cx, MenuItems, Own, Popover } from './basics'
 import { RowActionsMenu, type RowAction } from './dropdown'
+import { Breadcrumb } from './nav'
 import { Pagination } from './pagination'
 import { labels, useLink } from './theme'
 
@@ -10,7 +11,8 @@ import { labels, useLink } from './theme'
 export const PageHeader = ({ title, summary, breadcrumb, actions }: { title: string; summary?: ReactNode; breadcrumb?: ReactNode; actions?: ReactNode }) => (
   <header className="ary-header">
     <div className="ary-header__text">
-      {breadcrumb && <nav className="ary-header__line" aria-label="Breadcrumb">{breadcrumb}</nav>}
+      {/* A Breadcrumb is its own landmark */}
+      {breadcrumb && (isValidElement(breadcrumb) && breadcrumb.type === Breadcrumb ? <div className="ary-header__line">{breadcrumb}</div> : <nav className="ary-header__line" aria-label={labels.breadcrumb}>{breadcrumb}</nav>)}
       <h1 className="ary-header__title">{title}</h1>
       {summary && <div className="ary-header__line">{summary}</div>}
     </div>

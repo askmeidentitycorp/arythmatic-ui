@@ -10,4 +10,5 @@ export { AppShell, type NavItem, type NavSection } from './AppShell'
 // navigation and data
 export { DropdownMenu, RowActionsMenu, type DropdownItem, type RowAction } from './dropdown'
 export { Pagination, type PaginationProps } from './pagination'
+export { Badge, Breadcrumb, type BreadcrumbItem } from './nav'
 export { clampPage, pageCount, pageItems, rangeText } from '../paging'

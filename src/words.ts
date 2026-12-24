@@ -61,5 +61,7 @@ export const words = {
   pageOf: 'Page {page} of {count}',
   perPage: '{size} per page',
   rowsPerPage: 'Rows per page',
+  breadcrumb: 'Breadcrumb',
+  showFullPath: 'Show the full path',
 }
 export type Labels = typeof words
