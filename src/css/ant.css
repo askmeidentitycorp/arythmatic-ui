@@ -102,7 +102,7 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 .ant-dropdown .ant-dropdown-menu-item-group-title { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--muted); }
 .ant-dropdown .ant-dropdown-menu-item:focus-visible, .ant-dropdown .ant-dropdown-menu-item-active:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: calc(-1 * var(--focus-ring-width)); }
 .ant-dropdown .ant-dropdown-menu-item-danger:not(.ant-dropdown-menu-item-disabled):hover { background: var(--down-bg); color: var(--down-fg); }
-[data-mode="dark"] .ant-dropdown .ant-dropdown-menu-item-danger:not(.ant-dropdown-menu-item-disabled, :hover) { color: var(--danger); }
+[data-mode="dark"] .ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item.ant-dropdown-menu-item-danger:not(.ant-dropdown-menu-item-disabled, :hover) { color: var(--danger); }
 /* Dates: round days, an amber fill for the picked one, a ring for today, soft amber between the ends of a range */
 .ant-picker-dropdown .ant-picker-header-view { font-family: var(--font-display); font-weight: var(--weight-semibold); color: var(--ink); }
 .ant-picker-dropdown .ant-picker-content th { color: var(--muted); font-size: var(--text-xs); font-weight: var(--weight-medium); }
