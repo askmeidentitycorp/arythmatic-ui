@@ -69,5 +69,12 @@ export const words = {
   previousMonth: 'Previous month',
   nextMonth: 'Next month',
   months: 'Months',
+  commandPalette: 'Command palette',
+  searchCommands: 'Type a command or search',
+  recent: 'Recent',
+  noResults: 'No results',
+  toMove: 'to move',
+  toChoose: 'to choose',
+  toClose: 'to close',
 }
 export type Labels = typeof words

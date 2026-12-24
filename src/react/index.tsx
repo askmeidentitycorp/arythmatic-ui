@@ -11,4 +11,8 @@ export { AppShell, type NavItem, type NavSection } from './AppShell'
 export { DropdownMenu, RowActionsMenu, type DropdownItem, type RowAction } from './dropdown'
 export { Pagination, type PaginationProps } from './pagination'
 export { Badge, Breadcrumb, type BreadcrumbItem } from './nav'
+export { CommandPalette, type CommandPaletteProps } from './commandPalette'
 export { clampPage, pageCount, pageItems, rangeText } from '../paging'
+export { groupCommands, hotkeyKeys, hotkeyMatches, type CommandGroup } from '../commands'
+/** A command for the React CommandPalette: its `icon` is any React node. */
+export type Command = import('../commands').Command<import('react').ReactNode>
