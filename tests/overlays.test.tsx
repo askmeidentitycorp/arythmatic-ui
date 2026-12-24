@@ -1,9 +1,13 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useRef, useState } from 'react'
-import { afterEach, expect, it, vi } from 'vitest'
-import { Button, Drawer, Modal, TextField } from '../src/react'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { Button, Checkbox, Drawer, Modal, RadioGroup, Switch, Tabs, TextField } from '../src/react'
 
-afterEach(cleanup)
+beforeEach(() => {
+  // Radix sizes its hidden form inputs with ResizeObserver; jsdom has none
+  vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })
+})
+afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
 it('Drawer is a named dialog: focus in on the first field, Escape closes the top one, focus goes back', async () => {
   function Page() {
@@ -66,4 +70,58 @@ it('Modal takes initialFocusRef, a name without a title, and can ignore clicks o
 it('Modal labelledBy names it from the page’s own heading', () => {
   render(<Modal open onClose={() => {}} labelledBy="h"><h3 id="h">Pick a file</h3></Modal>)
   expect(screen.getByRole('dialog', { name: 'Pick a file' })).toBeTruthy()
+})
+
+it('Tabs: one panel at a time, named by its tab; disabled tabs and counts', () => {
+  const onValueChange = vi.fn()
+  render(<Tabs label="Sections" onValueChange={onValueChange} tabs={[
+    { value: 'a', label: 'Details', content: 'Details panel' },
+    { value: 'b', label: 'Files', count: 1200, disabled: true, content: 'Files panel' },
+    { value: 'c', label: 'Activity', content: 'Activity panel' },
+  ]} />)
+  expect(screen.getByRole('tablist', { name: 'Sections' })).toBeTruthy()
+  expect(screen.getByRole('tabpanel').textContent).toBe('Details panel')
+  expect(screen.getByRole('tab', { name: /Files/ }).textContent).toContain('1,200')
+  const files = screen.getByRole<HTMLButtonElement>('tab', { name: /Files/ })
+  expect(files.disabled).toBe(true)
+  fireEvent.mouseDown(screen.getByRole('tab', { name: 'Activity' }), { button: 0 })
+  expect(onValueChange).toHaveBeenCalledWith('c')
+  expect(screen.getByRole('tabpanel').textContent).toBe('Activity panel')
+  expect(document.getElementById(screen.getByRole('tabpanel').getAttribute('aria-labelledby')!)!.textContent).toBe('Activity')
+})
+
+it('Checkbox, Switch and RadioGroup are labelled, described, and report changes', () => {
+  const onCheck = vi.fn()
+  const onSwitch = vi.fn()
+  const onPick = vi.fn()
+  render(<>
+    <Checkbox label="Email me a copy" hint="To the address on file." onCheckedChange={onCheck} />
+    <Checkbox label="Some rows" checked="indeterminate" />
+    <Switch label="Notify me" error="Turn this on to get replies." onCheckedChange={onSwitch} />
+    <Switch label="Archived" disabled />
+    <RadioGroup label="Billing" hint="You can change it later." defaultValue="m" onValueChange={onPick} options={[{ value: 'm', label: 'Monthly' }, { value: 'y', label: 'Yearly', hint: 'Two months free.' }, { value: 'l', label: 'Lifetime', disabled: true }]} />
+  </>)
+  const box = screen.getByRole('checkbox', { name: 'Email me a copy' })
+  expect(document.getElementById(box.getAttribute('aria-describedby')!)!.textContent).toBe('To the address on file.')
+  fireEvent.click(box)
+  expect(onCheck).toHaveBeenCalledWith(true)
+  expect(box.getAttribute('aria-checked')).toBe('true')
+  fireEvent.click(screen.getByText('Email me a copy')) // the label toggles it too
+  expect(onCheck).toHaveBeenLastCalledWith(false)
+  expect(screen.getByRole('checkbox', { name: 'Some rows' }).getAttribute('aria-checked')).toBe('mixed')
+
+  const sw = screen.getByRole('switch', { name: 'Notify me' })
+  expect(sw.getAttribute('aria-invalid')).toBe('true')
+  expect(document.getElementById(sw.getAttribute('aria-describedby')!)!.className).toContain('error')
+  fireEvent.click(sw)
+  expect(onSwitch).toHaveBeenCalledWith(true)
+  expect(screen.getByRole<HTMLButtonElement>('switch', { name: 'Archived' }).disabled).toBe(true)
+
+  const group = screen.getByRole('radiogroup', { name: 'Billing' })
+  expect(document.getElementById(group.getAttribute('aria-describedby')!)!.textContent).toBe('You can change it later.')
+  const yearly = screen.getByRole('radio', { name: 'Yearly' })
+  expect(document.getElementById(yearly.getAttribute('aria-describedby')!)!.textContent).toBe('Two months free.')
+  fireEvent.click(yearly)
+  expect(onPick).toHaveBeenCalledWith('y')
+  expect(screen.getByRole<HTMLButtonElement>('radio', { name: 'Lifetime' }).disabled).toBe(true)
 })

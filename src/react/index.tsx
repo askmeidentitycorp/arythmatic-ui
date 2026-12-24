@@ -10,3 +10,4 @@ export { AppShell, type NavItem, type NavSection } from './AppShell'
 // overlays and forms
 export { type DialogProps } from './basics'
 export { Drawer, type DrawerProps } from './overlays'
+export { Checkbox, RadioGroup, Switch, Tabs, type RadioOption, type TabItem } from './choices'
