@@ -9,7 +9,7 @@ See everything: `npm install && npm run dev`, then `/` for Vue and `/react.html`
 | `@arythmatic/ui` | The Vue components, plus everything in `theme` | Vue 3.5, Ant Design Vue 4, vue-router 4 or 5 |
 | `@arythmatic/ui/chart`, `/editor` | Vue `Chart`, `RichTextEditor` | ECharts; Tiptap 3 |
 | `@arythmatic/ui/style.css` | For Vue: fonts, tokens, page defaults, Ant Design fixes, component styles | |
-| `@arythmatic/ui/react` | The React components, plus everything in `theme` | React 19 |
+| `@arythmatic/ui/react` | The React components, plus everything in `theme` | React 19, five Radix packages (below) |
 | `@arythmatic/ui/react/chart`, `/react/editor` | React `Chart`, `RichTextEditor` | ECharts; Tiptap 3 |
 | `@arythmatic/ui/react.css` | For React: fonts, tokens, component styles. No page defaults, so it sits beside Tailwind | |
 | `@arythmatic/ui/theme` | Read, save and apply a person's look; `antTheme()` for Ant's ConfigProvider | Nothing: any app |
@@ -57,6 +57,10 @@ The fonts come with the CSS: remove any Google Fonts links. In `index.html`, app
 
 ## Set up a React app
 
+```bash
+npm install @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-checkbox @radix-ui/react-switch @radix-ui/react-radio-group
+```
+
 ```tsx
 // app/layout.tsx (Next.js)
 import '@arythmatic/ui/react.css'
@@ -77,7 +81,7 @@ export const AppFrame = ({ children }) => (
 
 Put the same no-flash script in the layout's `<head>`, and `suppressHydrationWarning` on `<html>`. The page background and text colour are yours to set: `background: var(--bg); color: var(--text); font-family: var(--font)`.
 
-Names and looks match the Vue ones. React has no Ant Design here, so it also gets `Button`, `TextField`, `TextArea`, `SelectField`, `Modal`, `Popover` and a plain `DataTable`.
+Names and looks match the Vue ones. React has no Ant Design here, so it also gets `Button`, `TextField`, `TextArea`, `SelectField`, `Modal`, `Drawer`, `Tabs`, `Checkbox`, `Switch`, `RadioGroup`, `Popover` and a plain `DataTable`. The dialogs and choices are built on Radix, for the keyboard and screen-reader work; in jsdom tests, stub `ResizeObserver`.
 
 ## Components
 
@@ -92,6 +96,7 @@ Each file in `src/components` opens with an example.
 | Text | `RichTextEditor` |
 | A table cell | `StatusPill`, `PersonCell`, `PersonAvatar`, `ProgressCell`, `MoneyCell`, `RelativeTime`, `RowActionsMenu` |
 | Actions | `IconButton`, `confirmDanger()` |
+| Overlays and forms | `Drawer`, `Field`, `SelectField` (Vue); `Drawer`, `Modal`, `Tabs`, `Checkbox`, `Switch`, `RadioGroup` (React) |
 | Helpers | `money`, `relativeTime`, `exactDateTime`, `initials`, `humanize`, `tagTone`, `actionsColumn` |
 | CSS classes | `ary-page`, `ary-surface`, `ary-chip`, `ary-date-chip` (`late`, `ok`), `ary-delta` (`up`, `down`, `flat`), `ary-ref`, `ary-muted`, `ary-small`, `ary-ellipsis`, `ary-sr` |
 
@@ -102,6 +107,18 @@ In Vue, for everything else (buttons, forms, modals, dates) use Ant Design Vue d
 **Charts:** `npm install echarts`. Two measures on different scales are two charts, never two axes; parts of a whole are a `DistBar`, not a pie. At most five series, always in the same order.
 
 **Editor:** `npm install @tiptap/vue-3 @tiptap/pm @tiptap/core @tiptap/starter-kit @tiptap/extension-image @tiptap/extensions` (`@tiptap/react` for React). It gives HTML; clean it on the server before showing it to others. Formatting it has no button for (colours, alignment, tables) is dropped when old text is opened, so check your saved content before switching to it.
+
+## Overlays and forms
+
+**Drawer** (Vue and React): a panel over the page from the right, left or bottom, for a record's details, a filter set or a short form beside the list it changes. `size` small, middle or large; on phones a side drawer comes up as a bottom sheet (`phoneSheet={false}` keeps it at the side). It is a named dialog: Tab stays inside, Escape closes the top one wherever focus is, and focus goes back to what opened it. Not for a question that needs an answer first (a modal), nor for the app's navigation (AppShell has its own). Vue's wraps Ant's `a-drawer`, which has no dialog role, no focus trap and no focus return; use it in place of `a-drawer` (the LMS dashboard has 27 files of them). React's replaces Notes' `AIChatDrawer` and `MobileDrawer` panels.
+
+**Modal** (React): on Radix Dialog now, with the same props as before plus `description`, `size`, `initialFocusRef`, `labelledBy`, `ariaLabel` and `closeOnBackdrop` from Connect's `components/shared/Modal.tsx`, which it replaces, as it does Notes' `components/ui/Modal.tsx`. Focus starts on the first field (or `data-first`, or `initialFocusRef`), never on the ✕.
+
+**Field and SelectField** (Vue): a label, a hint, an error and `required` for one Ant control. Ant's Select, Switch and DatePicker have no name outside `<a-form-item name>`, which fails axe's critical checks; inside a Field they are named and described. `<Field label="Notify me" v-slot="f"><a-switch v-bind="f" v-model:checked="on" /></Field>`; for a select, `<SelectField v-model:value="plan" label="Plan" :options="plans" />`, which also fixes what Ant's combobox says while closed. In an `a-form` with `name` on each item, Ant labels them already; Field is for everything else.
+
+**Tabs** (React): pills over panels, "Details, Activity, Files". To filter one list, use `StatusTabs`, which has no panels. Vue keeps Ant's `a-tabs`.
+
+**Checkbox, Switch, RadioGroup** (React): labelled, with `hint`, `error` and `disabled`. Amber when on, with a dark mark; the off edge is `--muted`, 3:1 on every surface. A Switch acts at once; in a form saved with a button, use a Checkbox. More than about six options, a `SelectField`. Vue keeps Ant's, restyled to match.
 
 ## Design rules
 
