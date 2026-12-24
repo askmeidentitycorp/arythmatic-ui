@@ -12,6 +12,7 @@ import Charts from './Charts.vue'
 import EditorPage from './EditorPage.vue'
 import Forms from './Forms.vue'
 import List from './List.vue'
+import Navigation from './Navigation.vue'
 import States from './States.vue'
 
 setupTheme('ary-ui.theme')
@@ -19,5 +20,6 @@ createApp(App)
   .use(createRouter({ history: createWebHashHistory(), routes: [
     { path: '/', component: List }, { path: '/forms', component: Forms }, { path: '/states', component: States },
     { path: '/cards', component: Cards }, { path: '/charts', component: Charts }, { path: '/editor', component: EditorPage },
+    { path: '/navigation', component: Navigation },
   ] }))
   .mount('#app')

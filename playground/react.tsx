@@ -11,6 +11,7 @@ import { AppShell, BulkActionBar, Button, CardGrid, DataTable, DistBar, EmptySta
 import { Chart, chartColors } from '../src/react/chart'
 import { RichTextEditor } from '../src/react/editor'
 import { courses, message, months, overdue, paid, picture } from './data'
+import { Navigation } from './ReactNavigation'
 
 // What Tailwind's reset gives the React apps
 document.head.insertAdjacentHTML('beforeend', '<style>*,::before,::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--font)}</style>')
@@ -74,9 +75,9 @@ function App() {
   return (
     <ThemeProvider storageKey="ary-ui.theme" link={stable}>
       <AppShell appName="Arythmatic UI" storageKey="ary-ui.collapsed" path={path} user={{ name: 'Asha Rao', sub: 'Admin' }} userMenu={[{ key: 'out', label: 'Sign out', onClick() {} }]}
-        nav={[{ title: 'React', items: [{ label: 'List page', href: '/', icon: <Icon svg={users} />, badge: 3 }, { label: 'Cards', href: '/courses', icon: <Icon svg={book} /> }, { label: 'Charts and more', href: '/rest', icon: <Icon svg={bell} /> }] }]}
+        nav={[{ title: 'React', items: [{ label: 'List page', href: '/', icon: <Icon svg={users} />, badge: 3 }, { label: 'Cards', href: '/courses', icon: <Icon svg={book} /> }, { label: 'Charts and more', href: '/rest', icon: <Icon svg={bell} /> }, { label: 'Navigation and data', href: '/nav', icon: <Icon svg={users} /> }] }]}
         bottomNav={[{ label: 'Vue version', href: '/index.html', icon: <Icon svg={book} />, external: true }]}>
-        <div className="ary-page">{path === '/courses' ? <Courses /> : path === '/rest' ? <Rest /> : <People />}</div>
+        <div className="ary-page">{path === '/courses' ? <Courses /> : path === '/rest' ? <Rest /> : path === '/nav' ? <Navigation /> : <People />}</div>
       </AppShell>
     </ThemeProvider>
   )
