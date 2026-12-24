@@ -6,3 +6,7 @@ export { AppearancePicker, labels, ThemeProvider, useTheme, type LinkComponent, 
 export { ArythmaticLogo, Button, ConfirmDanger, Icon, IconButton, MenuItems, Modal, Popover, RowActionsMenu, SelectField, TextArea, TextField, type ButtonProps, type DangerConfirm, type MenuItem, type RowAction } from './basics'
 export * from './page'
 export { AppShell, type NavItem, type NavSection } from './AppShell'
+
+// navigation and data
+export { Pagination, type PaginationProps } from './pagination'
+export { clampPage, pageCount, pageItems, rangeText } from '../paging'

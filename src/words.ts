@@ -50,5 +50,16 @@ export const words = {
   imageText: 'What the image shows',
   apply: 'Apply',
   remove: 'Remove',
+  // navigation and data
+  pagination: 'Pagination',
+  previousPage: 'Previous page',
+  nextPage: 'Next page',
+  page: 'Page',
+  /** "1–20 of 128": {from}, {to} and {total} are filled in */
+  rangeOf: '{from}–{to} of {total}',
+  /** "Page 3 of 7" on phones */
+  pageOf: 'Page {page} of {count}',
+  perPage: '{size} per page',
+  rowsPerPage: 'Rows per page',
 }
 export type Labels = typeof words
