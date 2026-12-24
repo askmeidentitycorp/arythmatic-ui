@@ -31,3 +31,6 @@ export { default as MoneyCell } from './components/MoneyCell.vue'
 export { default as RelativeTime } from './components/RelativeTime.vue'
 export { default as IconButton } from './components/IconButton.vue'
 export { default as RowActionsMenu, type RowAction } from './components/RowActionsMenu.vue'
+
+// overlays and forms
+export { default as Drawer } from './components/Drawer.vue'

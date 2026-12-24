@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
+import * as Dialog from '@radix-ui/react-dialog'
+import { useEffect, useId, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
 import { logo } from '../logo'
 import { sized, svg, type SvgName } from '../svg'
 import { labels } from './theme'
@@ -54,29 +55,79 @@ export function SelectField({ label, hint, error, className, ...rest }: FieldOwn
   return <FieldBox {...f} {...{ label, hint, error }}><select id={f.id} className={cx('ary-input', className)} aria-invalid={!!error || undefined} aria-describedby={f.note} {...rest} /></FieldBox>
 }
 
-/** A dialog over the page: <Modal open={open} title="Rename" onClose={close} footer={<Button variant="primary">Save</Button>}>…</Modal>. Escape and the backdrop close it. */
-export function Modal({ open, title, onClose, footer, children }: { open: boolean; title: string; onClose: () => void; footer?: ReactNode; children?: ReactNode }) {
-  const ref = useRef<HTMLDialogElement>(null)
-  const id = useId()
-  useEffect(() => {
-    const d = ref.current
-    if (!d || !open) return
-    const before = document.activeElement as HTMLElement | null
-    d.showModal()
-    // The browser would pick the ✕
-    d.querySelector<HTMLElement>('[data-first], input:not(:disabled), select:not(:disabled), textarea:not(:disabled)')?.focus()
-    return () => { d.close(); before?.focus() }
-  }, [open])
-  if (!open) return null
+/** Where focus goes when a Modal or Drawer opens, and back to when it closes. The browser would pick the ✕ first. */
+const FIRST_FIELD = '[data-first], input:not(:disabled), select:not(:disabled), textarea:not(:disabled)'
+export function useDialogFocus(initialFocusRef?: RefObject<HTMLElement | null>) {
+  const before = useRef<HTMLElement | null>(null)
+  return {
+    onOpenAutoFocus(e: Event) {
+      e.preventDefault()
+      before.current = document.activeElement as HTMLElement | null
+      const box = e.currentTarget as HTMLElement
+      ;(initialFocusRef?.current ?? box.querySelector<HTMLElement>(FIRST_FIELD) ?? box).focus()
+    },
+    // Back to whatever was focused, even with no Radix trigger (Radix alone would drop it on <body>).
+    onCloseAutoFocus(e: Event) { e.preventDefault(); if (before.current?.isConnected) before.current.focus() },
+  }
+}
+/** What Modal and Drawer share: how they're named, and how they close. */
+export interface DialogProps {
+  open: boolean
+  onClose: () => void
+  /** The heading, and the dialog's name. Leave out only with `labelledBy` or `ariaLabel`. */
+  title?: ReactNode
+  /** A sentence under the title, read out with it */
+  description?: ReactNode
+  /** id of your own heading inside, in place of `title` */
+  labelledBy?: string
+  /** A name for a dialog with no heading, such as a search palette */
+  ariaLabel?: string
+  /** Gets focus on open, in place of the first field */
+  initialFocusRef?: RefObject<HTMLElement | null>
+  /** false: a click on the dimmed page doesn't close it (Escape and ✕ still do) */
+  closeOnBackdrop?: boolean
+  footer?: ReactNode
+  className?: string
+  children?: ReactNode
+}
+/** The Radix content props for a DialogProps; the parts are drawn by the caller. */
+export function useDialogContent({ labelledBy, ariaLabel, initialFocusRef, closeOnBackdrop = true }: DialogProps) {
+  return {
+    ...useDialogFocus(initialFocusRef),
+    ...(labelledBy && { 'aria-labelledby': labelledBy }),
+    ...(ariaLabel && { 'aria-label': ariaLabel }),
+    onPointerDownOutside: closeOnBackdrop ? undefined : (e: Event) => e.preventDefault(),
+  }
+}
+/** The title and description, for Modal and Drawer */
+export const DialogTitles = ({ title, description }: Pick<DialogProps, 'title' | 'description'>) => <div className="ary-dialog__titles">
+  {title != null && <Dialog.Title>{title}</Dialog.Title>}
+  {description != null && <Dialog.Description className="ary-dialog__description">{description}</Dialog.Description>}
+</div>
+
+/**
+ * A dialog over the page: <Modal open={open} title="Rename" onClose={close} footer={<Button variant="primary">Save</Button>}>…</Modal>.
+ * Escape, the ✕ and the dimmed page close it; Tab stays inside; focus starts on the first field (or `initialFocusRef`) and goes back after.
+ * Only the top one of several closes on Escape.
+ */
+export function Modal({ size = 'middle', ...p }: DialogProps & { /** small 400, middle 520, large 720 (px at 16 px text) */ size?: 'small' | 'middle' | 'large' }) {
+  const { open, onClose, title, description, footer, className, children } = p
   return (
-    <dialog ref={ref} className="ary-modal" aria-labelledby={id} onCancel={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); onClose() } }}
-      onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="ary-modal__box">
-        <div className="ary-modal__head"><h2 id={id}>{title}</h2><IconButton label={labels.close} size="small" icon={<Own name="x" />} onClick={onClose} /></div>
-        {children}
-        {footer && <div className="ary-modal__foot">{footer}</div>}
-      </div>
-    </dialog>
+    <Dialog.Root open={open} onOpenChange={(o) => { if (!o) onClose() }}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="ary-overlay" />
+        <Dialog.Content className={cx('ary-modal', size !== 'middle' && size, className)} {...useDialogContent(p)}>
+          <div className="ary-modal__box">
+            <div className={cx('ary-modal__head', title == null && 'bare')}>
+              <DialogTitles title={title} description={description} />
+              <Dialog.Close asChild><IconButton label={labels.close} size="small" icon={<Own name="x" />} /></Dialog.Close>
+            </div>
+            {children}
+            {footer && <div className="ary-modal__foot">{footer}</div>}
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }
 

@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useState } from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { AppShell, Button, DataTable, EntityCard, FilterBar, Modal, RowActionsMenu, StatusTabs, TextField, ThemeProvider, useTheme } from '../src/react'
@@ -71,7 +71,7 @@ it('a destructive row action comes last and asks first', async () => {
   expect(remove).not.toHaveBeenCalled()
   expect(document.activeElement?.textContent).toBe('Cancel')
   fireEvent.click(screen.getByText('Cancel'))
-  expect(document.activeElement?.getAttribute('aria-label')).toBe('Actions')
+  await waitFor(() => expect(document.activeElement?.getAttribute('aria-label')).toBe('Actions'))
   fireEvent.click(screen.getByText('Delete'))
   await act(async () => { fireEvent.click(screen.getByText('Delete user')) })
   expect(remove).toHaveBeenCalledOnce()
@@ -83,14 +83,16 @@ it('StatusTabs, TextField, Modal and Button', () => {
   function Page() {
     const [v, set] = useState<string | null>(null)
     return <><StatusTabs label="Status" value={v} onChange={set} tabs={[{ value: null, label: 'All', count: 0 }, { value: 'a', label: 'Active' }]} />
-      <TextField label="Email" error="Enter an email" /><Button loading>Save</Button><Modal open title="Rename" onClose={onClose}>x</Modal></>
+      <TextField label="Email" error="Enter an email" /><Button loading>Save</Button></>
   }
-  render(<Page />)
+  const { unmount } = render(<Page />)
   fireEvent.keyDown(screen.getByRole('tablist'), { key: 'ArrowRight' })
   expect(screen.getByRole('tab', { name: 'Active' }).getAttribute('aria-selected')).toBe('true')
   const input = screen.getByLabelText('Email')
   expect(document.getElementById(input.getAttribute('aria-describedby')!)!.textContent).toBe('Enter an email')
   expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Save' }).disabled).toBe(true)
+  unmount()
+  render(<Modal open title="Rename" onClose={onClose}>x</Modal>)
   fireEvent.click(screen.getByRole('button', { name: 'Close' }))
   expect(onClose).toHaveBeenCalledOnce()
 })

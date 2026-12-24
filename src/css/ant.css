@@ -100,3 +100,15 @@ ary-tutor {
   .ant-layout, body { background: #fff !important; }
   .ary-page { padding: 0 !important; }
 }
+
+/* ---- overlays and forms ---- */
+/* Drawer (components/Drawer.vue): Ant's motion and mask, the library's head, body and foot */
+.ary-drawer-ant .ant-drawer-mask { background: var(--scrim); }
+.ary-drawer-ant .ant-drawer-content { background: var(--surface-solid); color: var(--text); }
+.ary-drawer-ant.ant-drawer-right .ant-drawer-content { border-radius: var(--radius) 0 0 var(--radius); }
+.ary-drawer-ant.ant-drawer-left .ant-drawer-content { border-radius: 0 var(--radius) var(--radius) 0; }
+.ary-drawer-ant.ant-drawer-bottom .ant-drawer-content { border-radius: var(--radius) var(--radius) 0 0; }
+.ary-drawer-ant.sheet .ant-drawer-content-wrapper, .ary-drawer-ant.sheet .ant-drawer-content { max-height: 90dvh; }
+.ary-drawer-ant .ant-drawer-wrapper-body { max-height: inherit; }
+.ary-drawer-ant .ant-drawer-body { display: flex; padding: 0; overflow: hidden; }
+.ary-drawer__panel { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; outline: 0; }
