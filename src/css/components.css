@@ -277,15 +277,15 @@ a.ary-person__name:hover { color: var(--primary-ink); }
 .ary-btn:active { transform: translateY(1px); }
 .ary-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 :is(.ary-btn, .ary-editor__tool):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.ary-input { width: 100%; min-height: 36px; box-sizing: border-box; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
+.ary-input { width: 100%; min-height: 36px; box-sizing: border-box; padding: 6px 12px; border: 1px solid var(--line-input); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
 .ary-input::placeholder { color: var(--placeholder); opacity: 1; }
-.ary-input:hover { border-color: var(--primary-line); }
+.ary-input:hover { border-color: var(--primary); }
 .ary-input:focus { border-color: var(--primary); outline: 3px solid var(--primary-soft); }
 .ary-input[aria-invalid="true"] { border-color: var(--danger); }
 .ary-input:disabled { background: var(--surface-3); color: var(--muted); cursor: not-allowed; }
 
 /* ---- RichTextEditor ---- */
-.ary-editor { border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); }
+.ary-editor { border: 1px solid var(--line-input); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); }
 .ary-editor:focus-within { border-color: var(--primary); }
 .ary-editor.disabled { background: var(--surface-3); }
 .ary-editor.disabled .tiptap { min-height: 0; }
@@ -337,7 +337,7 @@ a.ary-person__name:hover { color: var(--primary-ink); }
 .ary-field label { color: var(--ink); font-weight: 500; }
 .ary-field > span { font-size: 12px; color: var(--muted); }
 .ary-field > .error { color: var(--danger); }
-.ary-search { display: flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); }
+.ary-search { display: flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--line-input); border-radius: 999px; background: var(--surface); }
 .ary-search:focus-within { border-color: var(--primary); outline: 3px solid var(--primary-soft); }
 .ary-search input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: 14px; }
 .ary-search input::placeholder { color: var(--placeholder); opacity: 1; }
