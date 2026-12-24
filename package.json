@@ -47,9 +47,10 @@
   },
   "scripts": {
     "dev": "vite playground --config vite.config.ts",
+    "tokens": "node scripts/build-tokens.mjs",
     "type-check": "vue-tsc --noEmit",
     "test": "vitest run",
-    "build": "vue-tsc --noEmit && vite build && vue-tsc -p tsconfig.build.json"
+    "build": "node scripts/build-tokens.mjs && vue-tsc --noEmit && vite build && vue-tsc -p tsconfig.build.json"
   },
   "peerDependencies": {
     "@tiptap/core": "^3.14.0",

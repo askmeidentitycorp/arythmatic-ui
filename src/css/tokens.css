@@ -2,7 +2,8 @@
  * Arythmatic theme tokens.
  * Three styles (normal, clay, glass) x two modes (light, dark), keyed off
  * <html data-style="…" data-mode="…">. With neither set you get Normal, light.
- * Use these variables, never raw colours. src/theme.ts holds the matching Ant Design values.
+ * Use these variables, never raw colours.
+ * Generated from src/tokens/tokens.json by scripts/build-tokens.mjs: change the JSON, then `npm run tokens`.
  * ------------------------------------------------------------------ */
 :root {
   /* Arythmatic brand type: Stack Sans Text for UI, Stack Sans Headline for headings, names and big numbers */
@@ -14,6 +15,7 @@
   --bg-art: none;
   --surface: #ffffff;
   --surface-solid: #ffffff;
+  --surface-raised: #ffffff; /* menus, pop-overs and dialogs (Ant's colorBgElevated) */
   --surface-2: #fafaf8;
   --surface-3: #f2f0eb;
   --hover: #f6f4ef;
@@ -44,6 +46,7 @@
   --success: #22a06b;
   --radius: 16px;
   --radius-sm: 12px;
+  --radius-control: 10px; /* inputs and selects */
   --card-border: 1px solid var(--line);
   --card-shadow: 0 1px 2px rgba(41, 34, 28, .04);
   --card-blur: none;
@@ -103,6 +106,7 @@
   --bg-art: none;
   --surface: #211d19;
   --surface-solid: #211d19;
+  --surface-raised: #2a241f;
   --surface-2: #25211c;
   --surface-3: #322b24;
   --hover: #2d2721;
@@ -145,6 +149,7 @@
   --bg-art: none;
   --surface: #f7f6f2;
   --surface-solid: #f7f6f2;
+  --surface-raised: #fbfaf7;
   --surface-2: #f3f2ee;
   --surface-3: #e8e6e0;
   --hover: #efede8;
@@ -155,6 +160,7 @@
   --chip-wash: rgba(247, 246, 242, .84);
   --radius: 24px;
   --radius-sm: 16px;
+  --radius-control: 14px; /* inputs and selects */
   /* Cards stay flat; the clay is on the controls. Values are the Figma file's, one-to-one (Figma's shadow blur is
      CSS's blur radius): light from straight above, a bright inner edge on top, a shaded one below, a 1-2 px contact shadow. */
   --card-border: 1px solid var(--line);
@@ -171,12 +177,14 @@
   --assist-border: rgba(255, 255, 255, .7);
   --tile-bg: #f7f6f2;
 }
+
 /* ---- Clay · dark ---- */
 :root[data-style="clay"][data-mode="dark"] {
   --bg: #1c1916;
   --bg-art: none;
   --surface: #26211c;
   --surface-solid: #26211c;
+  --surface-raised: #2f2923;
   --surface-2: #2a241e;
   --surface-3: #1f1b17;
   --hover: #2f2923;
@@ -204,6 +212,7 @@
   --bg-art: radial-gradient(60% 50% at 12% 8%, rgba(255, 197, 61, .38), transparent 70%), radial-gradient(55% 45% at 92% 88%, rgba(255, 138, 64, .26), transparent 70%), radial-gradient(40% 35% at 70% 20%, rgba(255, 220, 150, .30), transparent 70%);
   --surface: rgba(255, 255, 255, .62);
   --surface-solid: #fbfaf8;
+  --surface-raised: #ffffff;
   --surface-2: rgba(255, 255, 255, .4);
   --surface-3: rgba(41, 34, 28, .07);
   --hover: rgba(255, 255, 255, .75);
@@ -216,6 +225,7 @@
   --chip-wash: rgba(255, 255, 255, .8);
   --radius: 20px;
   --radius-sm: 14px;
+  --radius-control: 12px; /* inputs and selects */
   --card-border: 1px solid rgba(255, 255, 255, .95);
   --card-shadow: 0 1px 1px rgba(41, 34, 28, .03), 0 12px 32px -12px rgba(41, 34, 28, .16), inset 0 1px 0 #fff;
   --card-blur: blur(18px) saturate(1.5);
@@ -231,12 +241,14 @@
   --assist-border: rgba(255, 255, 255, .95);
   --tile-bg: rgba(255, 255, 255, .7);
 }
+
 /* ---- Glass · dark ---- */
 :root[data-style="glass"][data-mode="dark"] {
   --bg: #120f0c;
   --bg-art: radial-gradient(60% 50% at 12% 8%, rgba(166, 106, 0, .42), transparent 70%), radial-gradient(55% 45% at 92% 88%, rgba(154, 58, 12, .36), transparent 70%), radial-gradient(40% 35% at 70% 20%, rgba(120, 80, 20, .30), transparent 70%);
   --surface: rgba(41, 34, 28, .5);
   --surface-solid: #221d18;
+  --surface-raised: #221d18;
   --surface-2: rgba(255, 255, 255, .04);
   --surface-3: rgba(255, 255, 255, .08);
   --hover: rgba(255, 255, 255, .07);
@@ -271,4 +283,3 @@
   --assist-border: rgba(255, 255, 255, .1);
   --tile-bg: rgba(255, 255, 255, .07);
 }
-

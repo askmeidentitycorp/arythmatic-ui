@@ -277,7 +277,7 @@ a.ary-person__name:hover { color: var(--primary-ink); }
 .ary-btn:active { transform: translateY(1px); }
 .ary-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 :is(.ary-btn, .ary-editor__tool):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.ary-input { width: 100%; min-height: 36px; box-sizing: border-box; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
+.ary-input { width: 100%; min-height: 36px; box-sizing: border-box; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
 .ary-input::placeholder { color: var(--placeholder); opacity: 1; }
 .ary-input:hover { border-color: var(--primary-line); }
 .ary-input:focus { border-color: var(--primary); outline: 3px solid var(--primary-soft); }
@@ -351,13 +351,13 @@ a.ary-person__name:hover { color: var(--primary-ink); }
 .ary-table tr:is(.selected, .ant-table-row-selected) .ary-muted { color: var(--text-2); }
 .ary-table__check { width: 20px; }
 .ary-table__check input { display: block; width: 16px; height: 16px; margin: 0; accent-color: var(--primary); cursor: pointer; }
-.ary-modal { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-solid); color: var(--text); font-size: 14px; box-shadow: var(--shadow-pop); }
+.ary-modal { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-raised); color: var(--text); font-size: 14px; box-shadow: var(--shadow-pop); }
 .ary-modal::backdrop { background: var(--scrim); }
 .ary-modal__box { padding: 20px 24px; }
 .ary-modal__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .ary-modal__head h2 { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); }
 .ary-modal__foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 24px; }
-.ary-popover { position: fixed; inset: auto; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-solid); color: var(--text); font-family: var(--font); font-size: 14px; box-shadow: var(--shadow-pop); }
+.ary-popover { position: fixed; inset: auto; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-raised); color: var(--text); font-family: var(--font); font-size: 14px; box-shadow: var(--shadow-pop); }
 .ary-popover.menu { min-width: 168px; max-width: min(320px, calc(100vw - 16px)); max-height: min(24rem, 60vh); padding: 6px; overflow-y: auto; }
 .ary-popover__item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; box-sizing: border-box; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 .ary-popover__item:is(:hover, :focus-visible) { background: var(--hover); color: var(--ink); outline: 0; }

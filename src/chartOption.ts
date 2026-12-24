@@ -2,18 +2,12 @@ import { BarChart, LineChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent } from 'echarts/components'
 import { init, use } from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
+import { chartColors, chartInk } from './tokens/generated'
 
 use([BarChart, LineChart, GridComponent, TooltipComponent, CanvasRenderer])
 
-/**
- * Series colours in their fixed order: amber, blue, clay red, green, violet. They tell apart with every common kind of
- * colour blindness and hold 3:1 on the card, in light and dark; neighbours are what was checked, so don't reorder them.
- * ECharts draws on a canvas, so the CSS variables can't reach it.
- */
-export const chartColors = {
-  light: ['#c98600', '#2f6fc4', '#d0553a', '#178f6c', '#8a55b5'],
-  dark: ['#d08a00', '#3987e5', '#d95f45', '#25a07a', '#a074d0'],
-}
+/** Series colours in their fixed order (amber, blue, clay red, green, violet), from tokens.json; don't reorder them. */
+export { chartColors }
 
 export interface ChartSeries { name: string; data: (number | null)[] }
 export interface ChartProps {
@@ -38,9 +32,7 @@ export const plain = (v: number) => new Intl.NumberFormat().format(v)
 const compact = (v: number) => new Intl.NumberFormat(undefined, { notation: Math.abs(v) >= 10000 ? 'compact' : 'standard', maximumFractionDigits: 1 }).format(v)
 
 export function chartOption(p: ChartProps, dark: boolean) {
-  const muted = dark ? '#c2b9aa' : '#5c5346'
-  const grid = dark ? 'rgba(255, 255, 255, .08)' : 'rgba(41, 34, 28, .08)'
-  const surface = dark ? '#211d19' : '#ffffff'
+  const { muted, grid, surface, text } = chartInk[dark ? 'dark' : 'light']
   const colors = dark ? chartColors.dark : chartColors.light
   const line = p.type === 'line'
   const flat = !!p.horizontal && !line
@@ -59,7 +51,7 @@ export function chartOption(p: ChartProps, dark: boolean) {
     animationDuration: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 400,
     grid: { left: 4, right: 16, top: 10, bottom: 4, containLabel: true },
     tooltip: {
-      trigger: 'axis', backgroundColor: surface, borderColor: grid, textStyle: { color: dark ? '#ebe5da' : '#29221c', fontSize: 12 },
+      trigger: 'axis', backgroundColor: surface, borderColor: grid, textStyle: { color: text, fontSize: 12 },
       axisPointer: line ? { type: 'line', lineStyle: { color: muted, type: 'solid', width: 1 } } : { type: 'shadow', shadowStyle: { color: grid } },
       valueFormatter: (v: unknown) => (typeof v === 'number' ? (p.format ?? plain)(v) : '—'),
     },

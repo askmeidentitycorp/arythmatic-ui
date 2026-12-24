@@ -118,6 +118,6 @@ In Vue, for everything else (buttons, forms, modals, dates) use Ant Design Vue d
 
 ## Changing it
 
-1. Edit `src/`. A colour lives in `src/css/tokens.css` and, for Ant, in `antTokens()`; a test fails if the two disagree or text gets too faint.
+1. Edit `src/`. **Colours live in one place, `src/tokens/tokens.json`** (one block per look, plus the shared scales; `$comment` lines become the CSS comments). `npm run tokens` writes `src/css/tokens.css` and `src/tokens/generated.ts` (Ant's values, chart and avatar colours) from it, and `npm run build` does it first. Never edit those two files by hand: a test fails if they don't match the JSON, if a hex colour is typed into the TypeScript, or if text gets too faint.
 2. Look at it with `npm run dev` in all three styles, light and dark, and at phone width.
 3. `npm test && npm run build`, then commit `src/` and `dist/` together (apps install `dist/` straight from the tag) and tag a new version.

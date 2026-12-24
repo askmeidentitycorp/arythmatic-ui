@@ -1,3 +1,5 @@
+import { peopleColors } from './tokens/generated'
+
 export type PillTone = 'success' | 'neutral' | 'warn' | 'danger' | 'brand'
 /** StatusPill's solid colour for each tone. */
 export const toneColor: Record<PillTone, string> = {
@@ -56,11 +58,9 @@ export function humanize(code?: string | null): string {
   return words ? words[0]!.toUpperCase() + words.slice(1).toLowerCase() : '—'
 }
 
-// All dark enough for white text, in both modes.
-const PEOPLE = ['#3b6a8f', '#2b7a4b', '#946000', '#a8455a', '#7d4f7a', '#2a7570', '#b4501d', '#4f4840']
 const hash = (s: string) => [...s].reduce((h, ch) => (h * 31 + ch.codePointAt(0)!) >>> 0, 0)
 /** A person's own avatar colour. */
-export const personColor = (name?: string | null) => PEOPLE[hash(name ?? '') % PEOPLE.length]!
+export const personColor = (name?: string | null) => peopleColors[hash(name ?? '') % peopleColors.length]!
 /** One of the five cover tints (--tint-1…5), the same every time for the same key. */
 export const tint = (key: string | number) => {
   const n = (hash(String(key).trim().toLowerCase()) % 5) + 1
