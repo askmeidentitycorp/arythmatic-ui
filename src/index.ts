@@ -33,4 +33,6 @@ export { default as IconButton } from './components/IconButton.vue'
 export { default as RowActionsMenu, type RowAction } from './components/RowActionsMenu.vue'
 
 // overlays and forms
+export { default as Field, type FieldAttrs } from './components/Field.vue'
+export { default as SelectField } from './components/SelectField.vue'
 export { default as Drawer } from './components/Drawer.vue'

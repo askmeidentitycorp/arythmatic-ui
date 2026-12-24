@@ -112,3 +112,5 @@ ary-tutor {
 .ary-drawer-ant .ant-drawer-wrapper-body { max-height: inherit; }
 .ary-drawer-ant .ant-drawer-body { display: flex; padding: 0; overflow: hidden; }
 .ary-drawer__panel { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; outline: 0; }
+/* A disabled select's value was #b8b8b8 on grey (1.8:1) */
+.ant-select-disabled .ant-select-selection-item { color: var(--text-2); }

@@ -1,12 +1,58 @@
 import { flushPromises, mount } from '@vue/test-utils'
+import { DatePicker, Switch } from 'ant-design-vue'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { Drawer } from '../src'
+import { Drawer, Field, SelectField } from '../src'
 
 beforeEach(() => { vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })) })
 afterEach(() => { vi.unstubAllGlobals(); document.body.innerHTML = '' })
 const attach = () => document.body.appendChild(document.createElement('div'))
 const described = (el: Element) => document.getElementById(el.getAttribute('aria-describedby') ?? '')?.textContent
+
+it('Field labels an Ant control and hangs the hint, error and required on the element people reach', async () => {
+  const w = mount(Field, {
+    attachTo: attach(),
+    props: { label: 'Notify me', hint: 'One email a day.', required: true },
+    slots: { default: (f: object) => h(Switch, { ...f, checked: true }) },
+  })
+  const sw = w.get('[role="switch"]').element
+  expect(w.get('label').attributes('for')).toBe(sw.id)
+  expect(described(sw)).toBe('One email a day.')
+  expect(sw.getAttribute('aria-required')).toBe('true')
+  expect(w.find('.ary-field__required').attributes('aria-hidden')).toBe('true')
+  await w.setProps({ error: 'Turn it on to get replies.' })
+  await flushPromises()
+  expect(sw.getAttribute('aria-invalid')).toBe('true')
+  expect(described(sw)).toBe('Turn it on to get replies.')
+  w.unmount()
+})
+
+it('Field reaches inside controls that keep aria on an outer box (DatePicker)', async () => {
+  const w = mount(Field, { attachTo: attach(), props: { label: 'Starts', error: 'Pick a date after today.' }, slots: { default: (f: object) => h(DatePicker, f) } })
+  await flushPromises()
+  const input = w.get('input').element
+  expect(w.get('label').attributes('for')).toBe(input.id)
+  expect(input.getAttribute('aria-invalid')).toBe('true')
+  expect(described(input)).toBe('Pick a date after today.')
+  w.unmount()
+})
+
+it('SelectField: the combobox is named, described, and says whether its list is open', async () => {
+  const w = mount(SelectField, {
+    attachTo: attach(),
+    props: { label: 'Plan', hint: 'They can change it later.', options: [{ value: 1, label: 'Starter' }, { value: 2, label: 'Pro' }], value: 1 },
+  })
+  await flushPromises()
+  const box = w.get('[role="combobox"]').element
+  expect(w.get('label').attributes('for')).toBe(box.id)
+  expect(described(box)).toBe('They can change it later.')
+  expect(box.getAttribute('aria-expanded')).toBe('false')
+  expect(box.hasAttribute('aria-activedescendant')).toBe(false)
+  expect(box.hasAttribute('aria-owns')).toBe(false)
+  // Ant's outer box no longer carries attributes meant for the combobox
+  expect(w.find('.ant-select').attributes('aria-expanded')).toBeUndefined()
+  w.unmount()
+})
 
 it('Drawer: a named dialog, focus on the first field, Tab goes round, Escape closes the top one, focus goes back', async () => {
   const Page = defineComponent({
