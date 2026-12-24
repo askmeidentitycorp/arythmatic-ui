@@ -123,6 +123,8 @@
 /* Badges: dark text on amber, like every amber fill */
 .ant-badge .ant-scroll-number { font-variant-numeric: tabular-nums; }
 .ant-badge .ant-badge-count, .ant-badge .ant-badge-dot { box-shadow: 0 0 0 calc(var(--space-1) / 2) var(--surface-solid); }
+/* Ant fills the count with colorError, which is the light text red in dark looks: white on it is under 4.5:1. Use the filled red. */
+:root .ant-badge .ant-badge-count:not([style*="background"]) { background: var(--danger-fill); color: var(--on-danger); }
 
 /* The assistant widget (<ary-tutor>) in the app's own colours and type */
 ary-tutor {
