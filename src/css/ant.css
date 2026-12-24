@@ -135,3 +135,27 @@ ary-tutor {
 :root .ant-alert-warning .ant-alert-icon { color: var(--warning); }
 :root .ant-alert-error .ant-alert-icon { color: var(--down-fg); }
 :root .ant-alert-banner { border-width: 0 0 1px; border-radius: 0; }
+/* ---- overlays and forms ---- */
+/* Drawer (components/Drawer.vue): Ant's motion and mask, the library's head, body and foot */
+.ary-drawer-ant .ant-drawer-mask { background: var(--scrim); }
+.ary-drawer-ant .ant-drawer-content { background: var(--surface-solid); color: var(--text); }
+.ary-drawer-ant.ant-drawer-right .ant-drawer-content { border-radius: var(--radius) 0 0 var(--radius); }
+.ary-drawer-ant.ant-drawer-left .ant-drawer-content { border-radius: 0 var(--radius) var(--radius) 0; }
+.ary-drawer-ant.ant-drawer-bottom .ant-drawer-content { border-radius: var(--radius) var(--radius) 0 0; }
+.ary-drawer-ant.sheet .ant-drawer-content-wrapper, .ary-drawer-ant.sheet .ant-drawer-content { max-height: 90dvh; }
+.ary-drawer-ant .ant-drawer-wrapper-body { max-height: inherit; }
+.ary-drawer-ant .ant-drawer-body { display: flex; padding: 0; overflow: hidden; }
+.ary-drawer__panel { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; outline: 0; }
+/* Checkbox, radio and switch: the unchecked edge at 3:1, a dark mark on amber, as React's */
+.ant-checkbox:not(.ant-checkbox-checked, .ant-checkbox-indeterminate, .ant-checkbox-disabled) .ant-checkbox-inner,
+.ant-radio:not(.ant-radio-checked, .ant-radio-disabled) .ant-radio-inner { border-color: var(--muted); }
+.ant-checkbox-indeterminate:not(.ant-checkbox-disabled) .ant-checkbox-inner::after { background-color: var(--on-primary); }
+.ant-radio-checked:not(.ant-radio-disabled) .ant-radio-inner::after { background-color: var(--on-primary); }
+.ant-switch:not(.ant-switch-checked, .ant-switch-disabled) { background: var(--surface-3); box-shadow: inset 0 0 0 2px var(--muted); }
+.ant-switch:not(.ant-switch-checked, .ant-switch-disabled):hover { background: var(--surface-3); }
+.ant-switch:not(.ant-switch-checked) .ant-switch-handle::before { background: var(--muted); }
+.ant-switch.ant-switch-checked .ant-switch-handle::before { background: var(--on-primary); }
+:root:is([data-style="clay"], [data-style="glass"]) .ant-switch .ant-switch-handle::before { box-shadow: var(--fx-raised); }
+:root:is([data-style="clay"], [data-style="glass"]) :is(.ant-checkbox-checked, .ant-radio-checked):not(.ant-checkbox-disabled, .ant-radio-disabled) :is(.ant-checkbox-inner, .ant-radio-inner) { box-shadow: var(--fx-raised-accent); }
+/* A disabled select's value was #b8b8b8 on grey (1.8:1) */
+.ant-select-disabled .ant-select-selection-item { color: var(--text-2); }

@@ -505,3 +505,88 @@ a.ary-person__name:focus-visible { outline: var(--focus-ring-width) solid var(--
 .ary-pill.live::before { animation: ary-live calc(var(--dur-slow) * 5) var(--ease-out) infinite; }
 @keyframes ary-live { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 60%, transparent); } to { box-shadow: 0 0 0 var(--space-1) transparent; } }
 @media (prefers-reduced-motion: reduce) { .ary-pill.live::before { animation: none; } }
+/* ---- overlays and forms ---- */
+/* Modal and Drawer. React draws both on Radix Dialog; the Vue Drawer is Ant's a-drawer with the same head, body and foot. */
+.ary-overlay { position: fixed; inset: 0; z-index: var(--z-modal); background: var(--scrim); }
+.ary-modal { position: fixed; inset: 0; z-index: var(--z-modal); height: fit-content; overflow-y: auto; outline: 0; }
+.ary-modal.small { width: min(25rem, calc(100vw - var(--space-7))); }
+.ary-modal.large { width: min(45rem, calc(100vw - var(--space-7))); }
+.ary-modal__head { align-items: flex-start; }
+.ary-modal__head.bare { justify-content: flex-end; margin-bottom: 0; }
+.ary-dialog__titles { display: flex; flex-direction: column; gap: var(--space-1); flex: 1; min-width: 0; }
+.ary-dialog__titles h2 { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-semibold); line-height: var(--leading-tight); color: var(--ink); overflow-wrap: anywhere; }
+.ary-dialog__description { margin: 0; font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--muted); }
+.ary-drawer { position: fixed; z-index: var(--z-drawer); display: flex; flex-direction: column; box-sizing: border-box; background: var(--surface-solid); color: var(--text);
+  font-family: var(--font); font-size: var(--text-md); line-height: var(--leading-normal); box-shadow: var(--shadow-pop); outline: 0; }
+.ary-drawer:is(.right, .left) { top: 0; bottom: 0; width: min(30rem, 100vw); }
+.ary-drawer:is(.right, .left).small { width: min(22.5rem, 100vw); }
+.ary-drawer:is(.right, .left).large { width: min(45rem, 100vw); }
+.ary-drawer.right { inset-inline-end: 0; border-start-start-radius: var(--radius); border-end-start-radius: var(--radius); --ary-from: translateX(100%); }
+.ary-drawer.left { inset-inline-start: 0; border-start-end-radius: var(--radius); border-end-end-radius: var(--radius); --ary-from: translateX(-100%); }
+[dir="rtl"] .ary-drawer.right { --ary-from: translateX(-100%); }
+[dir="rtl"] .ary-drawer.left { --ary-from: translateX(100%); }
+.ary-drawer.bottom { inset: auto 0 0; max-height: 90dvh; border-radius: var(--radius) var(--radius) 0 0; --ary-from: translateY(100%); }
+@media (max-width: 640px) {
+  .ary-drawer.phone-sheet { inset: auto 0 0; width: 100%; max-height: 90dvh; border-radius: var(--radius) var(--radius) 0 0; --ary-from: translateY(100%); }
+}
+.ary-drawer__head { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-5) var(--space-6) var(--space-4); border-bottom: 1px solid var(--line); }
+.ary-drawer__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-5) var(--space-6); }
+.ary-drawer__foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); padding: var(--space-4) var(--space-6); border-top: 1px solid var(--line); }
+@keyframes ary-fade-in { from { opacity: 0; } }
+@keyframes ary-fade-out { to { opacity: 0; } }
+@keyframes ary-slide-in { from { transform: var(--ary-from); } }
+@keyframes ary-slide-out { to { transform: var(--ary-from); } }
+@keyframes ary-pop-in { from { opacity: 0; transform: scale(.97); } }
+.ary-overlay[data-state="open"] { animation: ary-fade-in var(--dur-base) var(--ease-out); }
+.ary-overlay[data-state="closed"] { animation: ary-fade-out var(--dur-fast) var(--ease-in-out); }
+.ary-modal[data-state="open"] { animation: ary-pop-in var(--dur-base) var(--ease-out); }
+.ary-modal[data-state="closed"] { animation: ary-fade-out var(--dur-fast) var(--ease-in-out); }
+.ary-drawer[data-state="open"] { animation: ary-slide-in var(--dur-slow) var(--ease-out); }
+.ary-drawer[data-state="closed"] { animation: ary-slide-out var(--dur-base) var(--ease-in-out); }
+@media (prefers-reduced-motion: reduce) { :is(.ary-overlay, .ary-modal, .ary-drawer)[data-state] { animation: none; } }
+
+/* Tabs (React, on Radix): StatusTabs' pills, over panels */
+.ary-tabset { display: flex; flex-direction: column; min-width: 0; }
+.ary-tablist .ary-tabs__tab:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-width); }
+.ary-tablist .ary-tabs__tab:disabled { color: var(--muted); background: transparent; cursor: not-allowed; opacity: .6; }
+/* --muted on the count chip is under 4.5:1 in Clay and Glass light */
+.ary-tablist .ary-tabs__n { color: var(--text-2); }
+.ary-tabs__panel { min-width: 0; }
+.ary-tabs__panel:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--space-1); border-radius: var(--radius-sm); }
+:root:is([data-style="clay"], [data-style="glass"]) .ary-tablist .ary-tabs__tab[aria-selected="true"] { box-shadow: var(--fx-raised); }
+
+/* Checkbox, Switch, RadioGroup (React, on Radix). Amber fill, dark mark; the unchecked edge is --muted, 3:1 or more on every surface. */
+.ary-choice { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--space-2); row-gap: var(--space-1); font-size: var(--text-md); line-height: var(--leading-normal); color: var(--text); }
+.ary-choice__label { color: var(--ink); cursor: pointer; }
+.ary-choice__note { grid-column: 2; font-size: var(--text-xs); color: var(--muted); }
+.ary-choice__note.error, .ary-radios > .ary-choice__note.error { color: var(--danger); }
+.ary-choice.disabled .ary-choice__label { color: var(--muted); cursor: not-allowed; }
+.ary-check, .ary-radio, .ary-switch { box-sizing: border-box; flex: none; margin: 0; padding: 0; border: 2px solid var(--muted); background: var(--surface-solid); color: var(--on-primary); font: inherit; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+.ary-check, .ary-radio { display: inline-grid; place-items: center; width: 1.125rem; height: 1.125rem; }
+.ary-check { border-radius: var(--space-1); }
+.ary-radio { border-radius: 50%; }
+:is(.ary-check, .ary-radio, .ary-switch):hover:not(:disabled) { border-color: var(--text-2); }
+.ary-check:is([data-state="checked"], [data-state="indeterminate"]), .ary-radio[data-state="checked"], .ary-switch[data-state="checked"] { background: var(--primary); border-color: var(--primary); }
+.ary-check:is([data-state="checked"], [data-state="indeterminate"]):not(:disabled), .ary-radio[data-state="checked"]:not(:disabled) { box-shadow: var(--fx-raised-accent); }
+.ary-check__mark { display: block; box-sizing: border-box; width: .375rem; height: .625rem; margin-top: -.125rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ary-check[data-state="indeterminate"] .ary-check__mark { width: .625rem; height: 0; margin: 0; border-width: 0 0 2px; transform: none; }
+.ary-radio__mark { display: block; width: .375rem; height: .375rem; border-radius: 50%; background: currentColor; }
+.ary-switch { display: inline-flex; align-items: center; width: 2.25rem; height: 1.25rem; padding: 0 .125rem; border-radius: 999px; background: var(--surface-3); }
+.ary-switch__thumb { display: block; width: .75rem; height: .75rem; border-radius: 50%; background: var(--muted); box-shadow: var(--fx-raised); transition: transform var(--dur-fast) var(--ease-out); }
+.ary-switch[data-state="checked"] .ary-switch__thumb { background: var(--on-primary); transform: translateX(1rem); }
+[dir="rtl"] .ary-switch[data-state="checked"] .ary-switch__thumb { transform: translateX(-1rem); }
+:is(.ary-check, .ary-radio, .ary-switch)[aria-invalid="true"], .ary-radios__list[aria-invalid="true"] .ary-radio { border-color: var(--danger); }
+:is(.ary-check, .ary-radio, .ary-switch):focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-width); }
+:is(.ary-check, .ary-radio, .ary-switch):disabled { opacity: .5; cursor: not-allowed; }
+.ary-radios { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.ary-radios__label { font-weight: var(--weight-medium); color: var(--ink); }
+.ary-radios__list { display: flex; flex-direction: column; gap: var(--space-2); }
+.ary-radios.horizontal .ary-radios__list { flex-direction: row; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+.ary-radios > .ary-choice__note { font-size: var(--text-xs); color: var(--muted); }
+@media (pointer: coarse) { .ary-choice { min-height: 2.75rem; } }
+
+/* Field and SelectField (Vue): the same .ary-field as React's TextField, around an Ant control */
+.ary-field__required { margin-inline-start: var(--space-1); color: var(--danger); }
+.ary-field > :is(.ant-switch, .ant-checkbox-wrapper, .ant-radio-group) { align-self: flex-start; }
+.ary-select-field > .ant-select { width: 100%; }
