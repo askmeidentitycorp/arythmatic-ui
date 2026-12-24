@@ -13,7 +13,7 @@
  * Skeleton rows show only for the first load; later ones keep the rows, dimmed. Pagination is off unless you pass it.
  */
 import { Table } from 'ant-design-vue'
-import { computed, useAttrs, useSlots } from 'vue'
+import { computed, ref, useAttrs, useSlots, watch } from 'vue'
 import { labels } from '../labels'
 import EmptyState from './EmptyState.vue'
 import ErrorState from './ErrorState.vue'
@@ -43,11 +43,30 @@ const selection = computed(() => {
   return own && { ...own, getCheckboxProps: (r: any) => ({ 'aria-label': `${labels.select} ${props.rowLabel?.(r) ?? ''}`.trim(), ...own.getCheckboxProps?.(r) }) }
 })
 const passed = computed(() => Object.keys(slots).filter((n) => n !== 'empty'))
+
+// Ant puts aria-checked="mixed" on the native Select all checkbox, which must not carry it (axe: aria-conditional-attr).
+// The native indeterminate state says "mixed" to screen readers instead; Ant's own class on the box says when.
+const box = ref<HTMLElement>()
+function nativeMixed(root: ParentNode) {
+  for (const el of root.querySelectorAll<HTMLInputElement>('input.ant-checkbox-input')) {
+    el.removeAttribute('aria-checked')
+    const mixed = !!el.closest('.ant-checkbox-indeterminate')
+    if (el.indeterminate !== mixed) el.indeterminate = mixed
+  }
+}
+// The box comes and goes with the error state, so watch it rather than mount once.
+watch(box, (el, _, onCleanup) => {
+  if (!el) return
+  nativeMixed(el)
+  const watcher = new MutationObserver(() => nativeMixed(el))
+  watcher.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-checked', 'class'] })
+  onCleanup(() => watcher.disconnect())
+}, { flush: 'post' })
 </script>
 
 <template>
   <ErrorState v-if="error" :title="errorTitle" :message="error" :retrying="loading" :on-retry="onRetry" />
-  <div v-else class="ary-surface ary-table">
+  <div v-else ref="box" class="ary-surface ary-table">
     <div v-if="none && loading" aria-busy="true">
       <span class="ary-sr">{{ labels.loading }}</span>
       <div v-for="i in 6" :key="i" class="ary-table__skeleton" aria-hidden="true"><i style="width: 32%" /><i style="width: 18%" /><i style="width: 14%" /></div>
