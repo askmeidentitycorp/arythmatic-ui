@@ -32,7 +32,7 @@ export default defineConfig({
       formats: ['es'],
     },
     rollupOptions: {
-      external: [/^vue$/, /^vue-router$/, /^ant-design-vue/, /^react(-dom)?($|\/)/, /^echarts/, /^@tiptap\//],
+      external: [/^vue$/, /^vue-router$/, /^ant-design-vue/, /^react(-dom)?($|\/)/, /^echarts/, /^@tiptap\//, /^@radix-ui\//],
       output: {
         chunkFileNames: 'chunks/[name].js',
         // Next.js: these run in the browser. theme.js and the shared chunks stay usable on the server.
