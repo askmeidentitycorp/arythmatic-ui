@@ -8,4 +8,6 @@ export * from './page'
 export { AppShell, type NavItem, type NavSection } from './AppShell'
 
 // feedback
+export { toast, TOAST_LIMIT, type PromiseMessages, type ToastAction, type ToastItem, type ToastOptions, type ToastTone } from '../toast'
+export { ToastHost } from './toast'
 export { SkeletonCards, SkeletonList, SkeletonTable, SkeletonText, Spinner } from './skeleton'

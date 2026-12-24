@@ -391,6 +391,38 @@ a.ary-person__name:hover { color: var(--primary-ink); }
 /* ---- feedback ---- */
 /* Toast, Spinner, Skeleton, Tooltip, Alert, Banner and the live StatusPill. Only the variables: no colours, sizes or layers of their own. */
 
+/* The small round close button toasts, alerts and banners share */
+.ary-dismiss { flex: none; display: grid; place-items: center; width: var(--space-6); height: var(--space-6); padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--muted); font-size: var(--text-lg); cursor: pointer; }
+.ary-dismiss:hover { background: var(--hover); color: var(--ink); }
+:is(.ary-dismiss, .ary-toast__action):focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-width); }
+@media (pointer: coarse) { .ary-dismiss { width: var(--space-8); height: var(--space-8); } }
+
+/* ---- Toast ---- */
+.ary-toasts { position: fixed; z-index: var(--z-toast); inset-block-end: var(--space-6); inset-inline-end: var(--space-6);
+  width: min(calc(var(--space-10) * 6), calc(100vw - var(--space-7))); pointer-events: none; font-family: var(--font); }
+.ary-toasts__list { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.ary-toast { pointer-events: auto; display: flex; align-items: flex-start; gap: var(--space-3); box-sizing: border-box; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  background: var(--surface-solid); color: var(--text); border: var(--card-border); border-radius: var(--radius-sm); box-shadow: var(--shadow-pop);
+  font-size: var(--text-md); line-height: var(--leading-normal); animation: ary-toast-in var(--dur-base) var(--ease-out); }
+/* Glass: frosted, like its menus */
+:root[data-style="glass"] .ary-toast { background: var(--surface); -webkit-backdrop-filter: var(--card-blur); backdrop-filter: var(--card-blur); }
+@keyframes ary-toast-in { from { opacity: 0; transform: translateY(var(--space-2)); } }
+.ary-toast__icon { flex: none; display: grid; place-items: center; width: var(--space-6); height: var(--space-6); border-radius: 50%; font-size: var(--text-md); }
+.ary-toast.info .ary-toast__icon { background: var(--tint-2); color: var(--tint-2-ink); }
+.ary-toast.success .ary-toast__icon { background: var(--up-bg); color: var(--up-fg); }
+.ary-toast.warning .ary-toast__icon { background: var(--primary-soft); color: var(--warning); }
+.ary-toast.error .ary-toast__icon { background: var(--down-bg); color: var(--down-fg); }
+@media (prefers-reduced-motion: reduce) { .ary-toast { animation: none; } }
+/* The first line sits level with the icon */
+.ary-toast__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); padding-block-start: calc((var(--space-6) - var(--text-md) * var(--leading-normal)) / 2); overflow-wrap: anywhere; }
+.ary-toast__title { color: var(--ink); font-weight: var(--weight-semibold); }
+.ary-toast__desc { color: var(--text-2); font-size: var(--text-sm); }
+.ary-toast__action { flex: none; align-self: center; }
+@media (max-width: 640px) {
+  .ary-toasts { inset-inline: var(--space-4); inset-block-end: var(--space-4); width: auto; }
+}
+
 /* ---- Spinner ---- */
 .ary-spin { display: inline-grid; place-items: center; vertical-align: middle; color: var(--primary-ink); }
 .ary-spin__ring { display: block; width: var(--space-6); height: var(--space-6); box-sizing: border-box; border: 2px solid var(--line-strong); border-top-color: currentColor;

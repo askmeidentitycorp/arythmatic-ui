@@ -50,5 +50,8 @@ export const words = {
   imageText: 'What the image shows',
   apply: 'Apply',
   remove: 'Remove',
+  // feedback
+  notifications: 'Notifications',
+  dismiss: 'Dismiss',
 }
 export type Labels = typeof words

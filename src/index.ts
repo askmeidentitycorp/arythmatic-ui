@@ -33,6 +33,8 @@ export { default as IconButton } from './components/IconButton.vue'
 export { default as RowActionsMenu, type RowAction } from './components/RowActionsMenu.vue'
 
 // feedback
+export { toast, TOAST_LIMIT, type PromiseMessages, type ToastAction, type ToastItem, type ToastOptions, type ToastTone } from './toast'
+export { default as ToastHost } from './components/ToastHost.vue'
 export { default as Spinner } from './components/Spinner.vue'
 export { default as SkeletonText } from './components/SkeletonText.vue'
 export { default as SkeletonTable } from './components/SkeletonTable.vue'
