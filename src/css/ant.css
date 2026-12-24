@@ -70,6 +70,23 @@
 :root:is([data-style="clay"], [data-style="glass"]) :is(.ant-segmented-item-selected, .ant-segmented-thumb, .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)) { box-shadow: var(--fx-raised); }
 .ant-dropdown .ant-dropdown-menu { border-radius: 12px; padding: 6px; }
 
+/* Keyboard focus: one ring on every Ant control, 3:1 on every surface (tokens.css --focus-ring). Ant's own is a pale
+   amber glow, under 2:1 on white. :root outranks Ant's runtime styles, which may load after this file. Fields show it
+   only for keyboard focus (:has(:focus-visible)); their amber border still marks a click. */
+:root :is(.ant-btn, .ant-switch, .ant-tabs-tab-btn, .ant-tabs-tabpane, .ant-pagination-item, .ant-pagination-prev, .ant-pagination-next,
+  .ant-collapse-header, .ant-modal-close, .ant-drawer-close, .ant-tag-close-icon, .ant-typography a, .ant-table-row-expand-icon,
+  .ant-input-number-handler, .ant-upload, .ant-rate-star > div, .ant-slider-handle):focus-visible,
+:root .ant-input:not(.ant-input-affix-wrapper .ant-input, .ant-input-group-wrapper .ant-input):focus-visible,
+:root :is(.ant-input-affix-wrapper, .ant-input-number, .ant-picker, .ant-radio-button-wrapper, .ant-segmented-item):has(input:focus-visible),
+:root :is(.ant-select, .ant-cascader, .ant-tree-select):has(input:focus-visible) .ant-select-selector,
+:root :is(.ant-checkbox, .ant-radio):has(> input:focus-visible) :is(.ant-checkbox-inner, .ant-radio-inner) {
+  outline: var(--focus-ring-width) solid var(--focus-ring) !important; outline-offset: 2px;
+}
+/* Inside a menu the ring sits on the item's own edge */
+:root :is(.ant-dropdown-menu-item, .ant-menu-item, .ant-menu-submenu-title, .ant-select-item):focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring) !important; outline-offset: -2px;
+}
+
 /* The assistant widget (<ary-tutor>) in the app's own colours and type */
 ary-tutor {
   --ary-tutor-accent: var(--primary);
