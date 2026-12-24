@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ComponentProps, type KeyboardE
 import { logo } from '../logo'
 import { sized, svg, type SvgName } from '../svg'
 import { useLabels } from './theme'
+import { Tooltip } from './tooltip'
 
 export const cx = (...names: (string | false | null | undefined)[]) => names.filter(Boolean).join(' ')
 
@@ -27,9 +28,14 @@ export function Button({ variant = 'default', danger, size, loading, icon, class
     </button>
   )
 }
-/** An icon-only button that can't ship without a name. */
-export const IconButton = ({ label, icon, className, ...rest }: Omit<ButtonProps, 'children' | 'icon'> & { label: string; icon: ReactNode }) =>
-  <Button variant="text" className={cx('icon', className)} icon={icon} aria-label={label} title={label} {...rest} />
+/**
+ * An icon-only button that can't ship without a name. The name shows as a tooltip on hover, keyboard focus and long press;
+ * `tooltip` says something else there, `noTooltip` leaves it out (a toolbar that labels its buttons another way).
+ */
+export const IconButton = ({ label, icon, className, tooltip, noTooltip, ...rest }: Omit<ButtonProps, 'children' | 'icon'> & { label: string; icon: ReactNode; tooltip?: string; noTooltip?: boolean }) => {
+  const button = <Button variant="text" className={cx('icon', className)} icon={icon} aria-label={label} {...rest} />
+  return noTooltip ? button : <Tooltip content={tooltip ?? label}>{button}</Tooltip>
+}
 
 interface FieldOwn { label: string; hint?: ReactNode; /** What's wrong and how to fix it; turns the field red */ error?: ReactNode }
 function useField({ hint, error }: Pick<FieldOwn, 'hint' | 'error'>) {

@@ -6,6 +6,8 @@ import { AppShell, Button, DataTable, EntityCard, FilterBar, Modal, RowActionsMe
 beforeEach(() => {
   localStorage.clear()
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
+  // IconButton's tooltip (Radix) measures its trigger when focus comes back to it
+  vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })
   // jsdom has neither dialogs nor popovers
   HTMLDialogElement.prototype.showModal = function () { this.open = true; this.querySelector('button')?.focus() }
   HTMLDialogElement.prototype.close = function () { this.open = false }

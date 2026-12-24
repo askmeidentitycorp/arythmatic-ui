@@ -17,6 +17,7 @@ const nav: NavSection[] = [{ title: 'Components', items: [
   { to: '/editor', label: 'Editor', icon: svgIcon(pen) },
   { to: '/forms', label: 'Ant controls', icon: svgIcon(file) },
   { to: '/states', label: 'States', icon: svgIcon(bell) },
+  { to: '/feedback', label: 'Feedback', icon: svgIcon(bell) },
   { href: '/react.html', label: 'React version', icon: svgIcon(code) },
 ] }]
 </script>
