@@ -9,11 +9,11 @@ beforeEach(() => {
   // jsdom has neither dialogs nor popovers
   HTMLDialogElement.prototype.showModal = function () { this.open = true; this.querySelector('button')?.focus() }
   HTMLDialogElement.prototype.close = function () { this.open = false }
+  // nor what Radix measures with
+  vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })
   HTMLElement.prototype.hidePopover = function () { document.querySelector<HTMLElement>(`[popovertarget="${this.id}"]`)?.focus() }
 })
 afterEach(() => { cleanup(); vi.useRealTimers() })
-const toggle = (el: Element, newState: string) => act(() => { el.dispatchEvent(Object.assign(new Event('toggle'), { newState })) })
-const openMenu = (name: string) => toggle(document.getElementById(screen.getByRole('button', { name }).getAttribute('popovertarget')!)!, 'open')
 
 it('ThemeProvider reads the saved look, saves a change, and stays light when fixed', () => {
   localStorage.setItem('t', '{"style":"glass","mode":"dark"}')
@@ -64,14 +64,17 @@ it('DataTable shows one state at a time and keeps rows picked on other pages', (
 it('a destructive row action comes last and asks first', async () => {
   const remove = vi.fn()
   render(<RowActionsMenu label="Actions" actions={[{ key: 'd', label: 'Delete', danger: true, confirm: { title: 'Delete it?', okText: 'Delete user' }, onClick: remove }, { key: 'e', label: 'Edit', onClick() {} }]} />)
-  screen.getByRole('button', { name: 'Actions' }).focus()
-  openMenu('Actions')
-  expect(screen.getAllByRole('menuitem', { hidden: true }).map((b) => b.textContent)).toEqual(['Edit', 'Delete'])
+  const open = () => { const b = screen.getByRole('button', { name: 'Actions' }); b.focus(); fireEvent.keyDown(b, { key: 'Enter' }) }
+  open()
+  expect(screen.getAllByRole('menuitem').map((b) => b.textContent)).toEqual(['Edit', 'Delete'])
+  expect(screen.getByRole('separator')).toBeTruthy()
   fireEvent.click(screen.getByText('Delete'))
   expect(remove).not.toHaveBeenCalled()
+  await act(async () => {})
   expect(document.activeElement?.textContent).toBe('Cancel')
   fireEvent.click(screen.getByText('Cancel'))
   expect(document.activeElement?.getAttribute('aria-label')).toBe('Actions')
+  open()
   fireEvent.click(screen.getByText('Delete'))
   await act(async () => { fireEvent.click(screen.getByText('Delete user')) })
   expect(remove).toHaveBeenCalledOnce()

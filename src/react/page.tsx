@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { compactCount, distParts, exactDateTime, initials, money, percent, personColor, relativeTime, tint, toDate, toneColor, type DistPart, type PillTone } from '../format'
 import { clampPage } from '../paging'
-import { Button, cx, MenuItems, Own, Popover, RowActionsMenu, type RowAction } from './basics'
+import { Button, cx, MenuItems, Own, Popover } from './basics'
+import { RowActionsMenu, type RowAction } from './dropdown'
 import { Pagination } from './pagination'
 import { labels, useLink } from './theme'
 

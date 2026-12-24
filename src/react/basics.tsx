@@ -150,16 +150,3 @@ export const MenuItems = ({ items, close }: { items: MenuItem[]; close: () => vo
   <button key={m.key} type="button" role="menuitem" tabIndex={-1} disabled={m.disabled} title={m.title} className={cx('ary-popover__item', m.danger && 'danger', m.danger && i > 0 && !items[i - 1]!.danger && 'divided')}
     onClick={() => { close(); m.onClick() }}>{m.icon}{m.label}</button>
 ))}</>
-
-export interface RowAction extends MenuItem { hidden?: boolean; confirm?: DangerConfirm }
-/** The one ⋮ menu for a row or card. Destructive actions go last, in red; one with `confirm` asks first. */
-export function RowActionsMenu({ actions, label, className }: { actions: RowAction[]; label: string; className?: string }) {
-  const [asking, setAsking] = useState<RowAction | null>(null)
-  const items = actions.filter((a) => !a.hidden).sort((a, b) => Number(!!a.danger) - Number(!!b.danger))
-    .map((a) => (a.confirm ? { ...a, onClick: () => setAsking(a) } : a))
-  if (!items.length) return null
-  return <>
-    <Popover menu={label} trigger={(p) => <IconButton {...p} label={label} className={className} icon={<Own name="ellipsisVertical" />} />}>{(close) => <MenuItems items={items} close={close} />}</Popover>
-    {asking && <ConfirmDanger {...asking.confirm!} onConfirm={asking.onClick} onClose={() => setAsking(null)} />}
-  </>
-}
