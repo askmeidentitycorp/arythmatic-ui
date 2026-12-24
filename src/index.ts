@@ -34,3 +34,4 @@ export { default as RowActionsMenu, type RowAction } from './components/RowActio
 
 // navigation and data
 export { clampPage, pageCount, pageItems, rangeText } from './paging'
+export { datePattern, formatDay, parseDay } from './dates'

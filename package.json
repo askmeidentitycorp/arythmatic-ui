@@ -40,6 +40,10 @@
       "types": "./dist/react/editor.d.ts",
       "default": "./dist/react/editor.js"
     },
+    "./react/dates": {
+      "types": "./dist/react/dates.d.ts",
+      "default": "./dist/react/dates.js"
+    },
     "./style.css": "./dist/style.css",
     "./react.css": "./dist/react.css",
     "./tokens.css": "./dist/tokens.css",

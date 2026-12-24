@@ -63,5 +63,11 @@ export const words = {
   rowsPerPage: 'Rows per page',
   breadcrumb: 'Breadcrumb',
   showFullPath: 'Show the full path',
+  chooseDate: 'Choose a date',
+  startDate: 'Start',
+  endDate: 'End',
+  previousMonth: 'Previous month',
+  nextMonth: 'Next month',
+  months: 'Months',
 }
 export type Labels = typeof words

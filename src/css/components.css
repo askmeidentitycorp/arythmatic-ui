@@ -475,6 +475,54 @@ th[style*="end"] .ary-table__sort { flex-direction: row-reverse; }
 .ary-badge.neutral { background: var(--surface-3); color: var(--text-2); }
 .ary-badge.success { background: var(--up-bg); color: var(--up-fg); }
 
+/* DatePicker (React; Vue: Ant's a-date-picker, matched in ant.css) */
+.ary-datefield { display: flex; align-items: center; gap: var(--space-1); min-height: 2.25rem; box-sizing: border-box; padding: 0 var(--space-1) 0 var(--space-3); border: 1px solid var(--line-strong);
+  border-radius: 10px; background: var(--surface); color: var(--text); } /* .ary-input's corners, and Ant's picker's in Normal */
+.ary-datefield:hover { border-color: var(--primary-line); }
+.ary-datefield:focus-within { border-color: var(--primary); outline: 3px solid var(--primary-soft); }
+.ary-datefield.invalid { border-color: var(--danger); }
+.ary-datefield.disabled { background: var(--surface-3); color: var(--muted); cursor: not-allowed; }
+.ary-datefield__input { flex: 1; min-width: 7em; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: var(--text-md); font-variant-numeric: tabular-nums; }
+.ary-datefield__input::placeholder { color: var(--placeholder); opacity: 1; }
+.ary-datefield.range .ary-datefield__input { min-width: 6.5em; }
+.ary-datefield__to { color: var(--muted); }
+.ary-datefield .ary-btn.icon { color: var(--muted); box-shadow: none; }
+.ary-datefield .ary-btn.icon:hover { color: var(--ink); }
+.ary-datefield__clear { opacity: 0; }
+.ary-datefield:is(:hover, :focus-within) .ary-datefield__clear, .ary-datefield__clear:focus-visible { opacity: 1; }
+@media (hover: none) { .ary-datefield__clear { opacity: 1; } }
+
+.ary-cal-pop { z-index: var(--z-dropdown); padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-solid); color: var(--text);
+  box-shadow: var(--shadow-pop); font-family: var(--font); font-size: var(--text-sm); }
+.ary-cal-pop[data-state="open"] { animation: ary-pop-in var(--dur-fast) var(--ease-out); }
+.ary-cal-pop:focus-visible { outline: 0; }
+.ary-cal { position: relative; }
+.ary-cal__months { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+.ary-cal__caption { display: flex; align-items: center; height: var(--space-8); padding-inline: var(--space-2); }
+.ary-cal__title { font-family: var(--font-display); font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--ink); }
+.ary-cal__nav { position: absolute; top: 0; inset-inline-end: 0; display: flex; gap: var(--space-1); height: var(--space-8); align-items: center; }
+.ary-cal__step { display: inline-grid; place-items: center; width: var(--space-7); height: var(--space-7); padding: 0; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface-solid); color: var(--text-2); font-size: var(--text-lg); cursor: pointer; box-shadow: var(--fx-raised); }
+.ary-cal__step:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
+.ary-cal__step:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+.ary-cal__grid { border-collapse: separate; border-spacing: 0 var(--space-1); }
+.ary-cal__weekday { width: var(--space-8); height: var(--space-7); color: var(--muted); font-size: var(--text-xs); font-weight: var(--weight-medium); }
+.ary-cal__day { width: var(--space-8); height: var(--space-8); padding: 0; text-align: center; }
+.ary-cal__btn { width: var(--space-8); height: var(--space-8); padding: 0; border: 1px solid transparent; border-radius: 999px; background: none; color: var(--text); font: inherit;
+  font-variant-numeric: tabular-nums; cursor: pointer; }
+.ary-cal__btn:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
+.ary-cal__step:focus-visible, .ary-cal__btn:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-width); }
+.ary-cal__day.today .ary-cal__btn { border-color: var(--primary); font-weight: var(--weight-semibold); }
+.ary-cal__day.outside .ary-cal__btn { color: var(--muted); }
+.ary-cal__day.disabled .ary-cal__btn { color: var(--muted); text-decoration: line-through; cursor: not-allowed; opacity: .7; }
+.ary-cal__day.middle { background: var(--primary-soft); }
+.ary-cal__day.middle .ary-cal__btn { color: var(--primary-ink); border-radius: 0; }
+.ary-cal__day.start:not(.end) { background: linear-gradient(to right, transparent 50%, var(--primary-soft) 50%); }
+.ary-cal__day.end:not(.start) { background: linear-gradient(to left, transparent 50%, var(--primary-soft) 50%); }
+[dir="rtl"] .ary-cal__day.start:not(.end) { background: linear-gradient(to left, transparent 50%, var(--primary-soft) 50%); }
+[dir="rtl"] .ary-cal__day.end:not(.start) { background: linear-gradient(to right, transparent 50%, var(--primary-soft) 50%); }
+.ary-cal__day:is(.selected:not(.middle), .start, .end) .ary-cal__btn { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: var(--weight-semibold); box-shadow: var(--fx-raised-accent); }
+
 /* Glass: frost the pop-overs, as Ant's */
 :root[data-style="glass"] :is(.ary-menu, .ary-cal-pop, .ary-cmdk__box) { -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
 @media (pointer: coarse) {
