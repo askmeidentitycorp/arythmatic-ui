@@ -16,7 +16,7 @@ See everything: `npm install && npm run dev`, then `/` for Vue and `/react.html`
 | `@arythmatic/ui/react` | The React components, plus everything in `theme` | React 19 |
 | `@arythmatic/ui/react/chart`, `/react/editor` | React `Chart`, `RichTextEditor` | ECharts; Tiptap 3 |
 | `@arythmatic/ui/react.css` | For React: fonts, tokens, component styles. No page defaults, so it sits beside Tailwind | |
-| `@arythmatic/ui/theme` | Read, save and apply a person's look; `antTheme()` for Ant's ConfigProvider | Nothing: any app |
+| `@arythmatic/ui/theme` | Read, save and apply a person's look (with the app's own theme names); `setAccent()` for a tenant's colour; `antTheme()` for Ant's ConfigProvider | Nothing: any app |
 | `@arythmatic/ui/tokens.css`, `/fonts.css` | Only the CSS variables; only the fonts | Nothing: any app |
 
 ## Set up a Vue app
