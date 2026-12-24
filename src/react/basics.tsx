@@ -126,7 +126,9 @@ export function Popover({ trigger, children, side = 'bottom', menu }: {
     el.querySelector<HTMLElement>('[role=menuitem]:not(:disabled)')?.focus()
     const close = () => el.hidePopover()
     addEventListener('resize', close)
-    return () => removeEventListener('resize', close)
+    // It's fixed to the screen: follow the trigger when the page, or a box it's in, scrolls.
+    addEventListener('scroll', place, { capture: true, passive: true })
+    return () => { removeEventListener('resize', close); removeEventListener('scroll', place, { capture: true }) }
   }, [open, id, side])
   function onKeyDown(e: KeyboardEvent) {
     if (!menu || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return
