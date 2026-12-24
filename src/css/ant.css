@@ -115,3 +115,17 @@ ary-tutor {
 :root .ant-skeleton.ant-skeleton-active :is(.ant-skeleton-title, .ant-skeleton-paragraph > li, .ant-skeleton-avatar, .ant-skeleton-button, .ant-skeleton-input, .ant-skeleton-image) {
   background-image: linear-gradient(90deg, transparent 33%, color-mix(in srgb, var(--text) 7%, transparent) 50%, transparent 67%);
   background-size: 300% 100%; animation: ary-shimmer calc(var(--dur-slow) * 5) var(--ease-in-out) infinite; }
+:root .ant-alert { align-items: flex-start; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--text); font-size: var(--text-md); line-height: var(--leading-normal); }
+:root .ant-alert .ant-alert-message { color: var(--ink); }
+:root .ant-alert-with-description .ant-alert-message { font-weight: var(--weight-semibold); font-size: var(--text-md); }
+:root .ant-alert .ant-alert-description { color: var(--text); font-size: var(--text-md); }
+:root .ant-alert .ant-alert-close-icon { color: var(--text-2); }
+:root .ant-alert-info { background-color: var(--tint-2); }
+:root .ant-alert-success { background-color: var(--up-bg); }
+:root .ant-alert-warning { background-color: var(--primary-soft); }
+:root .ant-alert-error { background-color: var(--down-bg); }
+:root .ant-alert-info .ant-alert-icon { color: var(--tint-2-ink); }
+:root .ant-alert-success .ant-alert-icon { color: var(--up-fg); }
+:root .ant-alert-warning .ant-alert-icon { color: var(--warning); }
+:root .ant-alert-error .ant-alert-icon { color: var(--down-fg); }
+:root .ant-alert-banner { border-width: 0 0 1px; border-radius: 0; }

@@ -34,9 +34,11 @@ export { default as RowActionsMenu, type RowAction } from './components/RowActio
 
 // feedback
 export { toast, TOAST_LIMIT, type PromiseMessages, type ToastAction, type ToastItem, type ToastOptions, type ToastTone } from './toast'
+export type { FeedbackTone } from './feedbackSvg'
 export { default as ToastHost } from './components/ToastHost.vue'
 export { default as Spinner } from './components/Spinner.vue'
 export { default as SkeletonText } from './components/SkeletonText.vue'
 export { default as SkeletonTable } from './components/SkeletonTable.vue'
 export { default as SkeletonCards } from './components/SkeletonCards.vue'
 export { default as SkeletonList } from './components/SkeletonList.vue'
+export { default as Banner } from './components/Banner.vue'
