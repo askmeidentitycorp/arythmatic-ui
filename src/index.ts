@@ -31,3 +31,10 @@ export { default as MoneyCell } from './components/MoneyCell.vue'
 export { default as RelativeTime } from './components/RelativeTime.vue'
 export { default as IconButton } from './components/IconButton.vue'
 export { default as RowActionsMenu, type RowAction } from './components/RowActionsMenu.vue'
+
+// feedback
+export { default as Spinner } from './components/Spinner.vue'
+export { default as SkeletonText } from './components/SkeletonText.vue'
+export { default as SkeletonTable } from './components/SkeletonTable.vue'
+export { default as SkeletonCards } from './components/SkeletonCards.vue'
+export { default as SkeletonList } from './components/SkeletonList.vue'

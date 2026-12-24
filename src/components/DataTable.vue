@@ -17,6 +17,7 @@ import { computed, ref, useAttrs, useSlots, watch } from 'vue'
 import { labels } from '../labels'
 import EmptyState from './EmptyState.vue'
 import ErrorState from './ErrorState.vue'
+import SkeletonTable from './SkeletonTable.vue'
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps<{
@@ -42,6 +43,9 @@ const selection = computed(() => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return own && { ...own, getCheckboxProps: (r: any) => ({ 'aria-label': `${labels.select} ${props.rowLabel?.(r) ?? ''}`.trim(), ...own.getCheckboxProps?.(r) }) }
 })
+// The skeleton has as many columns as the table will, up to six
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const skeletonColumns = computed(() => Math.min(6, Math.max(1, ((attrs.columns as any[] | undefined)?.length ?? 4))))
 const passed = computed(() => Object.keys(slots).filter((n) => n !== 'empty'))
 
 // Ant puts aria-checked="mixed" on the native Select all checkbox, which must not carry it (axe: aria-conditional-attr).
@@ -66,12 +70,9 @@ watch(box, (el, _, onCleanup) => {
 
 <template>
   <ErrorState v-if="error" :title="errorTitle" :message="error" :retrying="loading" :on-retry="onRetry" />
+  <SkeletonTable v-else-if="none && loading" :columns="skeletonColumns" />
   <div v-else ref="box" class="ary-surface ary-table">
-    <div v-if="none && loading" aria-busy="true">
-      <span class="ary-sr">{{ labels.loading }}</span>
-      <div v-for="i in 6" :key="i" class="ary-table__skeleton" aria-hidden="true"><i style="width: 32%" /><i style="width: 18%" /><i style="width: 14%" /></div>
-    </div>
-    <slot v-else-if="none" name="empty"><EmptyState :title="labels.nothingHere" /></slot>
+    <slot v-if="none" name="empty"><EmptyState :title="labels.nothingHere" /></slot>
     <Table v-else :pagination="false" v-bind="$attrs" :row-selection="selection" :data-source="dataSource" :loading="loading">
       <template v-for="n in passed" :key="n" #[n]="scope"><slot :name="n" v-bind="scope ?? {}" /></template>
     </Table>

@@ -100,3 +100,15 @@ ary-tutor {
   .ant-layout, body { background: #fff !important; }
   .ary-page { padding: 0 !important; }
 }
+
+/* ---- feedback: Ant's Tooltip, Spin, Skeleton and Alert in the library's look (see components.css) ---- */
+/* :root lifts these over Ant's own rules, which have the same weight. */
+/* Spin's four dots become the Spinner's ring; a custom indicator is left alone. */
+:root .ant-spin .ant-spin-dot:has(> .ant-spin-dot-item) { box-sizing: border-box; border: 2px solid var(--line-strong); border-top-color: var(--primary-ink); border-radius: 50%; }
+:root .ant-spin .ant-spin-dot-item { display: none; }
+:root .ant-spin .ant-spin-text { color: var(--text-2); }
+:root .ant-skeleton :is(.ant-skeleton-title, .ant-skeleton-paragraph > li) { border-radius: 999px; }
+:root .ant-skeleton :is(.ant-skeleton-title, .ant-skeleton-paragraph > li, .ant-skeleton-avatar, .ant-skeleton-button, .ant-skeleton-input, .ant-skeleton-image) { background-color: var(--surface-3); }
+:root .ant-skeleton.ant-skeleton-active :is(.ant-skeleton-title, .ant-skeleton-paragraph > li, .ant-skeleton-avatar, .ant-skeleton-button, .ant-skeleton-input, .ant-skeleton-image) {
+  background-image: linear-gradient(90deg, transparent 33%, color-mix(in srgb, var(--text) 7%, transparent) 50%, transparent 67%);
+  background-size: 300% 100%; animation: ary-shimmer calc(var(--dur-slow) * 5) var(--ease-in-out) infinite; }

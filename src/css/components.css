@@ -387,3 +387,39 @@ a.ary-person__name:hover { color: var(--primary-ink); }
 @media (prefers-reduced-transparency: reduce) {
   :root[data-style="glass"] .ary-glass-on { background-image: none !important; backdrop-filter: none !important; }
 }
+
+/* ---- feedback ---- */
+/* Toast, Spinner, Skeleton, Tooltip, Alert, Banner and the live StatusPill. Only the variables: no colours, sizes or layers of their own. */
+
+/* ---- Spinner ---- */
+.ary-spin { display: inline-grid; place-items: center; vertical-align: middle; color: var(--primary-ink); }
+.ary-spin__ring { display: block; width: var(--space-6); height: var(--space-6); box-sizing: border-box; border: 2px solid var(--line-strong); border-top-color: currentColor;
+  border-radius: 50%; animation: ary-spin calc(var(--dur-slow) * 2.5) linear infinite; }
+.ary-spin.sm .ary-spin__ring { width: var(--space-4); height: var(--space-4); }
+.ary-spin.lg .ary-spin__ring { width: var(--space-8); height: var(--space-8); border-width: 3px; }
+@media (prefers-reduced-motion: reduce) { .ary-spin__ring { animation-duration: calc(var(--dur-slow) * 10); } }
+
+/* ---- Skeleton ---- */
+/* Grey shapes where content will be; a soft light sweeps across them, and holds still for reduced motion. */
+.ary-skel { display: block; flex: none; height: var(--space-3); border-radius: 999px; background-color: var(--surface-3);
+  background-image: linear-gradient(90deg, transparent 33%, color-mix(in srgb, var(--text) 7%, transparent) 50%, transparent 67%);
+  background-size: 300% 100%; background-repeat: no-repeat; animation: ary-shimmer calc(var(--dur-slow) * 5) var(--ease-in-out) infinite; }
+@keyframes ary-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.ary-skel.title { height: var(--space-4); }
+.ary-skel.round { width: var(--space-6); height: var(--space-6); border-radius: 50%; }
+.ary-skel.round.lg { width: var(--space-8); height: var(--space-8); }
+.ary-skel.block { border-radius: 0; height: auto; }
+.ary-skel-row { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.ary-skel-text { display: flex; flex-direction: column; gap: var(--space-2); }
+.ary-skel-text .ary-skel { width: 100%; }
+/* Rows as tall as DataTable's */
+.ary-skel-table__row { display: flex; align-items: center; gap: var(--space-6); min-height: var(--space-8); padding: var(--space-2) var(--space-3); box-sizing: border-box; border-top: 1px solid var(--line); }
+.ary-skel-table__row.head { border-top: 0; }
+.ary-skel-table__row.head .ary-skel { height: var(--space-2); }
+.ary-skel-table__cell { flex: 1; display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.ary-skel-table__cell:first-child { flex: 2; }
+.ary-skel-card:hover { box-shadow: var(--card-shadow); }
+.ary-skel-list__row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; }
+.ary-skel-list__row + .ary-skel-list__row { border-top: 1px solid var(--line); }
+.ary-skel-list__text { flex: 1; display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .ary-skel { animation: none; } }

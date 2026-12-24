@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { compactCount, distParts, exactDateTime, initials, money, percent, personColor, relativeTime, tint, toDate, toneColor, type DistPart, type PillTone } from '../format'
 import { Button, cx, MenuItems, Own, Popover, RowActionsMenu, type RowAction } from './basics'
+import { SkeletonTable } from './skeleton'
 import { labels, useLink } from './theme'
 
 /** The top of every page: title, one line saying what it holds right now, actions. */
@@ -249,14 +250,7 @@ export function DataTable<T>({ rows = [], rowKey, columns, loading, error, error
   rowLabel?: (row: T) => string
 }) {
   if (error) return <ErrorState title={errorTitle} message={error} retrying={loading} onRetry={onRetry} />
-  if (!rows.length && loading) {
-    return (
-      <div className="ary-surface ary-table" aria-busy>
-        <span className="ary-sr">{labels.loading}</span>
-        {Array.from({ length: 6 }, (_, i) => <div key={i} className="ary-table__skeleton" aria-hidden><i style={{ width: '32%' }} /><i style={{ width: '18%' }} /><i style={{ width: '14%' }} /></div>)}
-      </div>
-    )
-  }
+  if (!rows.length && loading) return <SkeletonTable columns={Math.min(6, Math.max(1, columns.length || 4))} />
   if (!rows.length) return <div className="ary-surface ary-table">{empty ?? <EmptyState title={labels.nothingHere} />}</div>
   const keys = rows.map(rowKey)
   const on = new Set(selected)

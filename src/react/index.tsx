@@ -6,3 +6,6 @@ export { AppearancePicker, labels, ThemeProvider, useTheme, type LinkComponent, 
 export { ArythmaticLogo, Button, ConfirmDanger, Icon, IconButton, MenuItems, Modal, Popover, RowActionsMenu, SelectField, TextArea, TextField, type ButtonProps, type DangerConfirm, type MenuItem, type RowAction } from './basics'
 export * from './page'
 export { AppShell, type NavItem, type NavSection } from './AppShell'
+
+// feedback
+export { SkeletonCards, SkeletonList, SkeletonTable, SkeletonText, Spinner } from './skeleton'
