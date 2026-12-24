@@ -12,8 +12,10 @@
 import { EditorContent, useEditor } from '@tiptap/vue-3'
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { applyImage, applyLink, blocks, currentBlock, editorExtensions, editorHtml, editorTools, setBlock, syncEditor, type Block } from '../editorTools'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 import { sized, svg } from '../svg'
+
+const labels = useLabels()
 
 const props = withDefaults(defineProps<{
   label: string

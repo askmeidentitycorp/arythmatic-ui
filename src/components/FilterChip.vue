@@ -3,7 +3,9 @@
 import { Dropdown, Menu } from 'ant-design-vue'
 import { computed } from 'vue'
 import { IconChevronDown, IconX } from '../icons'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
+
+const labels = useLabels()
 
 export interface FilterOption { value: string; label: string }
 const props = defineProps<{ label: string; options: FilterOption[] }>()

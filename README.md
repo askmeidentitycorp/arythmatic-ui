@@ -122,7 +122,17 @@ Each file in `src/components` opens with an example.
 
 In Vue, for everything else (buttons, forms, modals, dates) use Ant Design Vue directly: `ThemeProvider` and `style.css` already give it the look. Don't wrap an Ant component only to restyle it.
 
-**Other languages:** the few words the components say themselves are in `labels`. Set them with `Object.assign(labels, { retry: t('common.retry') })`, again when the language changes.
+**Other languages and right-to-left:** the few words the components say themselves (`retry`, `search`, `openMenu`…, all in `src/words.ts`) come from `ThemeProvider`'s `messages`, falling back to English `labels`:
+
+```vue
+<ThemeProvider :messages="{ retry: t('common.retry'), search: t('common.search') }" :direction="locale === 'ar' ? 'rtl' : 'ltr'">
+```
+
+```tsx
+<ThemeProvider storageKey="notes.theme" messages={messages} direction={dir}>
+```
+
+The messages are reactive, so a language switch re-renders them. For one part of the app, `provideMessages(() => ({…}))` in a Vue component or `<MessagesProvider messages={…}>` in React; your own components read the words with `useLabels()`. `Object.assign(labels, {…})` still works as the app-wide fallback. `direction="rtl"` sets `dir` on `<html>`, gives Ant's ConfigProvider the direction, and mirrors `AppShell` (the sidebar and its drawer sit on the right; `AppShell` also takes its own `direction`). The components' CSS uses logical properties (`margin-inline-start`, `inset-inline-start`), so build yours the same way. Ant's own texts (date pickers, pagination) still come from Ant's `locale` on your own ConfigProvider.
 
 **Charts:** `npm install echarts`. Two measures on different scales are two charts, never two axes; parts of a whole are a `DistBar`, not a pie. At most five series, always in the same order.
 

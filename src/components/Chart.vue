@@ -8,8 +8,10 @@
  */
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { chartColors, mountChart, plain, type ChartProps } from '../chartOption'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 import { useTheme } from '../useTheme'
+
+const labels = useLabels()
 
 const props = withDefaults(defineProps<ChartProps>(), { type: 'bar', height: 260, format: undefined })
 const theme = useTheme()

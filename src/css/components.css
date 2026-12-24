@@ -36,7 +36,7 @@
 /* ---- StatusPill ---- */
 /* --chip-wash over the solid colour makes the tint; the dot inherits the solid colour. */
 .ary-pill { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; box-sizing: border-box; color: var(--text); font-size: 12px; font-weight: 500;
-  line-height: 24px; padding: 0 10px 0 8px; border-radius: 999px; white-space: nowrap; vertical-align: middle;
+  line-height: 24px; padding-block: 0; padding-inline: 8px 10px; border-radius: 999px; white-space: nowrap; vertical-align: middle;
   background-image: linear-gradient(var(--chip-wash), var(--chip-wash)); box-shadow: inset 0 0 0 1px var(--line); }
 .ary-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; flex: none; background-color: inherit; }
 .ary-pill__text { overflow: hidden; text-overflow: ellipsis; }
@@ -71,7 +71,7 @@
 .ary-filter.on { background: var(--primary-soft); border-color: var(--primary-line); color: var(--primary-ink); }
 .ary-filter__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: none; font: inherit; color: inherit; cursor: pointer; }
 .ary-filter.on .ary-filter__pick { padding-inline-end: 4px; gap: 4px; }
-.ary-filter__clear { padding: 0 10px 0 6px; }
+.ary-filter__clear { padding-block: 0; padding-inline: 6px 10px; }
 .ary-filter__btn:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: 1px; }
 .ary-filter strong { font-weight: 600; }
 /* A long list scrolls inside the menu, not off the screen. */
@@ -194,7 +194,7 @@ a.ary-person__name:focus-visible { outline: var(--focus-ring-width) solid var(--
     background: var(--sidebar-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
   /* Hidden, not only moved away: Tab must not reach links nobody can see. */
   .ary-shell > .sidebar { position: fixed; inset-inline-start: 0; top: 0; visibility: hidden; transform: translateX(-100%); transition: transform .2s ease, visibility .2s; background: var(--surface-solid); box-shadow: var(--shadow-pop); }
-  [dir="rtl"] .ary-shell:not(.open) > .sidebar { transform: translateX(100%); }
+  :is([dir="rtl"] .ary-shell, .ary-shell[dir="rtl"]):not(.open) > .sidebar { transform: translateX(100%); }
   .ary-shell.open > .sidebar { visibility: visible; transform: none; }
   .ary-shell > .scrim { position: fixed; inset: 0; border: 0; background: var(--scrim); z-index: 25; }
   .ary-shell > :is(.sidebar, .mobile-bar) .collapse { display: none; }
@@ -256,7 +256,7 @@ a.ary-person__name:focus-visible { outline: var(--focus-ring-width) solid var(--
 .ary-chart summary:hover { color: var(--ink); }
 .ary-chart__scroll { overflow-x: auto; margin-top: 8px; }
 .ary-chart table { border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
-.ary-chart :is(td, th) { padding: 6px 16px 6px 0; border-bottom: 1px solid var(--line); text-align: end; font-weight: 400; }
+.ary-chart :is(td, th) { padding-block: 6px; padding-inline: 0 16px; border-bottom: 1px solid var(--line); text-align: end; font-weight: 400; }
 .ary-chart th { color: var(--muted); }
 .ary-chart tbody th { text-align: start; }
 

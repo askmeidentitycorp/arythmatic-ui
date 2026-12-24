@@ -2,9 +2,11 @@
 /** Style cards and a Light / Dark / System switch. AppShell has it in the sidebar; also fits a settings page. */
 import { Segmented } from 'ant-design-vue'
 import { computed } from 'vue'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 import { MODES, STYLES, type ThemeMode } from '../theme'
 import { useTheme } from '../useTheme'
+
+const labels = useLabels()
 
 const theme = useTheme()
 const modes = computed(() => MODES.map((m) => ({ value: m.value, label: labels[m.value] })))

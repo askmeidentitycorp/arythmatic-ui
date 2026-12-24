@@ -14,9 +14,11 @@
  */
 import { Table } from 'ant-design-vue'
 import { computed, useAttrs, useSlots } from 'vue'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 import EmptyState from './EmptyState.vue'
 import ErrorState from './ErrorState.vue'
+
+const labels = useLabels()
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps<{

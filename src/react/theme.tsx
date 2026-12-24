@@ -1,9 +1,9 @@
 import { createContext, use, useEffect, useLayoutEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react'
 import { syncGlass } from '../glass'
 import { applyTheme, MODES, readTheme, saveTheme, STYLES, toStyle, type ThemeAttrs, type ThemeChoice, type ThemeMode, type ThemeStyleName } from '../theme'
-import { words } from '../words'
+import { words, type Direction, type Labels } from '../words'
 
-/** Words the components say on their own. In a translated app, `Object.assign(labels, {…})` before the first render. */
+/** Words the components say on their own, in English. Give ThemeProvider `messages` to change them; `Object.assign(labels, {…})` before the first render still works. */
 export const labels = { ...words }
 
 export interface Theme extends ThemeChoice {
@@ -17,8 +17,23 @@ export type LinkComponent = ComponentType<any> | 'a'
 
 const ThemeContext = createContext<Theme>({ style: 'normal', mode: 'light', dark: false, set() {} })
 const LinkContext = createContext<LinkComponent>('a')
+const MessagesContext = createContext<Partial<Labels>>({})
+const DirectionContext = createContext<Direction | undefined>(undefined)
 export const useTheme = () => use(ThemeContext)
 export const useLink = () => use(LinkContext)
+/** The words for a component: the nearest provided `messages`, else `labels`. */
+export function useLabels(): Labels {
+  const given = use(MessagesContext)
+  return useMemo(() => ({ ...labels, ...given }), [given])
+}
+export const useDirection = () => use(DirectionContext)
+
+/** Words for one part of the app, over those above it: <MessagesProvider messages={{ retry: t('retry') }}>…</MessagesProvider> */
+export function MessagesProvider({ messages, children }: { messages: Partial<Labels>; children: ReactNode }) {
+  const above = use(MessagesContext)
+  const merged = useMemo(() => ({ ...above, ...messages }), [above, messages])
+  return <MessagesContext value={merged}>{children}</MessagesContext>
+}
 
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 const DEFAULTS: ThemeChoice = { style: 'normal', mode: 'light' }
@@ -28,9 +43,11 @@ const DEFAULTS: ThemeChoice = { style: 'normal', mode: 'light' }
  * `fixed`: always Normal, light, for pages customers see. The server renders Normal, light too; the no-flash script in the README covers the gap.
  * `darkClass`, `lightClass`, `themeAttr`, `styleAttr`, `normalName`: also put the look on <html> under the app's own names,
  * so its CSS keeps working (ThemeAttrs in theme.ts): <ThemeProvider storageKey="connect.theme" themeAttr="data-theme">
+ * `messages`: the components' words in the app's language, over `labels`. `direction`: 'rtl' sets dir on <html> and mirrors the shell.
  */
-export function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, link = 'a', children, darkClass, lightClass, themeAttr, styleAttr, normalName }: {
+export function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, link = 'a', children, messages, direction, darkClass, lightClass, themeAttr, styleAttr, normalName }: {
   storageKey: string; defaults?: { style: ThemeStyleName; mode: ThemeMode }; fixed?: boolean; link?: LinkComponent; children: ReactNode
+  messages?: Partial<Labels>; direction?: Direction
 } & ThemeAttrs) {
   const [choice, setChoice] = useState<ThemeChoice>(() => ({ style: toStyle(defaults.style) ?? 'normal', mode: defaults.mode }))
   const [systemDark, setSystemDark] = useState(false)
@@ -54,6 +71,7 @@ export function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, 
     applyTheme(style, dark, { darkClass, lightClass, themeAttr, styleAttr, normalName })
     syncGlass(style === 'glass') // the lit rim and, in Chromium, the bending (glass.ts)
   }, [ready, style, dark, darkClass, lightClass, themeAttr, styleAttr, normalName])
+  useBrowserLayoutEffect(() => { if (direction) document.documentElement.dir = direction }, [direction])
   const theme = useMemo<Theme>(() => ({
     style, mode: choice.mode, dark,
     set(p) {
@@ -62,12 +80,14 @@ export function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, 
       saveTheme(storageKey, next)
     },
   }), [choice, style, dark, storageKey])
-  return <ThemeContext value={theme}><LinkContext value={link}>{children}</LinkContext></ThemeContext>
+  const page = <ThemeContext value={theme}><LinkContext value={link}><DirectionContext value={direction}>{children}</DirectionContext></LinkContext></ThemeContext>
+  return messages ? <MessagesProvider messages={messages}>{page}</MessagesProvider> : page
 }
 
 /** Style cards and a Light / Dark / System switch. AppShell has it in the sidebar; also fits a settings page. */
 export function AppearancePicker() {
   const theme = useTheme()
+  const labels = useLabels()
   return (
     <div className="ary-appearance">
       <strong className="ary-appearance__title">{labels.appearance}</strong>

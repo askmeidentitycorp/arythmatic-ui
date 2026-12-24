@@ -11,8 +11,10 @@ import { Dropdown, Menu } from 'ant-design-vue'
 import { computed, h, type Component } from 'vue'
 import { confirmDanger, type DangerConfirm } from '../confirmDanger'
 import { IconEllipsis } from '../icons'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 import IconButton from './IconButton.vue'
+
+const labels = useLabels()
 
 export interface RowAction {
   key: string

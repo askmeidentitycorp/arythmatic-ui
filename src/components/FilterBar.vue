@@ -10,7 +10,9 @@
 import { Button, Input } from 'ant-design-vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { IconSearch } from '../icons'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
+
+const labels = useLabels()
 
 /** `search` undefined (not bound): no search box. */
 const props = withDefaults(defineProps<{ search?: string; searchLabel?: string; activeFilters?: number }>(), { search: undefined, searchLabel: undefined, activeFilters: 0 })

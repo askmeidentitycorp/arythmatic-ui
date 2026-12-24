@@ -33,3 +33,59 @@ it("React ThemeProvider also sets the app's style attribute, with 'solid' for No
   fireEvent.click(screen.getByText('normal'))
   expect([html.dataset.style, html.dataset.visualStyle]).toEqual(['glass', 'glass'])
 })
+
+// ---- Words and direction ----
+import { createMemoryHistory, createRouter } from 'vue-router'
+import { AppShell as VueAppShell, ErrorState as VueErrorState, labels as vueLabels, provideMessages } from '../src'
+import { AppShell, ErrorState, MessagesProvider } from '../src/react'
+import { readFileSync } from 'node:fs'
+import { defineComponent } from 'vue'
+
+it('Vue: a provided message wins over the default, and the rest fall back to labels', async () => {
+  const w = mount(VueThemeProvider, { props: { messages: { retry: 'Réessayer' } }, slots: { default: () => h(VueErrorState, { onRetry() {} }) } })
+  expect(w.text()).toContain('Réessayer')
+  expect(w.text()).toContain(vueLabels.loadFailed)
+  await w.setProps({ messages: { retry: 'Erneut versuchen' } })
+  expect(w.text()).toContain('Erneut versuchen')
+  // a nested provider for one part of the app
+  const Part = defineComponent({ setup() { provideMessages({ loadFailed: 'Échec' }); return () => h(VueErrorState) } })
+  const n = mount(VueThemeProvider, { props: { messages: { loadFailedHint: 'Vérifiez' } }, slots: { default: () => h(Part) } })
+  expect(n.text()).toContain('Échec')
+  expect(n.text()).toContain('Vérifiez')
+})
+
+it('React: a provided message wins over the default, and the rest fall back to labels', () => {
+  render(<ThemeProvider storageKey="x" messages={{ retry: 'Réessayer' }}><ErrorState onRetry={() => {}} /><MessagesProvider messages={{ loadFailed: 'Échec' }}><ErrorState /></MessagesProvider></ThemeProvider>)
+  expect(screen.getByRole('button', { name: 'Réessayer' })).toBeTruthy()
+  expect(screen.getByText('Échec')).toBeTruthy()
+  expect(screen.getAllByText("Check your connection and try again.")).toHaveLength(2)
+})
+
+const router = () => { const r = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', component: { render: () => null } }] }); r.push('/'); return r }
+
+it('Vue: right-to-left sets dir on <html> and the shell, and flips the shell\'s pop-overs', async () => {
+  const r = router()
+  await r.isReady()
+  const w = mount(VueThemeProvider, { props: { direction: 'rtl' }, slots: { default: () => h(VueAppShell, { appName: 'A', storageKey: 'k', nav: [] }) }, global: { plugins: [r] } })
+  await nextTick()
+  expect(html.dir).toBe('rtl')
+  expect(w.get('.ary-shell').attributes('dir')).toBe('rtl')
+  // the shell's own prop wins
+  const ltr = mount(VueAppShell, { props: { appName: 'A', storageKey: 'k', nav: [], direction: 'ltr' }, global: { plugins: [r] } })
+  expect(ltr.get('.ary-shell').attributes('dir')).toBe('ltr')
+})
+
+it('React: right-to-left sets dir on <html> and the shell', () => {
+  const { container } = render(<ThemeProvider storageKey="x" direction="rtl"><AppShell appName="A" storageKey="k" path="/" nav={[]}>page</AppShell></ThemeProvider>)
+  expect(html.dir).toBe('rtl')
+  expect(container.querySelector('.ary-shell')!.getAttribute('dir')).toBe('rtl')
+})
+
+it('the shell is laid out with logical properties, so rtl puts the sidebar on the right', () => {
+  const css = readFileSync('src/css/components.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  const shell = [...css.matchAll(/([^{}]*\.ary-shell[^{}]*)\{([^{}]*)\}/g)].map((m) => m[2]!).join(';')
+  expect(shell).not.toMatch(/(^|[;\s])(left|right|margin-left|margin-right|padding-left|padding-right|border-left|border-right)\s*:/)
+  expect(shell).toMatch(/border-inline-end/)
+  // and nothing in the components uses a physical side
+  expect(css).not.toMatch(/(^|[;{\s])(margin|padding|border)-(left|right)\s*:/)
+})

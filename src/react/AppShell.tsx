@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { ArythmaticLogo, cx, MenuItems, Own, Popover, type MenuItem } from './basics'
 import { PersonAvatar } from './page'
-import { AppearancePicker, labels, useLink } from './theme'
+import type { Direction } from '../words'
+import { AppearancePicker, useDirection, useLabels, useLink } from './theme'
 
 export interface NavItem { label: string; icon: ReactNode; /** A path in this app */ href: string; /** Outside the app: opens a new tab */ external?: boolean; /** Unread count; 0 hides it */ badge?: number }
 export interface NavSection { title?: string; items: NavItem[] }
@@ -10,12 +11,16 @@ export interface NavSection { title?: string; items: NavItem[] }
  * The frame of every app: sidebar (a drawer on phones), Appearance, the signed-in person, and the page.
  *
  *   <AppShell appName="Arythmatic Notes" storageKey="notes.collapsed" path={usePathname()} nav={nav} user={{ name, sub: 'Admin' }} userMenu={[{ key: 'out', label: 'Sign out', onClick: signOut }]}>
+ * `direction` ('ltr' or 'rtl', else ThemeProvider's): 'rtl' puts the sidebar on the right.
  */
-export function AppShell({ appName, storageKey, path, nav, bottomNav = [], user, userMenu, logo, children }: {
+export function AppShell({ appName, storageKey, path, nav, bottomNav = [], user, userMenu, logo, direction, children }: {
   appName: string; storageKey: string; /** Where the person is: usePathname() in Next */ path: string; nav: NavSection[]; bottomNav?: NavItem[]
-  user?: { name: string; sub?: string; avatar?: string | null } | null; userMenu?: MenuItem[]; logo?: (collapsed: boolean) => ReactNode; children: ReactNode
+  user?: { name: string; sub?: string; avatar?: string | null } | null; userMenu?: MenuItem[]; logo?: (collapsed: boolean) => ReactNode; direction?: Direction; children: ReactNode
 }) {
   const Link = useLink()
+  const labels = useLabels()
+  const inherited = useDirection()
+  const dir = direction ?? inherited
   const [wantCollapsed, setWantCollapsed] = useState(false)
   const [narrow, setNarrow] = useState(false)
   const [drawer, setDrawer] = useState(false)
@@ -48,7 +53,7 @@ export function AppShell({ appName, storageKey, path, nav, bottomNav = [], user,
   })
   const me = user && <><PersonAvatar name={user.name} src={user.avatar} size={32} /><span className="label me-text"><strong className="ary-ellipsis">{user.name}</strong>{user.sub && <span className="ary-muted ary-small ary-ellipsis">{user.sub}</span>}</span></>
   return (
-    <div className={cx('ary-shell', collapsed && 'collapsed', drawer && 'open')} onKeyDown={(e) => { if (e.key === 'Escape') setDrawer(false) }}>
+    <div className={cx('ary-shell', collapsed && 'collapsed', drawer && 'open')} dir={dir} onKeyDown={(e) => { if (e.key === 'Escape') setDrawer(false) }}>
       <header className="mobile-bar"><button type="button" className="icon-btn" aria-label={labels.openMenu} aria-expanded={drawer} onClick={() => setDrawer(true)}><Own name="menu" /></button>{brand(false)}</header>
       {drawer && <button type="button" className="scrim" tabIndex={-1} aria-label={labels.closeMenu} onClick={() => setDrawer(false)} />}
       <aside className="sidebar">

@@ -3,7 +3,7 @@ import { EditorContent, useEditor, useEditorState } from '@tiptap/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { applyImage, applyLink, blocks, currentBlock, editorExtensions, editorHtml, editorTools, setBlock, syncEditor, type Block } from '../editorTools'
 import { Button, cx, Own } from './basics'
-import { labels } from './theme'
+import { useLabels } from './theme'
 import type { SvgName } from '../svg'
 import type { Labels } from '../words'
 
@@ -36,6 +36,7 @@ export function RichTextEditor({ value, onChange, label, placeholder, fields, im
     active: [...editorTools.flat().map((t) => t.active!), 'link'].filter((n) => e.isActive(n)), block: currentBlock(e, topHeading), undo: e.can().undo(), redo: e.can().redo(),
   } : null) })
 
+  const labels = useLabels()
   const [asking, setAsking] = useState<'link' | 'image' | null>(null)
   const [address, setAddress] = useState('')
   const [alt, setAlt] = useState('')
