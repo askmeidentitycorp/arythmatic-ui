@@ -11,8 +11,9 @@
  * `direction` ('ltr' or 'rtl', else ThemeProvider's): 'rtl' puts the sidebar on the right.
  */
 import { Dropdown, Popover } from 'ant-design-vue'
-import { computed, onBeforeUnmount, ref, watch, type Component } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch, type Component } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import { trapFocus } from '../focusTrap'
 import { IconMenu, IconPalette, IconPanelClose, IconPanelOpen } from '../icons'
 import { provideDirection, useDirection, useLabels } from '../locale'
 import type { Direction } from '../words'
@@ -70,17 +71,29 @@ mq?.addEventListener('change', onMq)
 onBeforeUnmount(() => mq?.removeEventListener('change', onMq))
 watch(() => route.fullPath, () => { drawer.value = false })
 const collapsed = computed(() => wantCollapsed.value && !narrow.value)
+// The open drawer holds keyboard focus until it closes, then gives it back to the menu button.
+const menuButton = ref<HTMLButtonElement>()
+const sidebar = ref<HTMLElement>()
+let release: (() => void) | undefined
+watch(drawer, async (open) => {
+  release?.()
+  release = undefined
+  if (!open) return
+  await nextTick()
+  if (drawer.value && sidebar.value) release = trapFocus(sidebar.value, { onEscape: () => { drawer.value = false }, returnTo: menuButton.value })
+})
+onBeforeUnmount(() => release?.())
 const appearanceOpen = ref(false)
 </script>
 
 <template>
   <div class="ary-shell" :class="{ collapsed, open: drawer }" :dir="dir" @keydown.esc="drawer = false">
     <header class="mobile-bar">
-      <button type="button" class="icon-btn" :aria-label="labels.openMenu" :aria-expanded="drawer" @click="drawer = true"><IconMenu /></button>
+      <button ref="menuButton" type="button" class="icon-btn" :aria-label="labels.openMenu" :aria-expanded="drawer" @click="drawer = true"><IconMenu /></button>
       <RouterLink to="/" class="brand" :aria-label="appName"><slot name="logo" :collapsed="false"><span class="wordmark"><ArythmaticLogo /></span></slot></RouterLink>
     </header>
     <button v-if="drawer" type="button" class="scrim" tabindex="-1" :aria-label="labels.closeMenu" @click="drawer = false" />
-    <aside class="sidebar">
+    <aside ref="sidebar" class="sidebar">
       <div class="top">
         <RouterLink to="/" class="brand" :aria-label="appName">
           <slot name="logo" :collapsed="collapsed"><span :class="collapsed ? 'mark' : 'wordmark'"><ArythmaticLogo :mark="collapsed" /></span></slot>

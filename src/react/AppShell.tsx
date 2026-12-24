@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { trapFocus } from '../focusTrap'
 import { ArythmaticLogo, cx, MenuItems, Own, Popover, type MenuItem } from './basics'
 import { PersonAvatar } from './page'
 import type { Direction } from '../words'
@@ -34,6 +35,13 @@ export function AppShell({ appName, storageKey, path, nav, bottomNav = [], user,
     return () => mq.removeEventListener('change', on)
   }, [])
   useEffect(() => setDrawer(false), [path])
+  // The open drawer holds keyboard focus until it closes, then gives it back to the menu button.
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const sidebar = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (!drawer || !sidebar.current) return
+    return trapFocus(sidebar.current, { onEscape: () => setDrawer(false), returnTo: menuButton.current })
+  }, [drawer])
   const collapsed = wantCollapsed && !narrow
   function toggle() {
     setWantCollapsed(!wantCollapsed)
@@ -54,9 +62,9 @@ export function AppShell({ appName, storageKey, path, nav, bottomNav = [], user,
   const me = user && <><PersonAvatar name={user.name} src={user.avatar} size={32} /><span className="label me-text"><strong className="ary-ellipsis">{user.name}</strong>{user.sub && <span className="ary-muted ary-small ary-ellipsis">{user.sub}</span>}</span></>
   return (
     <div className={cx('ary-shell', collapsed && 'collapsed', drawer && 'open')} dir={dir} onKeyDown={(e) => { if (e.key === 'Escape') setDrawer(false) }}>
-      <header className="mobile-bar"><button type="button" className="icon-btn" aria-label={labels.openMenu} aria-expanded={drawer} onClick={() => setDrawer(true)}><Own name="menu" /></button>{brand(false)}</header>
+      <header className="mobile-bar"><button ref={menuButton} type="button" className="icon-btn" aria-label={labels.openMenu} aria-expanded={drawer} onClick={() => setDrawer(true)}><Own name="menu" /></button>{brand(false)}</header>
       {drawer && <button type="button" className="scrim" tabIndex={-1} aria-label={labels.closeMenu} onClick={() => setDrawer(false)} />}
-      <aside className="sidebar">
+      <aside ref={sidebar} className="sidebar">
         <div className="top">{brand(collapsed)}<button type="button" className="icon-btn collapse" aria-label={collapsed ? labels.expandSidebar : labels.collapseSidebar} onClick={toggle}><Own name={collapsed ? 'panelLeftOpen' : 'panelLeftClose'} /></button></div>
         <nav className="nav" aria-label={labels.mainNavigation}>{nav.map((s, i) => <div key={i} className="group">{s.title && <div className="section"><span className="label">{s.title}</span></div>}{links(s.items)}</div>)}</nav>
         <div className="bottom">
