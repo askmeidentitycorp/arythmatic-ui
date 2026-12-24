@@ -20,7 +20,15 @@ it.each(looks)('the focus ring is 3:1 on every surface: %s, dark %s', (style, da
 it('every outline is the ring, or none where a parent shows it', () => {
   // Where the outline is off, the ring is drawn on the thing around it: the card, the search box, the editor.
   // Dialog and drawer boxes only take focus from script on the way to their first field, which shows the ring.
-  const OFF_OK = ['.ary-card__title a', '.ary-search input', '.ary-editor__content .tiptap', '.ary-modal', '.ary-drawer', '.ary-drawer__panel']
+  const OFF_OK = ['.ary-card__title a', '.ary-search input', '.ary-editor__content .tiptap', '.ary-modal', '.ary-drawer', '.ary-drawer__panel',
+    // Menu rows draw the ring inside themselves (an inset shadow) when the keyboard lands on them.
+    '.ary-menu__item',
+    // The date box draws the ring around its input and calendar button together (:focus-within).
+    '.ary-datefield__input',
+    // The calendar box takes focus only to pass it to the day; the day shows the ring.
+    '.ary-cal-pop:focus-visible',
+    // The palette's search is the one field in its dialog and always has focus while open; the caret marks it.
+    '.ary-cmdk__search input']
   for (const [file, css] of Object.entries(sheets)) for (const { sel, body } of ruleList(css)) {
     const outline = body.match(/(?:^|;)\s*outline:\s*([^;!]+)/)?.[1]?.trim()
     if (!outline) continue

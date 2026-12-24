@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { renderToString } from 'react-dom/server'
 import { expect, it } from 'vitest'
-import { Alert, AppShell, Banner, DataTable, EntityCard, IconButton, RelativeTime, RowActionsMenu, SkeletonCards, Spinner, StatusPill, ThemeProvider, ToastHost, Tooltip } from '../src/react'
+import { Alert, AppShell, Badge, Banner, Breadcrumb, Button, CommandPalette, DataTable, DropdownMenu, EntityCard, IconButton, Pagination, RelativeTime, RowActionsMenu, SkeletonCards, Spinner, StatusPill, ThemeProvider, ToastHost, Tooltip } from '../src/react'
+import { DatePicker, DateRangePicker } from '../src/react/dates'
 import { Chart } from '../src/react/chart'
 import { RichTextEditor } from '../src/react/editor'
 
@@ -22,4 +23,16 @@ it('renders the feedback components on the server', () => {
       <DataTable rows={[]} loading rowKey={() => 1} columns={[]} /><StatusPill tone="live">Live</StatusPill><ToastHost /></ThemeProvider>,
   )
   for (const text of ['Trial ends soon', 'Heads up', 'aria-label="Delete"', 'Notifications', 'ary-pill live', 'ary-skel-table']) expect(html).toContain(text)
+})
+
+it('the navigation and data components render on the server too', () => {
+  const html = renderToString(<>
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Lesson 3' }]} /><Badge count={120} />
+    <Pagination page={2} total={100} pageSize={10} onChange={() => {}} />
+    <DataTable rows={[{ id: 1 }]} rowKey={(r) => r.id} pageSize={10} columns={[{ key: 'id', title: 'ID', sort: true, render: (r) => r.id }]} />
+    <DropdownMenu trigger={<Button>Options</Button>} items={[{ key: 'a', label: 'A', onSelect() {} }]} />
+    <DatePicker label="Due" value={new Date(2026, 11, 24)} onChange={() => {}} locale="en-GB" /><DateRangePicker label="Period" value={{ from: undefined }} onChange={() => {}} />
+    <CommandPalette commands={[]} />
+  </>)
+  for (const text of ['Lesson 3', '99+', '11–20 of 100', 'Options', '24/12/2026', 'Period']) expect(html).toContain(text)
 })

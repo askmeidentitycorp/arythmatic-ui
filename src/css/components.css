@@ -349,11 +349,11 @@ a.ary-person__name:focus-visible { outline: var(--focus-ring-width) solid var(--
 .ary-search input::placeholder { color: var(--placeholder); opacity: 1; }
 /* relative: or the hidden "Actions" header widens the page on phones */
 .ary-table__scroll { position: relative; overflow-x: auto; }
-.ary-table > table { width: 100%; border-collapse: collapse; font-size: var(--text-md); color: var(--text); }
-.ary-table > table th { padding: var(--space-2) var(--space-3); color: var(--muted); font-size: var(--text-xs); font-weight: 500; text-align: start; white-space: nowrap; }
-.ary-table > table td { height: 40px; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--line); }
-.ary-table > table tbody tr:hover { background: var(--row-hover); }
-.ary-table > table tbody tr.selected { background: var(--primary-soft); }
+.ary-table__scroll > table { width: 100%; border-collapse: collapse; font-size: var(--text-md); color: var(--text); }
+.ary-table__scroll > table th { padding: var(--space-2) var(--space-3); color: var(--muted); font-size: var(--text-xs); font-weight: 500; text-align: start; white-space: nowrap; }
+.ary-table__scroll > table td { height: 40px; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--line); }
+.ary-table__scroll > table tbody tr:hover { background: var(--row-hover); }
+.ary-table__scroll > table tbody tr.selected { background: var(--primary-soft); }
 .ary-table tr:is(.selected, .ant-table-row-selected) .ary-muted { color: var(--text-2); }
 .ary-table__check { width: 20px; }
 .ary-table__check input { display: block; width: 16px; height: 16px; margin: 0; accent-color: var(--primary); cursor: pointer; }
@@ -590,3 +590,170 @@ a.ary-person__name:focus-visible { outline: var(--focus-ring-width) solid var(--
 .ary-field__required { margin-inline-start: var(--space-1); color: var(--danger); }
 .ary-field > :is(.ant-switch, .ant-checkbox-wrapper, .ant-radio-group) { align-self: flex-start; }
 .ary-select-field > .ant-select { width: 100%; }
+/* ---- navigation and data ---- */
+/* Arrows that point the way the page reads */
+[dir="rtl"] .ary-flip { transform: scaleX(-1); }
+.ary-menu__keys { display: inline-flex; gap: var(--space-1); margin-inline-start: auto; padding-inline-start: var(--space-4); }
+:is(.ary-menu__keys, .ary-cmdk__foot) kbd { min-width: 1.5em; box-sizing: border-box; padding: 0 var(--space-1); border: 1px solid var(--line-strong); border-radius: var(--space-1);
+  background: var(--surface-2); color: var(--text-2); font: var(--weight-medium) var(--text-xs) / 1.6 var(--font); text-align: center; }
+
+/* Pagination (React; Vue: Ant's, in ant.css) */
+.ary-pager { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); color: var(--text-2); }
+.ary-pager__summary { font-variant-numeric: tabular-nums; }
+.ary-pager__pages { display: flex; align-items: center; gap: var(--space-1); margin-inline-start: auto; }
+.ary-pager__list { display: flex; align-items: center; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.ary-pager__btn { display: inline-grid; place-items: center; min-width: var(--space-7); height: var(--space-7); box-sizing: border-box; padding: 0 var(--space-2); border: 1px solid transparent;
+  border-radius: 999px; background: none; color: var(--text); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; transition: background var(--dur-fast) var(--ease-out); }
+.ary-pager__btn:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
+.ary-pager__step { border-color: var(--line-strong); background: var(--surface-solid); font-size: var(--text-lg); box-shadow: var(--fx-raised); }
+.ary-pager__btn[aria-current="page"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: var(--weight-semibold); box-shadow: var(--fx-raised-accent); }
+.ary-pager__btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.ary-pager__btn:focus-visible, .ary-pager__size select:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-width); }
+.ary-pager__gap { min-width: var(--space-6); text-align: center; color: var(--muted); }
+.ary-pager__compact { display: none; padding: 0 var(--space-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ary-pager__size select { width: auto; min-height: var(--space-7); padding-block: 0; border-radius: 999px; font-size: var(--text-sm); }
+@media (max-width: 640px) {
+  .ary-pager__list { display: none; }
+  .ary-pager__compact { display: inline; }
+  .ary-pager__pages { margin-inline-start: 0; }
+}
+
+/* DataTable: sortable headers and its pages */
+.ary-table__sort { display: inline-flex; align-items: center; gap: var(--space-1); margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-2)); padding: var(--space-1) var(--space-2); border: 0; border-radius: var(--space-2);
+  background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+.ary-table__sort:hover { background: var(--hover); color: var(--ink); }
+.ary-table__sort:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: 0; }
+.ary-table__sort.asc, .ary-table__sort.desc { color: var(--ink); }
+.ary-table__sort-mark { flex: none; fill: currentColor; }
+.ary-table__sort-mark path { opacity: .35; }
+.ary-table__sort.asc .up, .ary-table__sort.desc .down { opacity: 1; }
+th[style*="end"] .ary-table__sort { flex-direction: row-reverse; }
+.ary-table__pager { padding: var(--space-3); border-top: 1px solid var(--line); }
+
+/* DropdownMenu (React, on Radix) */
+.ary-menu { z-index: var(--z-dropdown); min-width: 11rem; max-width: min(20rem, calc(100vw - var(--space-4))); max-height: var(--radix-dropdown-menu-content-available-height, 60vh); overflow-y: auto; box-sizing: border-box;
+  padding: var(--space-1); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-solid); color: var(--text); box-shadow: var(--shadow-pop);
+  font-family: var(--font); font-size: var(--text-md); transform-origin: var(--radix-dropdown-menu-content-transform-origin); }
+.ary-menu[data-state="open"] { animation: ary-pop-in var(--dur-fast) var(--ease-out); }
+@keyframes ary-pop-in { from { opacity: 0; transform: scale(.97); } }
+.ary-menu__item { position: relative; display: flex; align-items: center; gap: var(--space-2); min-height: calc(var(--space-8) - var(--space-1)); box-sizing: border-box; padding: 0 var(--space-3) 0 var(--space-2); border-radius: var(--space-2);
+  color: var(--text); cursor: pointer; outline: 0; user-select: none; }
+.ary-menu__item[data-highlighted] { background: var(--hover); color: var(--ink); box-shadow: inset 0 0 0 var(--focus-ring-width) var(--focus-ring); }
+.ary-menu__item[data-state="open"]:not([data-highlighted]) { background: var(--hover); }
+.ary-menu__item[data-disabled] { color: var(--muted); cursor: not-allowed; }
+.ary-menu__item.danger { color: var(--danger); }
+.ary-menu__item.danger[data-highlighted] { background: var(--down-bg); color: var(--down-fg); }
+.ary-menu__text { flex: 1; min-width: 0; }
+.ary-menu__tick { display: inline-grid; place-items: center; width: 1em; flex: none; color: var(--primary-ink); }
+.ary-menu__more { margin-inline-start: auto; color: var(--muted); }
+.ary-menu__label { padding: var(--space-2) var(--space-2) var(--space-1); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--muted); }
+.ary-menu__sep { height: 1px; margin: var(--space-1) var(--space-1); background: var(--line); }
+
+/* Breadcrumb (React; Vue: Ant's) */
+.ary-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); color: var(--muted); }
+.ary-crumbs li { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; }
+.ary-crumbs a { color: var(--text-2); text-decoration: none; border-radius: var(--space-1); }
+.ary-crumbs a:hover { color: var(--ink); text-decoration: underline; }
+.ary-crumbs a:focus-visible, .ary-crumbs__fold button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-width); }
+.ary-crumbs [aria-current="page"] { color: var(--ink); font-weight: var(--weight-medium); }
+.ary-crumbs__sep { color: var(--muted); }
+.ary-crumbs__fold { display: none !important; }
+.ary-crumbs__fold button { min-width: var(--space-6); padding: 0 var(--space-1); border: 0; border-radius: var(--space-1); background: var(--surface-3); color: var(--text-2); font: inherit; cursor: pointer; }
+@media (max-width: 640px) {
+  .ary-crumbs.folds .ary-crumbs__fold { display: inline-flex !important; }
+  .ary-crumbs.folds li.mid { display: none; }
+}
+
+/* Badge (React; Vue: Ant's a-badge, in ant.css) */
+.ary-badge-box { position: relative; display: inline-flex; vertical-align: middle; }
+.ary-badge { display: inline-block; min-width: 1.25rem; box-sizing: border-box; padding: 0 var(--space-1); border-radius: 999px; font-size: var(--text-xs); font-weight: var(--weight-semibold);
+  line-height: 1.25rem; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ary-badge.over { position: absolute; top: 0; inset-inline-end: 0; transform: translate(40%, -40%); box-shadow: 0 0 0 calc(var(--space-1) / 2) var(--surface-solid); }
+[dir="rtl"] .ary-badge.over { transform: translate(-40%, -40%); }
+.ary-badge.dot { min-width: 0; width: var(--space-2); height: var(--space-2); padding: 0; }
+.ary-badge.dot.over { transform: translate(25%, -25%); }
+.ary-badge.danger { background: var(--danger-fill); color: var(--on-danger); }
+.ary-badge.brand { background: var(--primary); color: var(--on-primary); }
+.ary-badge.neutral { background: var(--surface-3); color: var(--text-2); }
+.ary-badge.success { background: var(--up-bg); color: var(--up-fg); }
+
+/* DatePicker (React; Vue: Ant's a-date-picker, matched in ant.css) */
+.ary-datefield { display: flex; align-items: center; gap: var(--space-1); min-height: 2.25rem; box-sizing: border-box; padding: 0 var(--space-1) 0 var(--space-3); border: 1px solid var(--line-strong);
+  border-radius: 10px; background: var(--surface); color: var(--text); } /* .ary-input's corners, and Ant's picker's in Normal */
+.ary-datefield:hover { border-color: var(--primary-line); }
+.ary-datefield:focus-within { border-color: var(--primary); outline: var(--focus-ring-width) solid var(--focus-ring); }
+.ary-datefield.invalid { border-color: var(--danger); }
+.ary-datefield.disabled { background: var(--surface-3); color: var(--muted); cursor: not-allowed; }
+.ary-datefield__input { flex: 1; min-width: 7em; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: var(--text-md); font-variant-numeric: tabular-nums; }
+.ary-datefield__input::placeholder { color: var(--placeholder); opacity: 1; }
+.ary-datefield.range .ary-datefield__input { min-width: 6.5em; }
+.ary-datefield__to { color: var(--muted); }
+.ary-datefield .ary-btn.icon { color: var(--muted); box-shadow: none; }
+.ary-datefield .ary-btn.icon:hover { color: var(--ink); }
+.ary-datefield__clear { opacity: 0; }
+.ary-datefield:is(:hover, :focus-within) .ary-datefield__clear, .ary-datefield__clear:focus-visible { opacity: 1; }
+@media (hover: none) { .ary-datefield__clear { opacity: 1; } }
+
+.ary-cal-pop { z-index: var(--z-dropdown); padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-solid); color: var(--text);
+  box-shadow: var(--shadow-pop); font-family: var(--font); font-size: var(--text-sm); }
+.ary-cal-pop[data-state="open"] { animation: ary-pop-in var(--dur-fast) var(--ease-out); }
+.ary-cal-pop:focus-visible { outline: 0; }
+.ary-cal { position: relative; }
+.ary-cal__months { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+.ary-cal__caption { display: flex; align-items: center; height: var(--space-8); padding-inline: var(--space-2); }
+.ary-cal__title { font-family: var(--font-display); font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--ink); }
+.ary-cal__nav { position: absolute; top: 0; inset-inline-end: 0; display: flex; gap: var(--space-1); height: var(--space-8); align-items: center; }
+.ary-cal__step { display: inline-grid; place-items: center; width: var(--space-7); height: var(--space-7); padding: 0; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface-solid); color: var(--text-2); font-size: var(--text-lg); cursor: pointer; box-shadow: var(--fx-raised); }
+.ary-cal__step:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
+.ary-cal__step:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+.ary-cal__grid { border-collapse: separate; border-spacing: 0 var(--space-1); }
+.ary-cal__weekday { width: var(--space-8); height: var(--space-7); color: var(--muted); font-size: var(--text-xs); font-weight: var(--weight-medium); }
+.ary-cal__day { width: var(--space-8); height: var(--space-8); padding: 0; text-align: center; }
+.ary-cal__btn { width: var(--space-8); height: var(--space-8); padding: 0; border: 1px solid transparent; border-radius: 999px; background: none; color: var(--text); font: inherit;
+  font-variant-numeric: tabular-nums; cursor: pointer; }
+.ary-cal__btn:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
+.ary-cal__step:focus-visible, .ary-cal__btn:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-width); }
+.ary-cal__day.today .ary-cal__btn { border-color: var(--primary); font-weight: var(--weight-semibold); }
+.ary-cal__day.outside .ary-cal__btn { color: var(--muted); }
+.ary-cal__day.disabled .ary-cal__btn { color: var(--muted); text-decoration: line-through; cursor: not-allowed; opacity: .7; }
+.ary-cal__day.middle { background: var(--primary-soft); }
+.ary-cal__day.middle .ary-cal__btn { color: var(--primary-ink); border-radius: 0; }
+.ary-cal__day.start:not(.end) { background: linear-gradient(to right, transparent 50%, var(--primary-soft) 50%); }
+.ary-cal__day.end:not(.start) { background: linear-gradient(to left, transparent 50%, var(--primary-soft) 50%); }
+[dir="rtl"] .ary-cal__day.start:not(.end) { background: linear-gradient(to left, transparent 50%, var(--primary-soft) 50%); }
+[dir="rtl"] .ary-cal__day.end:not(.start) { background: linear-gradient(to right, transparent 50%, var(--primary-soft) 50%); }
+.ary-cal__day:is(.selected:not(.middle), .start, .end) .ary-cal__btn { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: var(--weight-semibold); box-shadow: var(--fx-raised-accent); }
+
+/* CommandPalette (Vue and React) */
+.ary-cmdk { z-index: var(--z-modal); width: min(40rem, calc(100vw - var(--space-6))); max-height: none; margin: 12vh auto auto; padding: 0; border: 0; background: none; color: var(--text); overflow: visible; }
+.ary-cmdk::backdrop { background: var(--scrim); }
+.ary-cmdk[open] .ary-cmdk__box { animation: ary-pop-in var(--dur-base) var(--ease-out); }
+.ary-cmdk__box { display: flex; flex-direction: column; max-height: min(32rem, 76vh); overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-solid);
+  box-shadow: var(--shadow-pop); font-family: var(--font); font-size: var(--text-md); }
+.ary-cmdk__search { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); }
+.ary-cmdk__glass { font-size: var(--text-lg); color: var(--muted); }
+.ary-cmdk__search input { flex: 1; min-width: 0; min-height: var(--space-8); padding: 0; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: var(--text-lg); }
+.ary-cmdk__search input::placeholder { color: var(--placeholder); opacity: 1; }
+.ary-cmdk__search:focus-within { box-shadow: inset 0 calc(-1 * var(--focus-ring-width)) 0 var(--focus-ring); }
+.ary-cmdk__list { flex: 1; overflow-y: auto; padding: var(--space-2); overscroll-behavior: contain; }
+.ary-cmdk__group { padding: var(--space-3) var(--space-3) var(--space-1); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--muted); }
+.ary-cmdk__item { display: flex; align-items: center; gap: var(--space-3); min-height: var(--space-9); box-sizing: border-box; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); cursor: pointer; }
+.ary-cmdk__item.active { background: var(--active-bg); box-shadow: inset 0 0 0 1px var(--active-border), var(--active-shadow); color: var(--ink); }
+.ary-cmdk__item[aria-disabled="true"] { color: var(--muted); cursor: not-allowed; }
+.ary-cmdk__icon { display: inline-grid; place-items: center; width: var(--space-7); height: var(--space-7); flex: none; border-radius: var(--space-2); background: var(--surface-3); color: var(--text-2); font-size: var(--text-lg); }
+.ary-cmdk__item.active .ary-cmdk__icon { background: var(--primary); color: var(--on-primary); }
+.ary-cmdk__text { display: flex; flex-direction: column; min-width: 0; line-height: var(--leading-tight); gap: calc(var(--space-1) / 2); }
+.ary-cmdk__label { color: inherit; font-weight: var(--weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ary-cmdk__desc { font-size: var(--text-xs); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ary-cmdk__empty { padding: var(--space-8) var(--space-4); text-align: center; color: var(--muted); }
+.ary-cmdk__foot { display: flex; flex-wrap: wrap; gap: var(--space-4); padding: var(--space-2) var(--space-4); border-top: 1px solid var(--line); background: var(--surface-2); font-size: var(--text-xs); color: var(--muted); }
+.ary-cmdk__foot kbd { margin-inline-end: calc(var(--space-1) / 2); }
+@media (max-width: 640px) { .ary-cmdk { margin-top: var(--space-4); } .ary-cmdk__foot { display: none; } }
+
+/* Glass: frost the pop-overs, as Ant's */
+:root[data-style="glass"] :is(.ary-menu, .ary-cal-pop, .ary-cmdk__box) { -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
+@media (pointer: coarse) {
+  :is(.ary-pager__btn, .ary-menu__item, .ary-cal__btn, .ary-cal__step) { min-height: 44px; min-width: 44px; }
+  .ary-cal__day, .ary-cal__weekday { width: 44px; }
+}

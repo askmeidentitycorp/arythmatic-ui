@@ -31,11 +31,12 @@ export default defineConfig({
     minify: false,
     lib: {
       entry: { index: at('./src/index.ts'), core: at('./src/core.ts'), shell: at('./src/shell.ts'), chart: at('./src/chart.ts'), editor: at('./src/editor.ts'), theme: at('./src/theme.ts'),
-        'react/index': at('./src/react/index.tsx'), 'react/chart': at('./src/react/chart.tsx'), 'react/editor': at('./src/react/editor.tsx') },
+        'react/index': at('./src/react/index.tsx'), 'react/chart': at('./src/react/chart.tsx'), 'react/editor': at('./src/react/editor.tsx'),
+        'react/dates': at('./src/react/dates.tsx') },
       formats: ['es'],
     },
     rollupOptions: {
-      external: [/^vue$/, /^vue-router$/, /^ant-design-vue/, /^react(-dom)?($|\/)/, /^echarts/, /^@tiptap\//, /^@radix-ui\//],
+      external: [/^vue$/, /^vue-router$/, /^ant-design-vue/, /^react(-dom)?($|\/)/, /^echarts/, /^@tiptap\//, /^@radix-ui\//, /^react-day-picker/, /^date-fns/],
       output: {
         chunkFileNames: 'chunks/[name].js',
         // Next.js: these run in the browser. theme.js and the shared chunks stay usable on the server.
