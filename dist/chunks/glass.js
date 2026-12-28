@@ -105,6 +105,7 @@ class Glass {
   resize = new ResizeObserver((entries) => entries.forEach((e) => this.update(e.target)));
   mutate = new MutationObserver(() => this.schedule());
   pending = 0;
+  nextId = 0;
   bend = canBend();
   schedule() {
     if (this.pending) return;
@@ -139,11 +140,8 @@ class Glass {
     }
     if (!maps.specular) return;
     el.style.setProperty("--ary-glass-spec", `url(${maps.specular})`);
-    el.classList.add("ary-glass-on");
-    if (this.bend) {
-      el.style.backdropFilter = `url(#${this.filter(key, w, h, maps)})`;
-      el.classList.add("ary-glass-bend");
-    }
+    if (this.bend) el.style.backdropFilter = `url(#${this.filter(key, w, h, maps)})`;
+    el.dataset.aryGlass = this.bend ? "bend" : "on";
   }
   /**
    * One filter per size: blur (the frost), then the bend. edgeMode="duplicate": without it the blur pulls in the
@@ -154,7 +152,7 @@ class Glass {
   filter(key, w, h, maps) {
     let id = this.filters.get(key);
     if (id) return id;
-    id = `ary-glass-${this.filters.size + 1}`;
+    id = `ary-glass-${++this.nextId}`;
     this.defs.insertAdjacentHTML("beforeend", `
       <filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
         <feGaussianBlur in="SourceGraphic" stdDeviation="${this.o.frost / 4}" edgeMode="duplicate" result="frost"/>
@@ -168,7 +166,7 @@ class Glass {
   release(el) {
     this.els.delete(el);
     this.resize.unobserve(el);
-    el.classList.remove("ary-glass-on", "ary-glass-bend");
+    delete el.dataset.aryGlass;
     el.style.removeProperty("--ary-glass-spec");
     el.style.removeProperty("backdrop-filter");
   }

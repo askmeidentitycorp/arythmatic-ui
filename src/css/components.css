@@ -28,7 +28,7 @@
 /* ---- PageHeader ---- */
 .ary-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); flex-wrap: wrap; }
 .ary-header__text { min-width: 0; }
-.ary-header__title { font-size: var(--text-2xl); font-weight: 600; margin: 0; color: var(--ink); letter-spacing: -.01em; line-height: 1.25; }
+.ary-header__title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 600; margin: 0; color: var(--ink); letter-spacing: -.01em; line-height: 1.25; }
 .ary-header__line { color: var(--muted); font-size: var(--text-xs); margin-top: var(--space-1); }
 .ary-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 @media (max-width: 640px) { .ary-header__title { font-size: var(--text-xl); } }
@@ -234,7 +234,7 @@ a.ary-person__name:focus-visible { outline: var(--focus-ring-width) solid var(--
   .ary-card.selecting .ary-card__check { opacity: 1 !important; }
 }
 .ary-card__body { display: flex; flex-direction: column; gap: var(--space-2); flex: 1; padding: var(--space-4) var(--space-4) var(--space-4); min-width: 0; }
-.ary-card .ary-card__title { margin: 0; font-size: var(--text-lg); font-weight: 600; line-height: 1.35; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ary-card .ary-card__title { font-family: var(--font-display); margin: 0; font-size: var(--text-lg); font-weight: 600; line-height: 1.35; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ary-card__title a { color: inherit; text-decoration: none; outline: 0; }
 .ary-card__title a::after { content: ''; position: absolute; inset: 0; z-index: var(--z-raised); }
 .ary-card__meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0; font-size: var(--text-xs); color: var(--muted); }
@@ -389,13 +389,13 @@ a.ary-person__name:focus-visible { outline: var(--focus-ring-width) solid var(--
 /* ---- Glass (glass.ts): the lit edge, every browser; refraction is set inline in Chromium ----
    The highlight is a background layer, not a pseudo-element, so it can't collide with a control's own ::before/::after.
    !important: components set `background` as a shorthand on hover, which would drop the layer. */
-:root[data-style="glass"] .ary-glass-on {
+:root[data-style="glass"] :is([data-ary-glass="on"], [data-ary-glass="bend"]) {
   background-image: var(--ary-glass-spec), linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, 0) 45%) !important;
   background-size: 100% 100%, 100% 100% !important;
   background-repeat: no-repeat !important;
   -webkit-backdrop-filter: blur(1px) saturate(1.4); backdrop-filter: blur(1px) saturate(1.4);
 }
-:root[data-style="glass"] .ary-glass-on.ary-glass-bend { -webkit-backdrop-filter: none; }
+:root[data-style="glass"] [data-ary-glass="bend"] { -webkit-backdrop-filter: none; }
 @media (prefers-reduced-transparency: reduce) {
-  :root[data-style="glass"] .ary-glass-on { background-image: none !important; backdrop-filter: none !important; }
+  :root[data-style="glass"] :is([data-ary-glass="on"], [data-ary-glass="bend"]) { background-image: none !important; backdrop-filter: none !important; }
 }
