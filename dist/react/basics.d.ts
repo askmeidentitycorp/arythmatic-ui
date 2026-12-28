@@ -68,7 +68,7 @@ export interface DialogProps {
     children?: ReactNode;
 }
 export declare function useDialogContent({ labelledBy, ariaLabel, initialFocusRef, closeOnBackdrop }: DialogProps): {
-    onPointerDownOutside: ((e: Event) => void) | undefined;
+    onPointerDownOutside: (e: Event) => void;
     onEscapeKeyDown: (e: globalThis.KeyboardEvent) => void;
     'aria-label'?: string | undefined;
     'aria-labelledby'?: string | undefined;

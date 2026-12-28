@@ -1,7 +1,6 @@
 <script lang="ts">
 /** The open drawers, newest last: Escape closes only the top one. */
 const stack: symbol[] = []
-const labels = useLabels()
 </script>
 
 <script setup lang="ts">
@@ -21,8 +20,11 @@ const labels = useLabels()
 import { Drawer as AntDrawer } from 'ant-design-vue'
 import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
 import { IconX } from '../icons'
+import { anyShown } from '../layers'
 import { useLabels } from '../locale'
 import IconButton from './IconButton.vue'
+
+const labels = useLabels() // in setup, so ThemeProvider's messages reach the ✕
 
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<{
@@ -83,8 +85,8 @@ function onEscape(e: KeyboardEvent) {
   const t = e.target as HTMLElement | null
   if (t?.getAttribute?.('aria-expanded') === 'true') return
   if (t?.closest?.('.ant-modal-wrap')) return // an Ant modal above this one closes itself
-  // An open date picker closes first (its input has no aria-expanded)
-  if (document.querySelector('.ant-picker-dropdown:not(.ant-picker-dropdown-hidden)')) return
+  // An open date picker closes first (its input has no aria-expanded). Closed ones stay in the page, hidden: anyShown skips them
+  if (anyShown('.ant-picker-dropdown')) return
   open.value = false
 }
 watch(open, (isOpen) => {
@@ -116,7 +118,7 @@ function onKeydown(e: KeyboardEvent) {
   <AntDrawer v-bind="$attrs" :open="open" :placement="placement" :width="placement === 'bottom' ? undefined : `min(${SIZES[size]}, 100vw)`"
     :height="placement === 'bottom' ? 'auto' : undefined" :closable="false" :keyboard="false" :autofocus="false" :mask-closable="closeOnBackdrop"
     :root-class-name="`ary-drawer-ant${placement === 'bottom' ? ' sheet' : ''}`" @close="open = false">
-    <div ref="panel" class="ary-drawer__panel" role="dialog" aria-modal="true" :aria-labelledby="`${id}-title`" :aria-describedby="description ? `${id}-description` : undefined"
+    <div ref="panel" class="ary-drawer__panel" role="dialog" :aria-modal="open || undefined" :aria-labelledby="`${id}-title`" :aria-describedby="description ? `${id}-description` : undefined"
       tabindex="-1" @keydown="onKeydown">
       <div class="ary-drawer__head">
         <div class="ary-dialog__titles">

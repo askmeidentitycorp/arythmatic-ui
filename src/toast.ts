@@ -10,6 +10,7 @@
  * Not for something the person must act on before going on (a modal), a problem with one field (say it at the field),
  * or a state of the whole page, such as a trial running out (a Banner).
  */
+import { anyShown } from './layers'
 
 export type ToastTone = 'info' | 'success' | 'warning' | 'error' | 'loading'
 export interface ToastAction { label: string; onClick: () => unknown }
@@ -131,7 +132,8 @@ export function subscribeToasts(listener: () => void) {
 export function pauseToasts(reason: string) { pausedBy.add(reason); sync() }
 export function resumeToasts(reason: string) { pausedBy.delete(reason); sync() }
 
-const OPEN_LAYER = 'dialog[open], [aria-modal="true"], .ant-modal-wrap:not([style*="none"]), .ant-dropdown:not(.ant-dropdown-hidden), .ant-select-dropdown:not(.ant-select-dropdown-hidden)'
+// Matches closed layers too (Ant keeps them in the page, hidden): anyShown keeps the ones on screen.
+const OPEN_LAYER = 'dialog[open], [aria-modal="true"], .ant-modal-wrap, .ant-dropdown, .ant-select-dropdown'
 /** A native popover (React menus) is open; engines without :popover-open have none. */
 const popoverOpen = () => { try { return !!document.querySelector('[popover]:popover-open') } catch { return false } }
 /**
@@ -141,6 +143,6 @@ const popoverOpen = () => { try { return !!document.querySelector('[popover]:pop
 export function toastKeydown(e: KeyboardEvent) {
   if (e.key !== 'Escape' || e.defaultPrevented || !state.items.length) return
   const inToasts = e.target instanceof Element && !!e.target.closest('.ary-toasts')
-  if (!inToasts && (document.querySelector(OPEN_LAYER) || popoverOpen())) return
+  if (!inToasts && (anyShown(OPEN_LAYER) || popoverOpen())) return
   dismiss(state.items[state.items.length - 1]!.id)
 }

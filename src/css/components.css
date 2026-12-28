@@ -203,9 +203,6 @@ a.ary-person__name:focus-visible { outline: var(--focus-ring-width) solid var(--
 
 /* ---- DataTable ---- */
 .ary-table { overflow: hidden; }
-.ary-table__skeleton { display: flex; align-items: center; gap: var(--space-6); height: 52px; padding: 0 var(--space-4); border-top: 1px solid var(--line); }
-.ary-table__skeleton:first-of-type { border-top: 0; }
-.ary-table__skeleton i { height: 12px; border-radius: 6px; background: var(--surface-3); }
 
 /* ---- CardGrid, EntityCard ---- */
 .ary-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--ary-card-min, 280px), 100%), 1fr)); gap: var(--space-5); }

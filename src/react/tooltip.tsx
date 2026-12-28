@@ -1,6 +1,9 @@
 import * as Radix from '@radix-ui/react-tooltip'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
+/** Focus the keyboard put there, not a script handing it back (after a menu pick or a dialog closes). */
+const focusVisible = (el: Element) => { try { return el.matches(':focus-visible') } catch { return true } }
+
 /**
  * A few words about the thing under the pointer or keyboard focus: what an icon button does, the full text of a cut-off name.
  *
@@ -9,8 +12,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
  * Opens after 400 ms on hover, at once on keyboard focus, on a long press on touch screens; Escape closes it.
  * Never put the only copy of something in a tooltip: phones rarely see it. IconButton already has one.
  */
-const focusVisible = (el: Element) => { try { return el.matches(':focus-visible') } catch { return true } }
-
 export function Tooltip({ content, children, side = 'top', delay = 400 }: { content: ReactNode; children: ReactNode; side?: 'top' | 'bottom' | 'left' | 'right'; delay?: number }) {
   const [open, setOpen] = useState(false)
   const press = useRef<ReturnType<typeof setTimeout>>(undefined)
