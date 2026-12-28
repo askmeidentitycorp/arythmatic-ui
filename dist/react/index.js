@@ -5,11 +5,16 @@ import { d as distParts, b as tint, i as initials, m as money, a as personColor,
 import { h, t as t2 } from "../chunks/focusTrap.js";
 import { l as labels, a as useLabels, b as useLink, c as useDirection, A as AppearancePicker } from "../chunks/theme2.js";
 import { M as M2, T, u } from "../chunks/theme2.js";
-import { c as cx, B as Button, O as Own, R as RowActionsMenu, P as Popover, M as MenuItems, A as ArythmaticLogo, I as Icon } from "../chunks/basics.js";
-import { C, a as a3, b as b2, S as S2, T as T2, d as d2, e as e2 } from "../chunks/basics.js";
+import { c as cx, B as Button, O as Own, R as RowActionsMenu, P as Popover, M as MenuItems, A as ArythmaticLogo, I as Icon, D as DialogTitles, a as IconButton, u as useDialogContent } from "../chunks/basics.js";
+import { C, b as b2, S as S2, T as T2, d as d2, e as e2 } from "../chunks/basics.js";
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
-import { useState, useRef, useEffect, useSyncExternalStore } from "react";
+import { useState, useRef, useEffect, useSyncExternalStore, useId } from "react";
 import { s as subscribeToasts, g as getToastState, a as getServerToastState, t as toastKeydown, r as resumeToasts, T as TOAST_LIMIT, b as toneSvg, c as closeSvg, d as toast, p as pauseToasts } from "../chunks/feedbackSvg.js";
+import * as Dialog from "@radix-ui/react-dialog";
+import * as RCheckbox from "@radix-ui/react-checkbox";
+import * as RRadio from "@radix-ui/react-radio-group";
+import * as RSwitch from "@radix-ui/react-switch";
+import * as RTabs from "@radix-ui/react-tabs";
 const Spinner = ({ size = "md", label, className }) => /* @__PURE__ */ jsxs("span", { className: cx("ary-spin", size, className), role: "status", children: [
   /* @__PURE__ */ jsx("span", { className: "ary-spin__ring", "aria-hidden": true }),
   /* @__PURE__ */ jsx("span", { className: "ary-sr", children: label ?? labels.loading })
@@ -298,7 +303,7 @@ function AppShell({ appName, storageKey, path, nav, bottomNav = [], user, userMe
     } catch {
     }
   }
-  const selected = [...nav.flatMap((s3) => s3.items), ...bottomNav].filter((n) => !n.external && (path === n.href || n.href !== "/" && path.startsWith(`${n.href}/`))).sort((a4, b3) => b3.href.length - a4.href.length)[0]?.href;
+  const selected = [...nav.flatMap((s3) => s3.items), ...bottomNav].filter((n) => !n.external && (path === n.href || n.href !== "/" && path.startsWith(`${n.href}/`))).sort((a3, b3) => b3.href.length - a3.href.length)[0]?.href;
   const brand = (small) => /* @__PURE__ */ jsx(Link, { href: "/", className: "brand", "aria-label": appName, children: logo?.(small) ?? /* @__PURE__ */ jsx("span", { className: small ? "mark" : "wordmark", children: /* @__PURE__ */ jsx(ArythmaticLogo, { mark: small }) }) });
   const links = (items) => items.map((n) => {
     const Tag = n.external ? "a" : Link;
@@ -394,6 +399,115 @@ const Banner = ({ tone = "info", action, onDismiss, className, children }) => /*
   ] }),
   onDismiss && /* @__PURE__ */ jsx(Dismiss, { onClick: onDismiss })
 ] });
+function Drawer({ side = "right", size = "middle", phoneSheet = true, ...p }) {
+  const { open, onClose, title, description, footer, className, children } = p;
+  return /* @__PURE__ */ jsx(Dialog.Root, { open, onOpenChange: (o) => {
+    if (!o) onClose();
+  }, children: /* @__PURE__ */ jsxs(Dialog.Portal, { children: [
+    /* @__PURE__ */ jsx(Dialog.Overlay, { className: "ary-overlay" }),
+    /* @__PURE__ */ jsxs(Dialog.Content, { className: cx("ary-drawer", side, size, phoneSheet && side !== "bottom" && "phone-sheet", className), ...useDialogContent(p), children: [
+      /* @__PURE__ */ jsxs("div", { className: "ary-drawer__head", children: [
+        /* @__PURE__ */ jsx(DialogTitles, { title, description }),
+        /* @__PURE__ */ jsx(Dialog.Close, { asChild: true, children: /* @__PURE__ */ jsx(IconButton, { label: labels.close, size: "small", icon: /* @__PURE__ */ jsx(Own, { name: "x" }) }) })
+      ] }),
+      /* @__PURE__ */ jsx("div", { className: "ary-drawer__body", children }),
+      footer && /* @__PURE__ */ jsx("div", { className: "ary-drawer__foot", children: footer })
+    ] })
+  ] }) });
+}
+function Tabs({ label, tabs, value, defaultValue, onValueChange, className }) {
+  return /* @__PURE__ */ jsxs(RTabs.Root, { className: cx("ary-tabset", className), value, defaultValue: value === void 0 ? defaultValue ?? tabs[0]?.value : void 0, onValueChange, children: [
+    /* @__PURE__ */ jsx(RTabs.List, { className: "ary-tabs ary-tablist", "aria-label": label, children: tabs.map((t3) => /* @__PURE__ */ jsxs(RTabs.Trigger, { value: t3.value, disabled: t3.disabled, className: "ary-tabs__tab", children: [
+      t3.label,
+      t3.count !== void 0 && /* @__PURE__ */ jsx("span", { className: "ary-tabs__n", children: compactCount(t3.count) })
+    ] }, t3.value)) }),
+    tabs.map((t3) => /* @__PURE__ */ jsx(RTabs.Content, { value: t3.value, className: "ary-tabs__panel", children: t3.content }, t3.value))
+  ] });
+}
+function useNote(id, { hint, error }) {
+  const auto = useId();
+  const control = id ?? auto;
+  return { control, note: error || hint ? `${control}-note` : void 0 };
+}
+const Note = ({ id, hint, error }) => id ? /* @__PURE__ */ jsx("span", { id, className: cx("ary-choice__note", !!error && "error"), children: error || hint }) : null;
+function Checkbox({ label, hint, error, checked, defaultChecked, onCheckedChange, disabled, required, name, value, id, className }) {
+  const { control, note } = useNote(id, { hint, error });
+  return /* @__PURE__ */ jsxs("div", { className: cx("ary-choice", disabled && "disabled", className), children: [
+    /* @__PURE__ */ jsx(
+      RCheckbox.Root,
+      {
+        id: control,
+        className: "ary-check",
+        checked,
+        defaultChecked,
+        onCheckedChange: (c2) => onCheckedChange?.(c2 === true),
+        disabled,
+        required,
+        name,
+        value,
+        "aria-invalid": !!error || void 0,
+        "aria-describedby": note,
+        children: /* @__PURE__ */ jsx(RCheckbox.Indicator, { className: "ary-check__mark" })
+      }
+    ),
+    /* @__PURE__ */ jsx("label", { htmlFor: control, className: "ary-choice__label", children: label }),
+    /* @__PURE__ */ jsx(Note, { id: note, hint, error })
+  ] });
+}
+function Switch({ label, hint, error, checked, defaultChecked, onCheckedChange, disabled, required, name, id, className }) {
+  const { control, note } = useNote(id, { hint, error });
+  return /* @__PURE__ */ jsxs("div", { className: cx("ary-choice", disabled && "disabled", className), children: [
+    /* @__PURE__ */ jsx(
+      RSwitch.Root,
+      {
+        id: control,
+        className: "ary-switch",
+        checked,
+        defaultChecked,
+        onCheckedChange,
+        disabled,
+        required,
+        name,
+        "aria-invalid": !!error || void 0,
+        "aria-describedby": note,
+        children: /* @__PURE__ */ jsx(RSwitch.Thumb, { className: "ary-switch__thumb" })
+      }
+    ),
+    /* @__PURE__ */ jsx("label", { htmlFor: control, className: "ary-choice__label", children: label }),
+    /* @__PURE__ */ jsx(Note, { id: note, hint, error })
+  ] });
+}
+function RadioGroup({ label, hint, error, options, value, defaultValue, onValueChange, disabled, required, name, id, orientation = "vertical", className }) {
+  const { control, note } = useNote(id, { hint, error });
+  return /* @__PURE__ */ jsxs("div", { className: cx("ary-radios", orientation, disabled && "disabled", className), children: [
+    /* @__PURE__ */ jsx("span", { id: `${control}-label`, className: "ary-radios__label", children: label }),
+    /* @__PURE__ */ jsx(
+      RRadio.Root,
+      {
+        className: "ary-radios__list",
+        value,
+        defaultValue,
+        onValueChange,
+        disabled,
+        required,
+        name,
+        orientation,
+        "aria-labelledby": `${control}-label`,
+        "aria-describedby": note,
+        "aria-invalid": !!error || void 0,
+        children: options.map((o, i) => {
+          const item = `${control}-${i}`;
+          return /* @__PURE__ */ jsxs("div", { className: cx("ary-choice", (disabled || o.disabled) && "disabled"), children: [
+            /* @__PURE__ */ jsx(RRadio.Item, { id: item, value: o.value, disabled: o.disabled, className: "ary-radio", "aria-describedby": o.hint ? `${item}-note` : void 0, children: /* @__PURE__ */ jsx(RRadio.Indicator, { className: "ary-radio__mark" }) }),
+            /* @__PURE__ */ jsx("label", { htmlFor: item, className: "ary-choice__label", children: o.label }),
+            /* @__PURE__ */ jsx(Note, { id: o.hint ? `${item}-note` : void 0, hint: o.hint })
+          ] }, o.value);
+        })
+      }
+    ),
+    /* @__PURE__ */ jsx(Note, { id: note, hint, error })
+  ] });
+}
 export {
   Alert,
   AppShell,
@@ -403,9 +517,11 @@ export {
   BulkActionBar,
   Button,
   CardGrid,
+  Checkbox,
   C as ConfirmDanger,
   DataTable,
   DistBar,
+  Drawer,
   EmptyState,
   EntityCard,
   ErrorState,
@@ -414,7 +530,7 @@ export {
   G as GLASS_DEFAULTS,
   a2 as GLASS_SELECTOR,
   Icon,
-  a3 as IconButton,
+  IconButton,
   M as MODES,
   MenuItems,
   M2 as MessagesProvider,
@@ -425,6 +541,7 @@ export {
   PersonCell,
   Popover,
   ProgressCell,
+  RadioGroup,
   RelativeTime,
   RowActionsMenu,
   S as STYLES,
@@ -437,7 +554,9 @@ export {
   StatCards,
   StatusPill,
   StatusTabs,
+  Switch,
   TOAST_LIMIT,
+  Tabs,
   T2 as TextArea,
   d2 as TextField,
   T as ThemeProvider,

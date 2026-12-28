@@ -12,3 +12,6 @@ export { ToastHost } from './toast';
 export { SkeletonCards, SkeletonList, SkeletonTable, SkeletonText, Spinner } from './skeleton';
 export { Tooltip } from './tooltip';
 export { Alert, Banner, type AlertTone } from './alert';
+export { type DialogProps } from './basics';
+export { Drawer, type DrawerProps } from './overlays';
+export { Checkbox, RadioGroup, Switch, Tabs, type RadioOption, type TabItem } from './choices';
