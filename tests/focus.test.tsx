@@ -5,6 +5,9 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { AppearancePicker, AppShell, Button, DataTable, EntityCard, ErrorState, FilterBar, FilterChip, IconButton, MenuItems, PersonCell, RowActionsMenu, SelectField, StatusTabs, TextArea, TextField } from '../src/react'
 import { contrast, cssTokens, grounds, looks, over } from './helpers'
 
+// IconButton's tooltip (Radix) measures its trigger with ResizeObserver, which jsdom lacks
+beforeEach(() => vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} }))
+
 const RING = 'var(--focus-ring-width) solid var(--focus-ring)'
 const sheets = { components: readFileSync('src/css/components.css', 'utf8'), ant: readFileSync('src/css/ant.css', 'utf8') }
 const ruleList = (css: string) => [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}@]+)\{([^{}]*)\}/g)].map(([, sel, body]) => ({ sel: sel!.trim(), body: body! }))
