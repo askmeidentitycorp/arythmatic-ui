@@ -377,13 +377,13 @@ a.ary-person__name:hover { color: var(--primary-ink); }
 /* ---- Glass (glass.ts): the lit edge, every browser; refraction is set inline in Chromium ----
    The highlight is a background layer, not a pseudo-element, so it can't collide with a control's own ::before/::after.
    !important: components set `background` as a shorthand on hover, which would drop the layer. */
-:root[data-style="glass"] .ary-glass-on {
+:root[data-style="glass"] :is([data-ary-glass="on"], [data-ary-glass="bend"]) {
   background-image: var(--ary-glass-spec), linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, 0) 45%) !important;
   background-size: 100% 100%, 100% 100% !important;
   background-repeat: no-repeat !important;
   -webkit-backdrop-filter: blur(1px) saturate(1.4); backdrop-filter: blur(1px) saturate(1.4);
 }
-:root[data-style="glass"] .ary-glass-on.ary-glass-bend { -webkit-backdrop-filter: none; }
+:root[data-style="glass"] [data-ary-glass="bend"] { -webkit-backdrop-filter: none; }
 @media (prefers-reduced-transparency: reduce) {
-  :root[data-style="glass"] .ary-glass-on { background-image: none !important; backdrop-filter: none !important; }
+  :root[data-style="glass"] :is([data-ary-glass="on"], [data-ary-glass="bend"]) { background-image: none !important; backdrop-filter: none !important; }
 }
