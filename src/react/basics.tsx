@@ -106,7 +106,8 @@ export function useDialogContent({ labelledBy, ariaLabel, initialFocusRef, close
     ...useDialogFocus(initialFocusRef),
     ...(labelledBy && { 'aria-labelledby': labelledBy }),
     ...(ariaLabel && { 'aria-label': ariaLabel }),
-    onPointerDownOutside: closeOnBackdrop ? undefined : (e: Event) => e.preventDefault(),
+    // Toasts sit above dialogs and stay clickable: a press on one (its ✕, its action) is not a press on the dimmed page.
+    onPointerDownOutside: (e: Event) => { if (!closeOnBackdrop || (e.target instanceof Element && e.target.closest('.ary-toasts'))) e.preventDefault() },
     // Radix takes Escape first (capture, on the document); a Popover open inside the dialog closes before the dialog does.
     onEscapeKeyDown: (e: globalThis.KeyboardEvent) => { const pop = openPopover(document.activeElement); if (pop) { e.preventDefault(); pop.hidePopover() } },
   }

@@ -1,5 +1,5 @@
 import { Modal, theme, ConfigProvider, Input, Button, Dropdown, Menu, Table, Tooltip, Select, Drawer } from "ant-design-vue";
-import { l as labels$1, a as provideMessages, p as provideDirection, b as useLabels } from "./chunks/locale.js";
+import { l as labels, a as provideMessages, p as provideDirection, b as useLabels } from "./chunks/locale.js";
 import { u } from "./chunks/locale.js";
 import { h, defineComponent, computed, watchEffect, openBlock, createBlock, unref, withCtx, renderSlot, ref, watch, onBeforeUnmount, createElementBlock, createVNode, createCommentVNode, createTextVNode, toDisplayString, useModel, normalizeClass, createElementVNode, Fragment, mergeModels, useSlots, useAttrs, mergeProps, createSlots, renderList, normalizeProps, guardReactiveProps, resolveDynamicComponent, withModifiers, normalizeStyle, withDirectives, vModelCheckbox, useId, onMounted, nextTick } from "vue";
 import { s as syncGlass } from "./chunks/glass.js";
@@ -16,12 +16,13 @@ import { _ as _3, a as a4, b, d, e, f, g, h as h2, i, k, l, m, o, p } from "./ch
 import { RouterLink } from "vue-router";
 import { b as tint, i as initials } from "./chunks/focusTrap.js";
 import { c as c2, d as d2, e as e2, h as h3, m as m2, p as p2, a as a5, r as r2, t as t2, f as f2, g as g2, j } from "./chunks/focusTrap.js";
+import { e as anyShown } from "./chunks/feedbackSvg.js";
 import { T, t as t3 } from "./chunks/feedbackSvg.js";
 function confirmDanger({ onConfirm, ...options }) {
   Modal.confirm({
     ...options,
     okButtonProps: { danger: true },
-    cancelText: options.cancelText ?? labels$1.cancel,
+    cancelText: options.cancelText ?? labels.cancel,
     autoFocusButton: "cancel",
     centered: true,
     async onOk() {
@@ -34,7 +35,7 @@ function confirmDanger({ onConfirm, ...options }) {
   });
 }
 const ACTIONS_KEY = "actions";
-const actionsColumn = (width = 56, title = labels$1.actions) => ({
+const actionsColumn = (width = 56, title = labels.actions) => ({
   key: ACTIONS_KEY,
   title: h("span", { class: "ary-sr" }, title),
   width,
@@ -790,7 +791,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1 = ["aria-labelledby", "aria-describedby"];
+const _hoisted_1 = ["aria-modal", "aria-labelledby", "aria-describedby"];
 const _hoisted_2 = { class: "ary-drawer__head" };
 const _hoisted_3 = { class: "ary-dialog__titles" };
 const _hoisted_4 = ["id"];
@@ -801,7 +802,6 @@ const _hoisted_7 = {
   class: "ary-drawer__foot"
 };
 const stack = [];
-const labels = useLabels();
 const _sfc_main = /* @__PURE__ */ defineComponent({
   ...{ inheritAttrs: false },
   __name: "Drawer",
@@ -819,6 +819,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
   }),
   emits: ["update:open"],
   setup(__props) {
+    const labels2 = useLabels();
     const props = __props;
     const open = useModel(__props, "open");
     const SIZES = { small: "22.5rem", middle: "30rem", large: "45rem" };
@@ -856,7 +857,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
       const t4 = e3.target;
       if (t4?.getAttribute?.("aria-expanded") === "true") return;
       if (t4?.closest?.(".ant-modal-wrap")) return;
-      if (document.querySelector(".ant-picker-dropdown:not(.ant-picker-dropdown-hidden)")) return;
+      if (anyShown(".ant-picker-dropdown")) return;
       open.value = false;
     }
     watch(open, (isOpen) => {
@@ -912,7 +913,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
             ref: panel,
             class: "ary-drawer__panel",
             role: "dialog",
-            "aria-modal": "true",
+            "aria-modal": open.value || void 0,
             "aria-labelledby": `${id}-title`,
             "aria-describedby": __props.description ? `${id}-description` : void 0,
             tabindex: "-1",
@@ -931,7 +932,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
               ]),
               renderSlot(_ctx.$slots, "extra"),
               createVNode(_sfc_main$6, {
-                label: unref(labels).close,
+                label: unref(labels2).close,
                 icon: unref(IconX),
                 type: "text",
                 size: "small",
@@ -1004,7 +1005,7 @@ export {
   e2 as exactDateTime,
   h3 as humanize,
   initials,
-  labels$1 as labels,
+  labels,
   m2 as money,
   p2 as percent,
   a5 as personColor,
