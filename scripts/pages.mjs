@@ -63,8 +63,24 @@ try {
   await server.close()
 }
 
+// Known issues: printed on every run but not failing it, so the check is a signal from its first run. Each names the
+// page, the axe rule and where it gets fixed; take an entry out in the PR that fixes it (the run says when one is gone).
+const KNOWN = [
+  { path: '/', id: 'aria-conditional-attr', why: "Ant's aria-checked=\"mixed\" on the native Select all box; fixed by the feedback PR" },
+  { path: '/forms', id: 'aria-required-attr', why: "Ant Switch and Select without a name; fixed by Field/SelectField in the overlays-forms PR" },
+  { path: '/forms', id: 'aria-valid-attr-value', why: 'Ant Select inside a label-only FormItem; fixed in the overlays-forms PR' },
+  { path: '/forms', id: 'button-name', why: 'Ant Switch without a name; fixed in the overlays-forms PR' },
+  { path: '/forms', id: 'label', why: 'Ant Select inputs without a label; fixed in the overlays-forms PR' },
+]
+const isKnown = (a) => KNOWN.some((k) => a.path.replace(/^\/?#/, '') === k.path && a.id === k.id)
+report.known = report.axe.filter(isKnown)
+report.axe = report.axe.filter((a) => !isKnown(a))
+const gone = KNOWN.filter((k) => !report.known.some((a) => a.path.replace(/^\/?#/, '') === k.path && a.id === k.id))
+
 writeFileSync(join(arg.out, 'report.json'), JSON.stringify(report, null, 2))
 console.log(`${report.pages.length} pages x ${LOOKS.length} looks in ${arg.browser}: ${report.axe.length} serious or critical axe issues, ${report.errors.length} page errors`)
 for (const a of report.axe) console.log(`  axe ${a.impact} ${a.id} on ${a.path} (${a.look.style} ${a.look.mode}): ${a.help}\n    ${a.nodes.join('\n    ')}`)
 for (const e of report.errors) console.log(`  error on ${e.url} (${e.look.style} ${e.look.mode}): ${e.message}`)
+if (report.known.length) console.log(`${report.known.length} known axe issues (not failing): ${[...new Set(report.known.map((a) => `${a.id} on ${a.path}`))].join(', ')}`)
+for (const k of gone) console.log(`  known issue gone, take it out of KNOWN in scripts/pages.mjs: ${k.id} on ${k.path}`)
 process.exitCode = report.axe.length || report.errors.length ? 1 : 0
