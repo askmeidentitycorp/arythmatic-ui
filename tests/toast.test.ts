@@ -70,3 +70,21 @@ it('Escape closes the newest, unless a dialog is open', () => {
   toast.dismiss()
   expect(items()).toHaveLength(0)
 })
+
+it('a closed Ant dropdown or dialog left in the page does not keep Escape from the toasts', () => {
+  const esc = () => { const e = new KeyboardEvent('keydown', { key: 'Escape' }); document.body.dispatchEvent(e); toastKeydown(e) }
+  // What ant-design-vue leaves after a select, a dropdown and a drawer have opened and closed: v-show's inline display: none
+  document.body.innerHTML = `
+    <div><div class="ant-select-dropdown" style="display: none"></div></div>
+    <div style="display: none"><div class="ant-dropdown"></div></div>
+    <div class="ant-drawer" style="display: none"><div role="dialog" aria-modal="true"></div></div>`
+  toast.info('a'); toast.info('b')
+  esc()
+  expect(items().map((t) => t.message)).toEqual(['a'])
+  // The same select open: its Escape
+  document.querySelector<HTMLElement>('.ant-select-dropdown')!.style.display = ''
+  esc()
+  expect(items()).toHaveLength(1)
+  toast.dismiss()
+  document.body.innerHTML = ''
+})
