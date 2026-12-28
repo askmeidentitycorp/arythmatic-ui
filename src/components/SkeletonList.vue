@@ -5,9 +5,10 @@
  *
  *   <SkeletonList :rows="5" />          `avatar: false` for rows without a picture
  */
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 
 withDefaults(defineProps<{ rows?: number; avatar?: boolean; label?: string }>(), { rows: 5, avatar: true, label: undefined })
+const labels = useLabels()
 </script>
 
 <template>

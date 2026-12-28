@@ -166,6 +166,7 @@ The messages are reactive, so a language switch re-renders them. For one part of
 - **Icon-only buttons have a name.** `IconButton` insists on it.
 - **Clay and Glass sit on controls, not cards.** Buttons, icon buttons, avatars and the selected tab or nav item carry the effect (`--fx-raised`, `--fx-raised-accent`, `--fx-avatar`); cards stay flat. Add `ary-glass` to the one card that should be glass too (a highlighted meeting, say). The values are the Figma Meetings screens' own.
 - **Glass bends only in Chromium.** `ThemeProvider` starts `glass.ts` when the style is Glass: every browser gets the frost and the lit rim, and Chrome, Edge and the desktop app also bend what is behind. Glass needs something behind it, so its looks set `--bg-art`; keep the page background `var(--bg)` with `background-image: var(--bg-art)`.
+- **Glass needs `data:` images.** The rim and the bend are drawn as `data:image/png` maps, so an app with a Content-Security-Policy must allow `img-src data:`; without it Glass falls back to the plain frost.
 
 ## Changing it
 

@@ -5,11 +5,12 @@
  *
  *   <SkeletonTable :rows="8" :columns="5" />
  */
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 
 withDefaults(defineProps<{ rows?: number; columns?: number; label?: string }>(), { rows: 6, columns: 4, label: undefined })
 // Cells of different widths read as a table, not stripes.
 const WIDTHS = ['70%', '45%', '55%', '35%', '60%']
+const labels = useLabels()
 </script>
 
 <template>

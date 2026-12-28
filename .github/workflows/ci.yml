@@ -39,17 +39,17 @@ jobs:
       - name: Pages in all six looks
         run: node scripts/pages.mjs --out shots/after
       - name: Screenshots of main, for comparison
-        if: github.event_name == 'pull_request' && always()
+        if: github.event_name == 'pull_request' && !cancelled()
         run: |
           git worktree add ../base "origin/${{ github.base_ref }}"
           cd ../base && npm ci && node "$GITHUB_WORKSPACE/scripts/pages.mjs" --out "$GITHUB_WORKSPACE/shots/before" --no-axe || true
       - name: Compare
-        if: github.event_name == 'pull_request' && always()
+        if: github.event_name == 'pull_request' && !cancelled()
         run: |
           node scripts/diff-shots.mjs shots/before shots/after shots/diff
           cat shots/diff/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: visual-diff
           path: shots/

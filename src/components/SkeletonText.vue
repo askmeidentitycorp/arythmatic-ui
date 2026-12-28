@@ -3,9 +3,10 @@
  * Lines of grey where text will be: <SkeletonText :lines="3" />. The last line is shorter, as a paragraph's is.
  * For a table, cards or a list use their own skeletons, which have their shapes.
  */
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 
 withDefaults(defineProps<{ lines?: number; label?: string }>(), { lines: 3, label: undefined })
+const labels = useLabels()
 </script>
 
 <template>
