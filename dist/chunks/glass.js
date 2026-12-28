@@ -2,10 +2,12 @@ const GLASS_DEFAULTS = { frost: 4, refraction: 0.8, depth: 20, dispersion: 0.5, 
 const GLASS_SELECTOR = [
   ".ant-btn:not(.ant-btn-link):not(.ant-btn-text):not(:disabled)",
   ".ary-btn:not(.text):not(:disabled)",
-  ".ant-avatar",
-  ".ary-avatar",
+  // Photos are skipped: the rim is a background layer, and a photo covers its own background.
+  ".ant-avatar:not(.ant-avatar-image)",
+  ".ary-avatar:not(img)",
   ".ary-shell .item.active",
   '.ary-tabs__tab[aria-selected="true"]',
+  ".ant-segmented-item-selected",
   ".ant-segmented-thumb",
   ".ary-glass"
 ].join(", ");
@@ -82,6 +84,7 @@ function canBend() {
 }
 const NS = "http://www.w3.org/2000/svg";
 const MAX_SIZES = 200;
+const RESIZE_SETTLE_MS = 120;
 class Glass {
   constructor(o) {
     this.o = o;
@@ -102,7 +105,18 @@ class Glass {
   filters = /* @__PURE__ */ new Map();
   els = /* @__PURE__ */ new Set();
   defs = null;
-  resize = new ResizeObserver((entries) => entries.forEach((e) => this.update(e.target)));
+  // Resizes are gathered and drawn once they stop (RESIZE_SETTLE_MS), so dragging a window wider doesn't build two
+  // canvases and two PNGs for every size it passes through.
+  resized = /* @__PURE__ */ new Set();
+  settle = 0;
+  resize = new ResizeObserver((entries) => {
+    for (const e of entries) this.resized.add(e.target);
+    clearTimeout(this.settle);
+    this.settle = window.setTimeout(() => {
+      for (const el of this.resized) if (this.els.has(el)) this.update(el);
+      this.resized.clear();
+    }, RESIZE_SETTLE_MS);
+  });
   mutate = new MutationObserver(() => this.schedule());
   pending = 0;
   nextId = 0;
@@ -173,6 +187,7 @@ class Glass {
   stop() {
     this.mutate.disconnect();
     if (this.pending) cancelAnimationFrame(this.pending);
+    clearTimeout(this.settle);
     for (const el of [...this.els]) this.release(el);
     this.resize.disconnect();
     this.defs?.ownerSVGElement?.remove();
