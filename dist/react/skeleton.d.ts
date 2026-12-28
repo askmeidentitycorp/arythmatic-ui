@@ -3,11 +3,11 @@
  *   <Spinner />   <Spinner size="lg" label="Loading recordings" />
  * Waiting for a list, a table or cards? Show their skeleton instead.
  */
-export declare const Spinner: ({ size, label, className }: {
-    size?: "sm" | "md" | "lg";
+export declare function Spinner({ size, label, className }: {
+    size?: 'sm' | 'md' | 'lg';
     label?: string;
     className?: string;
-}) => import("react").JSX.Element;
+}): import("react").JSX.Element;
 /** Lines of grey where text will be. The last line is shorter, as a paragraph's is. */
 export declare const SkeletonText: ({ lines, label }: {
     lines?: number;

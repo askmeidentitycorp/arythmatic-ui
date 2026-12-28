@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { navSvg } from '../navIcons'
 import { cx, Icon } from './basics'
-import { labels, useLink } from './theme'
+import { useLabels, useLink } from './theme'
 
 export interface BreadcrumbItem { label: string; /** Leave out on the last one: it is the page you are on */ href?: string }
 /**
@@ -10,7 +10,9 @@ export interface BreadcrumbItem { label: string; /** Leave out on the last one: 
  *
  *   <Breadcrumb items={[{ label: 'Courses', href: '/courses' }, { label: 'Zero Trust', href: '/courses/9' }, { label: 'Lesson 3' }]} />
  */
-export function Breadcrumb({ items, label = labels.breadcrumb }: { items: BreadcrumbItem[]; label?: string }) {
+export function Breadcrumb({ items, label }: { items: BreadcrumbItem[]; label?: string }) {
+  const labels = useLabels()
+  label ??= labels.breadcrumb
   const Link = useLink()
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLElement>(null)

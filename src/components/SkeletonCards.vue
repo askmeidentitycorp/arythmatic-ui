@@ -7,9 +7,10 @@
  *
  * `variant` matches the cards that will come: `cover` (default) or `compact` (no cover). Give the same `min` as the CardGrid.
  */
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 
 withDefaults(defineProps<{ count?: number; min?: number; variant?: 'cover' | 'compact'; label?: string }>(), { count: 6, min: 280, variant: 'cover', label: undefined })
+const labels = useLabels()
 </script>
 
 <template>

@@ -5,7 +5,7 @@ import { DayPicker, type ClassNames, type DateRange, type Matcher } from 'react-
 import { datePattern, formatDay, outOfRange, parseDay, sameDay, startOfDay, weekStart } from '../dates'
 import { navSvg } from '../navIcons'
 import { cx, Icon, IconButton, Own } from './basics'
-import { labels } from './theme'
+import { useLabels } from './theme'
 
 export { datePattern, formatDay, parseDay } from '../dates'
 
@@ -39,6 +39,7 @@ interface FieldProps {
 }
 
 function useCalendarText(locale?: string) {
+  const labels = useLabels()
   const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, o)
   return {
     weekStartsOn: weekStart(locale),
@@ -87,6 +88,7 @@ function DayInput({ id, value, onCommit, locale, min, max, isDisabled, label, de
 function Field({ range, value, onChange, label, hint, error, min, max, isDisabled, disabled, required, locale, noClear, className }: FieldProps & (
   { range?: false; value: Date | null; onChange: (d: Date | null) => void } | { range: true; value: DateRange; onChange: (r: DateRange) => void })) {
   const id = useId()
+  const labels = useLabels()
   const note = error || hint ? `${id}-note` : undefined
   const [open, setOpen] = useState(false)
   const picks = useRef(0)

@@ -2,14 +2,15 @@ import type { ReactNode } from 'react'
 import type { FeedbackTone } from '../feedbackSvg'
 import { closeSvg, toneSvg } from '../feedbackSvg'
 import { cx, Icon } from './basics'
-import { labels } from './theme'
+import { useLabels } from './theme'
 
 export type AlertTone = FeedbackTone
 interface Shared { tone?: AlertTone; action?: ReactNode; /** Adds the named close button; remember the choice yourself */ onDismiss?: () => void; className?: string; children?: ReactNode }
 
-const Dismiss = ({ onClick }: { onClick: () => void }) => (
-  <button type="button" className="ary-dismiss" aria-label={labels.dismiss} onClick={onClick}><Icon svg={closeSvg} /></button>
-)
+function Dismiss({ onClick }: { onClick: () => void }) {
+  const labels = useLabels()
+  return <button type="button" className="ary-dismiss" aria-label={labels.dismiss} onClick={onClick}><Icon svg={closeSvg} /></button>
+}
 
 /**
  * Something to know about one part of a page, staying until it is fixed or dismissed: "This course has no lessons yet".

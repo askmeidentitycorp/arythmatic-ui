@@ -13,7 +13,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch, type Component } from 'vue'
 import { groupCommands, hotkeyMatches, moveActive, readRecent, saveRecent, type Command } from '../commands'
 import { svgIcon } from '../icons'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 import { navSvg } from '../navIcons'
 
 const props = withDefaults(defineProps<{
@@ -41,6 +41,7 @@ const recent = ref<string[]>([])
 const active = ref(0)
 let before: HTMLElement | null = null
 
+const labels = useLabels()
 const groups = computed(() => groupCommands(props.commands, query.value, { recent: recent.value, recentLabel: labels.recent, filter: props.filter }))
 const flat = computed(() => groups.value.flatMap((g) => g.items))
 const at = computed(() => Math.min(active.value, flat.value.length - 1))

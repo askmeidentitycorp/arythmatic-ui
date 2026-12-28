@@ -330,7 +330,7 @@ export function DataTable<T>({ rows = [], rowKey, columns, loading, error, error
       <div className="ary-table__scroll" aria-busy={loading}>
         <table>
           <thead><tr>
-            {onSelect && <th className="ary-table__check"><input type="checkbox" aria-label={labels.selectAll} checked={picked === keys.length} ref={(el) => { if (el) el.indeterminate = picked > 0 && picked < keys.length }} onChange={(e) => onSelect(e.target.checked ? [...others, ...keys] : others)} /></th>}
+            {onSelect && <th className="ary-table__check"><input type="checkbox" aria-label={labels.selectAll} checked={keys.length > 0 && picked === keys.length} ref={(el) => { if (el) el.indeterminate = picked > 0 && picked < keys.length }} onChange={(e) => onSelect(e.target.checked ? [...others, ...keys] : others)} /></th>}
             {columns.map((c) => {
               const order = sorted?.key === c.key ? sorted.order : undefined
               return (

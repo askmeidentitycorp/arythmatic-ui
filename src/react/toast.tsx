@@ -2,7 +2,7 @@ import { useEffect, useSyncExternalStore, type FocusEvent } from 'react'
 import { closeSvg, toneSvg } from '../feedbackSvg'
 import { getServerToastState, getToastState, pauseToasts, resumeToasts, subscribeToasts, toast, toastKeydown, TOAST_LIMIT, type ToastItem } from '../toast'
 import { Icon } from './basics'
-import { labels } from './theme'
+import { useLabels } from './theme'
 
 /**
  * Where toasts appear: once, in the root layout, inside ThemeProvider. Then call toast() from anywhere (see src/toast.ts).
@@ -14,6 +14,7 @@ import { labels } from './theme'
  */
 export function ToastHost() {
   const state = useSyncExternalStore(subscribeToasts, getToastState, getServerToastState)
+  const labels = useLabels()
   useEffect(() => {
     document.addEventListener('keydown', toastKeydown)
     return () => { document.removeEventListener('keydown', toastKeydown); resumeToasts('hover'); resumeToasts('focus') }

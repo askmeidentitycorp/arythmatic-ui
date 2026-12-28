@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type R
 import { groupCommands, hotkeyMatches, moveActive, readRecent, saveRecent, type Command } from '../commands'
 import { navSvg } from '../navIcons'
 import { cx, Icon } from './basics'
-import { labels } from './theme'
+import { useLabels } from './theme'
 
 export interface CommandPaletteProps {
   commands: Command<ReactNode>[]
@@ -33,8 +33,11 @@ export interface CommandPaletteProps {
  *     { id: 'home', label: 'Home', group: 'Go to', keywords: ['start'], onSelect: () => router.push('/') },
  *   ]} />
  */
-export function CommandPalette({ commands, open: openProp, onOpenChange, hotkey = 'mod+k', placeholder = labels.searchCommands, recentKey, maxRecent = 5,
-  onQueryChange, loading, filter = true, emptyText = labels.noResults }: CommandPaletteProps) {
+export function CommandPalette({ commands, open: openProp, onOpenChange, hotkey = 'mod+k', placeholder, recentKey, maxRecent = 5,
+  onQueryChange, loading, filter = true, emptyText }: CommandPaletteProps) {
+  const labels = useLabels()
+  placeholder ??= labels.searchCommands
+  emptyText ??= labels.noResults
   const id = useId()
   const ref = useRef<HTMLDialogElement>(null)
   const input = useRef<HTMLInputElement>(null)

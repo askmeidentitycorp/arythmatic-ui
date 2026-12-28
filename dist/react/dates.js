@@ -6,7 +6,7 @@ import { DayPicker } from "react-day-picker";
 import { s as startOfDay, w as weekStart, f as formatDay, d as datePattern, p as parseDay, o as outOfRange, a as sameDay } from "../chunks/dates.js";
 import { n as navSvg } from "../chunks/navIcons.js";
 import { I as Icon, a as IconButton, O as Own, c as cx } from "../chunks/basics.js";
-import { l as labels } from "../chunks/theme2.js";
+import { a as useLabels } from "../chunks/theme2.js";
 const CLASSES = {
   root: "ary-cal",
   months: "ary-cal__months",
@@ -34,6 +34,7 @@ const CLASSES = {
   range_end: "end"
 };
 function useCalendarText(locale) {
+  const labels = useLabels();
   const fmt = (o) => new Intl.DateTimeFormat(locale, o);
   return {
     weekStartsOn: weekStart(locale),
@@ -98,6 +99,7 @@ function DayInput({ id, value, onCommit, locale, min, max, isDisabled, label, de
 }
 function Field({ range, value, onChange, label, hint, error, min, max, isDisabled, disabled, required, locale, noClear, className }) {
   const id = useId();
+  const labels = useLabels();
   const note = error || hint ? `${id}-note` : void 0;
   const [open, setOpen] = useState(false);
   const picks = useRef(0);

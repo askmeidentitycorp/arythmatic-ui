@@ -9,10 +9,11 @@
  * `onDismiss` adds the named close button; remember the choice yourself.
  */
 import { closeSvg, toneSvg, type FeedbackTone } from '../feedbackSvg'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 
 withDefaults(defineProps<{ tone?: FeedbackTone; onDismiss?: () => void }>(), { tone: 'info', onDismiss: undefined })
 defineSlots<{ default(): unknown; action?(): unknown }>()
+const labels = useLabels()
 </script>
 
 <template>

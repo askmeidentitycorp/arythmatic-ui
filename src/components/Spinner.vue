@@ -8,9 +8,10 @@
  * Wrapping a block that is loading? Use Ant's <a-spin :spinning="busy">: style.css draws it as this ring.
  * Waiting for a list, a table or cards? Show their skeleton instead (SkeletonTable, SkeletonCards, SkeletonList).
  */
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 
 withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg'; label?: string }>(), { size: 'md', label: undefined })
+const labels = useLabels()
 </script>
 
 <template>

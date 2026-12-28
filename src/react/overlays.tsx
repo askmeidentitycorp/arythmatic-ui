@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import { cx, DialogTitles, IconButton, Own, useDialogContent, type DialogProps } from './basics'
-import { labels } from './theme'
+import { useLabels } from './theme'
 
 export interface DrawerProps extends DialogProps {
   /** Where it slides in from. `bottom` is a sheet. */
@@ -21,6 +21,7 @@ export interface DrawerProps extends DialogProps {
  */
 export function Drawer({ side = 'right', size = 'middle', phoneSheet = true, ...p }: DrawerProps) {
   const { open, onClose, title, description, footer, className, children } = p
+  const labels = useLabels()
   return (
     <Dialog.Root open={open} onOpenChange={(o) => { if (!o) onClose() }}>
       <Dialog.Portal>

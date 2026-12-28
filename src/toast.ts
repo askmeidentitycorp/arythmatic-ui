@@ -132,6 +132,8 @@ export function pauseToasts(reason: string) { pausedBy.add(reason); sync() }
 export function resumeToasts(reason: string) { pausedBy.delete(reason); sync() }
 
 const OPEN_LAYER = 'dialog[open], [aria-modal="true"], .ant-modal-wrap:not([style*="none"]), .ant-dropdown:not(.ant-dropdown-hidden), .ant-select-dropdown:not(.ant-select-dropdown-hidden)'
+/** A native popover (React menus) is open; engines without :popover-open have none. */
+const popoverOpen = () => { try { return !!document.querySelector('[popover]:popover-open') } catch { return false } }
 /**
  * Escape closes the newest toast. Not when a dialog or menu is open: that Escape is theirs.
  * The hosts listen on the document while they are mounted.
@@ -139,6 +141,6 @@ const OPEN_LAYER = 'dialog[open], [aria-modal="true"], .ant-modal-wrap:not([styl
 export function toastKeydown(e: KeyboardEvent) {
   if (e.key !== 'Escape' || e.defaultPrevented || !state.items.length) return
   const inToasts = e.target instanceof Element && !!e.target.closest('.ary-toasts')
-  if (!inToasts && document.querySelector(OPEN_LAYER)) return
+  if (!inToasts && (document.querySelector(OPEN_LAYER) || popoverOpen())) return
   dismiss(state.items[state.items.length - 1]!.id)
 }

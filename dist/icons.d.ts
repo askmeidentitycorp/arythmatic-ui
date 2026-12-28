@@ -1,5 +1,8 @@
 import { type FunctionalComponent } from 'vue';
-/** An SVG from @arythmatic/icons as a component. The anticon span makes Ant buttons, menus and inputs lay it out like their own. */
+/**
+ * An SVG from @arythmatic/icons as a component. The anticon span makes Ant buttons, menus and inputs lay it out like their own.
+ * Trusted SVG only: the string goes into innerHTML as it is, so never pass user content.
+ */
 export declare function svgIcon(raw: string): FunctionalComponent;
 export declare const IconAlert: FunctionalComponent<{}, {}, any, {}>;
 export declare const IconChevronDown: FunctionalComponent<{}, {}, any, {}>;

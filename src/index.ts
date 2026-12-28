@@ -40,3 +40,4 @@ export { groupCommands, hotkeyKeys, hotkeyMatches, type CommandGroup } from './c
 export type Command = import('./commands').Command<import('vue').Component>
 export { clampPage, pageCount, pageItems, rangeText } from './paging'
 export { datePattern, formatDay, parseDay } from './dates'
+export { fixAnt, watchAnt } from './antA11y'

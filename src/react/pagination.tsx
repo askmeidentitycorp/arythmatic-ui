@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { navSvg } from '../navIcons'
 import { clampPage, fill, pageCount, pageItems, rangeText } from '../paging'
 import { cx, Icon } from './basics'
-import { labels } from './theme'
+import { useLabels } from './theme'
 
 export interface PaginationProps {
   /** The page shown, from 1 */
@@ -29,7 +29,9 @@ export interface PaginationProps {
  *
  *   <Pagination page={page} total={128} pageSize={20} pageSizes={[20, 50, 100]} onChange={(p, size) => load(p, size)} />
  */
-export function Pagination({ page, total, pageSize, onChange, pageSizes, around = 1, hideSummary, label = labels.pagination, className }: PaginationProps) {
+export function Pagination({ page, total, pageSize, onChange, pageSizes, around = 1, hideSummary, label, className }: PaginationProps) {
+  const labels = useLabels()
+  label ??= labels.pagination
   const sizeId = useId()
   const count = pageCount(total, pageSize)
   const at = clampPage(page, total, pageSize)

@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { h } from 'vue'
 import { ThemeProvider } from '../src'
-import { accentTokens, antTheme, setAccent } from '../src/theme'
+import { accentTokens, antTheme, antTokens, setAccent } from '../src/theme'
 import { contrast, cssTokens, grounds, looks, over } from './helpers'
 
 const TENANTS = ['#2563eb', '#16a34a', '#ffaa00', '#e11d48', '#777777', '#0f172a', '#fde047']
@@ -68,4 +68,13 @@ it("ThemeProvider's accent prop sets it, and leaves an app's own setAccent alone
   expect(document.getElementById('ary-accent')!.textContent).toContain('#16a34a')
   await w.setProps({ accent: null })
   expect(document.getElementById('ary-accent')).toBeNull()
+})
+
+it('a colour it cannot read warns and keeps amber instead of throwing', () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+  expect(setAccent('rgb(37, 99, 235)')).toBeNull()
+  expect(document.getElementById('ary-accent')).toBeNull()
+  expect(antTheme('normal', false, { defaultAlgorithm: 'd', darkAlgorithm: 'D' }, '#2563ebff').token.colorPrimary).toBe(antTokens('normal', false).primary)
+  expect(warn).toHaveBeenCalledTimes(2)
+  warn.mockRestore()
 })

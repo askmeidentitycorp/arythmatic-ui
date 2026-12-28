@@ -5,6 +5,26 @@ may break, and the entry says so with `BREAKING:`.
 
 ## Unreleased
 
+## 0.3.0
+
+- BREAKING (React): `@arythmatic/ui/react` also needs `@radix-ui/react-dropdown-menu` (DropdownMenu and RowActionsMenu sit on it). The date pickers are in `@arythmatic/ui/react/dates` and need `react-day-picker@9` and `@radix-ui/react-popover`.
+- Navigation and data: React `DataTable` sorts and pages, `Pagination` (and the page helpers), `DropdownMenu`, `Breadcrumb`, `Badge`, `DatePicker` and `DateRangePicker`, and a `CommandPalette` for Vue and React. Ant's pagination, breadcrumb, menus, dates, badges and sorters match the library; the count badge is the filled red, readable in every look. All of it reads `messages`.
+- Vue `ThemeProvider` mends Ant markup that screen readers trip on and no prop reaches (`antA11y.ts`): the table's sort arrows, the pager's page-size select and the small pager's page box. Apps without `ThemeProvider` can call `watchAnt()` themselves.
+- BREAKING: `style.css` no longer styles the page itself (body, headings, selection, placeholders, reduced motion). Import `@arythmatic/ui/base.css` for those page defaults; `scoped.css` is new for apps that want only the library and Ant.
+- BREAKING: `--tile-bg` is removed (nothing read it).
+- One colour source, `src/tokens/tokens.json`; `npm run tokens` writes `tokens.css` and Ant's values. New `--surface-raised`, `--radius-control` and `--line-input` (3:1 field borders; Ant fields only, buttons keep the light edge). Muted text is 4.5:1 in Clay and Glass.
+- One visible focus ring (`--focus-ring`) on every library element and Ant control.
+- Each app's own theme names (`ThemeAttrs`: `darkClass`, `lightClass`, `themeAttr`, `styleAttr`, `normalName`), and `solid` is read as Normal.
+- Translations and direction: `messages` and `direction` on `ThemeProvider`, `provideMessages`/`useLabels`/`provideDirection`, React `MessagesProvider`.
+- `setAccent(color)` and `accent` on `ThemeProvider` for a tenant's own colour; a colour it can't read keeps amber.
+- `@arythmatic/ui/core` (no Ant, no vue-router) and `/shell` entries; `svgIcon` is exported.
+- The AppShell drawer traps focus on phones.
+- BREAKING (React): `@arythmatic/ui/react` and `/react/editor` import `@radix-ui/react-tooltip`; install it. jsdom tests that focus an `IconButton` need a `ResizeObserver` stub.
+- Feedback for Vue and React: `toast()` with one `ToastHost`, `Spinner`, `SkeletonText`/`Table`/`Cards`/`List`, `Banner`, React `Alert` and `Tooltip` (`IconButton` shows its name; `noTooltip` turns it off). Ant's alert, tooltip, spin and skeleton match. `StatusPill` tones `info`, `live`, `scheduled`, `soon`. All of it is in `/core` too, and reads `messages`.
+- DataTable's Select all box is a native indeterminate checkbox, which screen readers announce correctly.
+- BREAKING (React): `Modal` is on Radix Dialog, and React apps install `@radix-ui/react-dialog`, `-tabs`, `-checkbox`, `-switch` and `-radio-group` (optional peers). New props: `description`, `size`, `labelledBy`, `ariaLabel`, `initialFocusRef`, `closeOnBackdrop`; `title` is optional.
+- `Drawer` for Vue and React (a bottom sheet on phones), React `Tabs`, `Checkbox`, `Switch`, `RadioGroup`, Vue `Field` and `SelectField` that name Ant's controls. Ant's checkbox, radio and switch match; the indeterminate box is filled so its mark reads in dark looks. `Popover` follows its trigger on scroll.
+- Glass marks controls with `data-ary-glass`, so hover and route changes no longer drop the rim.
 - Spacing, type, layer and motion scales (`--space-*`, `--text-*`, `--z-*`, `--dur-*`, `--ease-*`) and a `--focus-ring` token at 3:1 or more on light and dark.
 - CI on every PR: type check, tests, build, `dist/` in step with `src/`, an axe check and screenshots of every playground page in all six looks, compared with `main`. Tagged versions publish to GitHub Packages.
 

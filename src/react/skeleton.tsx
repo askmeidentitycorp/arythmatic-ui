@@ -1,19 +1,21 @@
 import type { CSSProperties } from 'react'
 import { cx } from './basics'
-import { labels } from './theme'
+import { useLabels } from './theme'
 
 /**
  * Something is on its way. Read out as `label`.
  *   <Spinner />   <Spinner size="lg" label="Loading recordings" />
  * Waiting for a list, a table or cards? Show their skeleton instead.
  */
-export const Spinner = ({ size = 'md', label, className }: { size?: 'sm' | 'md' | 'lg'; label?: string; className?: string }) => (
-  <span className={cx('ary-spin', size, className)} role="status"><span className="ary-spin__ring" aria-hidden /><span className="ary-sr">{label ?? labels.loading}</span></span>
-)
+export function Spinner({ size = 'md', label, className }: { size?: 'sm' | 'md' | 'lg'; label?: string; className?: string }) {
+  const labels = useLabels()
+  return <span className={cx('ary-spin', size, className)} role="status"><span className="ary-spin__ring" aria-hidden /><span className="ary-sr">{label ?? labels.loading}</span></span>
+}
 
-const Busy = ({ label, className, style, children }: { label?: string; className?: string; style?: CSSProperties; children: React.ReactNode }) => (
-  <div className={className} style={style} aria-busy><span className="ary-sr">{label ?? labels.loading}</span>{children}</div>
-)
+function Busy({ label, className, style, children }: { label?: string; className?: string; style?: CSSProperties; children: React.ReactNode }) {
+  const labels = useLabels()
+  return <div className={className} style={style} aria-busy><span className="ary-sr">{label ?? labels.loading}</span>{children}</div>
+}
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1)
 
 /** Lines of grey where text will be. The last line is shorter, as a paragraph's is. */

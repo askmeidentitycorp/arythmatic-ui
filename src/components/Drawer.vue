@@ -1,6 +1,7 @@
 <script lang="ts">
 /** The open drawers, newest last: Escape closes only the top one. */
 const stack: symbol[] = []
+const labels = useLabels()
 </script>
 
 <script setup lang="ts">
@@ -20,7 +21,7 @@ const stack: symbol[] = []
 import { Drawer as AntDrawer } from 'ant-design-vue'
 import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
 import { IconX } from '../icons'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 import IconButton from './IconButton.vue'
 
 defineOptions({ inheritAttrs: false })

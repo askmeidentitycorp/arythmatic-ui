@@ -13,8 +13,8 @@ See everything: `npm install && npm run dev`, then `/` for Vue and `/react.html`
 | `@arythmatic/ui/style.css` | For Vue: fonts, tokens, page defaults (`base.css`), Ant Design fixes, component styles | |
 | `@arythmatic/ui/scoped.css` | `style.css` without the page defaults: changes nothing outside `.ary-*` and `.ant-*` | |
 | `@arythmatic/ui/base.css` | Only the page defaults (see below) | |
-| `@arythmatic/ui/react` | The React components, plus everything in `theme` | React 19 and six Radix packages (see below) |
-| `@arythmatic/ui/react/chart`, `/react/editor` | React `Chart`, `RichTextEditor` | ECharts; Tiptap 3 |
+| `@arythmatic/ui/react` | The React components, plus everything in `theme` | React 19 and seven Radix packages (see below); `/react/dates` also needs `react-day-picker` 9 and `@radix-ui/react-popover` |
+| `@arythmatic/ui/react/chart`, `/react/editor` | React `Chart`, `RichTextEditor` | ECharts; Tiptap 3, plus the Radix packages above (the editor's toolbar uses the React components) |
 | `@arythmatic/ui/react.css` | For React: fonts, tokens, component styles. No page defaults, so it sits beside Tailwind | |
 | `@arythmatic/ui/theme` | Read, save and apply a person's look (with the app's own theme names); `setAccent()` for a tenant's colour; `antTheme()` for Ant's ConfigProvider | Nothing: any app |
 | `@arythmatic/ui/tokens.css`, `/fonts.css` | Only the CSS variables; only the fonts | Nothing: any app |
@@ -89,7 +89,9 @@ Learner and Connect brand each tenant. `setAccent('#2563eb')` (from `@arythmatic
 ## Set up a React app
 
 ```bash
-npm install @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-checkbox @radix-ui/react-switch @radix-ui/react-radio-group
+npm install @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-checkbox @radix-ui/react-switch @radix-ui/react-radio-group @radix-ui/react-tooltip @radix-ui/react-dropdown-menu
+# and for @arythmatic/ui/react/dates
+npm install react-day-picker@9 @radix-ui/react-popover
 ```
 
 ```tsx
@@ -130,7 +132,6 @@ Each file in `src/components` opens with an example.
 | Feedback | `toast()` with `ToastHost`, `Banner`, `Spinner`, `SkeletonText`, `SkeletonTable`, `SkeletonCards`, `SkeletonList`; React also `Tooltip`, `Alert` |
 | Helpers | `money`, `relativeTime`, `exactDateTime`, `initials`, `humanize`, `tagTone`, `actionsColumn`, `svgIcon` (Vue: an `@arythmatic/icons` SVG as a component Ant lays out like its own) |
 | Overlays and forms | `Drawer`, `Field`, `SelectField` (Vue); `Drawer`, `Modal`, `Tabs`, `Checkbox`, `Switch`, `RadioGroup` (React) |
-| Helpers | `money`, `relativeTime`, `exactDateTime`, `initials`, `humanize`, `tagTone`, `actionsColumn` |
 | CSS classes | `ary-page`, `ary-surface`, `ary-chip`, `ary-date-chip` (`late`, `ok`), `ary-delta` (`up`, `down`, `flat`), `ary-ref`, `ary-muted`, `ary-small`, `ary-ellipsis`, `ary-sr` |
 
 In Vue, for everything else (buttons, forms, modals, dates) use Ant Design Vue directly: `ThemeProvider` and `style.css` already give it the look. Don't wrap an Ant component only to restyle it.
@@ -199,6 +200,7 @@ In Vue, the date picker, menus, pagination, breadcrumb and badge are Ant's (`a-d
 - **Icon-only buttons have a name.** `IconButton` insists on it.
 - **Clay and Glass sit on controls, not cards.** Buttons, icon buttons, avatars and the selected tab or nav item carry the effect (`--fx-raised`, `--fx-raised-accent`, `--fx-avatar`); cards stay flat. Add `ary-glass` to the one card that should be glass too (a highlighted meeting, say). The values are the Figma Meetings screens' own.
 - **Glass bends only in Chromium.** `ThemeProvider` starts `glass.ts` when the style is Glass: every browser gets the frost and the lit rim, and Chrome, Edge and the desktop app also bend what is behind. Glass needs something behind it, so its looks set `--bg-art`; keep the page background `var(--bg)` with `background-image: var(--bg-art)`.
+- **Glass needs `data:` images.** The rim and the bend are drawn as `data:image/png` maps, so an app with a Content-Security-Policy must allow `img-src data:`; without it Glass falls back to the plain frost.
 
 ## Changing it
 
