@@ -13,7 +13,8 @@ may break, and the entry says so with `BREAKING:`.
 - Translations and direction: `messages` and `direction` on `ThemeProvider`, `provideMessages`/`useLabels`/`provideDirection`, React `MessagesProvider`.
 - `setAccent(color)` and `accent` on `ThemeProvider` for a tenant's own colour; a colour it can't read keeps amber.
 - `@arythmatic/ui/core` (no Ant, no vue-router) and `/shell` entries; `svgIcon` is exported.
-- The AppShell drawer traps focus on phones.
+- The AppShell drawer traps focus on phones, and leaves keys to a dialog or popover opened from it.
+- Vue `confirmDanger` takes `cancelText`, and DataTable's actions header follows `messages`. `applyDirection()`: going back from `rtl` clears `dir`.
 - BREAKING (React): `@arythmatic/ui/react` and `/react/editor` import `@radix-ui/react-tooltip`; install it. jsdom tests that focus an `IconButton` need a `ResizeObserver` stub.
 - Feedback for Vue and React: `toast()` with one `ToastHost`, `Spinner`, `SkeletonText`/`Table`/`Cards`/`List`, `Banner`, React `Alert` and `Tooltip` (`IconButton` shows its name; `noTooltip` turns it off). Ant's alert, tooltip, spin and skeleton match. `StatusPill` tones `info`, `live`, `scheduled`, `soon`. All of it is in `/core` too, and reads `messages`.
 - DataTable's Select all box is a native indeterminate checkbox, which screen readers announce correctly.

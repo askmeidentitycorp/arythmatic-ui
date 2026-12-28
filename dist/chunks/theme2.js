@@ -2,7 +2,7 @@
 import { jsxs, jsx } from "react/jsx-runtime";
 import { use, useMemo, useState, createContext, useEffect, useLayoutEffect } from "react";
 import { s as syncGlass } from "./glass.js";
-import { S as STYLES, M as MODES, t as toStyle, r as readTheme, d as applyTheme, e as setAccent, s as saveTheme } from "./theme.js";
+import { S as STYLES, M as MODES, t as toStyle, r as readTheme, e as applyTheme, d as applyDirection, f as setAccent, s as saveTheme } from "./theme.js";
 import { w as words } from "./words.js";
 const labels = { ...words };
 const ThemeContext = createContext({ style: "normal", mode: "light", dark: false, set() {
@@ -44,9 +44,7 @@ function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, link = 
     applyTheme(style, dark, { darkClass, lightClass, themeAttr, styleAttr, normalName });
     syncGlass(style === "glass");
   }, [ready, style, dark, darkClass, lightClass, themeAttr, styleAttr, normalName]);
-  useBrowserLayoutEffect(() => {
-    if (direction) document.documentElement.dir = direction;
-  }, [direction]);
+  useBrowserLayoutEffect(() => applyDirection(direction), [direction]);
   useBrowserLayoutEffect(() => {
     if (accent !== void 0) setAccent(accent);
   }, [accent]);

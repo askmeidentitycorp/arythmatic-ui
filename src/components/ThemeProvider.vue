@@ -16,7 +16,7 @@ import type { ThemeConfig } from 'ant-design-vue/es/config-provider/context'
 import { computed, h, watchEffect } from 'vue'
 import { syncGlass } from '../glass'
 import { provideDirection, provideMessages, useLabels } from '../locale'
-import { antTheme, applyTheme, setAccent, type ThemeAttrs } from '../theme'
+import { antTheme, applyDirection, applyTheme, setAccent, type ThemeAttrs } from '../theme'
 import { useTheme } from '../useTheme'
 import type { Direction, Labels } from '../words'
 
@@ -34,7 +34,7 @@ watchEffect(() => {
   applyTheme(style.value, dark.value, { darkClass, lightClass, themeAttr, styleAttr, normalName })
   syncGlass(style.value === 'glass') // the lit rim and, in Chromium, the bending (glass.ts)
 })
-watchEffect(() => { if (props.direction) document.documentElement.dir = props.direction })
+watchEffect(() => applyDirection(props.direction))
 // Only when given: an app may call setAccent() itself.
 watchEffect(() => { if (props.accent !== undefined) setAccent(props.accent) })
 // The cast: ant-design-vue's types lack the Tabs tokens, which React's antd reads.

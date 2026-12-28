@@ -86,10 +86,13 @@ function distParts(parts) {
   const total = shown.reduce((sum, p) => sum + p.value, 0);
   return shown.map((p) => ({ ...p, share: new Intl.NumberFormat(void 0, { style: "percent" }).format(p.value / total) }));
 }
+const LAYER = 'dialog[open], [role="dialog"], [role="alertdialog"], .ant-popover, .ant-dropdown, .ant-select-dropdown, .ant-picker-dropdown, .ant-modal-wrap, [popover]';
 const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
 function trapFocus(box, { onEscape, returnTo }) {
   const items = () => [...box.querySelectorAll(FOCUSABLE)].filter((el) => !el.closest("[inert], [hidden]") && (el.checkVisibility?.() ?? true));
   const onKey = (e) => {
+    const at0 = document.activeElement;
+    if (at0 && !box.contains(at0) && at0.closest(LAYER)) return;
     if (e.key === "Escape") {
       e.preventDefault();
       onEscape();

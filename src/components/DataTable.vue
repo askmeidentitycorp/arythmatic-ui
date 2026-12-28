@@ -13,7 +13,8 @@
  * Skeleton rows show only for the first load; later ones keep the rows, dimmed. Pagination is off unless you pass it.
  */
 import { Table } from 'ant-design-vue'
-import { computed, ref, useAttrs, useSlots, watch } from 'vue'
+import { computed, h, ref, useAttrs, useSlots, watch } from 'vue'
+import { ACTIONS_KEY } from '../columns'
 import { useLabels } from '../locale'
 import EmptyState from './EmptyState.vue'
 import ErrorState from './ErrorState.vue'
@@ -48,6 +49,9 @@ const selection = computed(() => {
 // The skeleton has as many columns as the table will, up to six
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const skeletonColumns = computed(() => Math.min(6, Math.max(1, ((attrs.columns as any[] | undefined)?.length ?? 4))))
+// The actions column's hidden header in this provider's words (actionsColumn() only knows the global ones)
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const columns = computed(() => (attrs.columns as any[] | undefined)?.map((c) => (c?.key === ACTIONS_KEY ? { ...c, title: h('span', { class: 'ary-sr' }, labels.actions) } : c)))
 const passed = computed(() => Object.keys(slots).filter((n) => n !== 'empty'))
 
 // Ant puts aria-checked="mixed" on the native Select all checkbox, which must not carry it (axe: aria-conditional-attr).
@@ -75,7 +79,7 @@ watch(box, (el, _, onCleanup) => {
   <SkeletonTable v-else-if="none && loading" :columns="skeletonColumns" />
   <div v-else ref="box" class="ary-surface ary-table">
     <slot v-if="none" name="empty"><EmptyState :title="labels.nothingHere" /></slot>
-    <Table v-else :pagination="false" v-bind="$attrs" :row-selection="selection" :data-source="dataSource" :loading="loading">
+    <Table v-else :pagination="false" v-bind="$attrs" :columns="columns" :row-selection="selection" :data-source="dataSource" :loading="loading">
       <template v-for="n in passed" :key="n" #[n]="scope"><slot :name="n" v-bind="scope ?? {}" /></template>
     </Table>
   </div>

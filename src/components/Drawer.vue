@@ -83,6 +83,8 @@ function onEscape(e: KeyboardEvent) {
   const t = e.target as HTMLElement | null
   if (t?.getAttribute?.('aria-expanded') === 'true') return
   if (t?.closest?.('.ant-modal-wrap')) return // an Ant modal above this one closes itself
+  // An open date picker closes first (its input has no aria-expanded)
+  if (document.querySelector('.ant-picker-dropdown:not(.ant-picker-dropdown-hidden)')) return
   open.value = false
 }
 watch(open, (isOpen) => {

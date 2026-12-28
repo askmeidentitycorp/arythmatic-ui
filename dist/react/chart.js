@@ -3,7 +3,7 @@ import { jsxs, jsx } from "react/jsx-runtime";
 import { useRef, useEffect } from "react";
 import { p as plain, m as mountChart } from "../chunks/chartOption.js";
 import { u as useTheme, a as useLabels } from "../chunks/theme2.js";
-import { f as chartColors } from "../chunks/theme.js";
+import { g as chartColors } from "../chunks/theme.js";
 function Chart(props) {
   const { label, categories, series, height = 260, format = plain } = props;
   const { dark } = useTheme();
