@@ -99,3 +99,24 @@ it('Drawer: a named dialog, focus on the first field, Tab goes round, Escape clo
   expect(document.activeElement).toBe(opener)
   w.unmount()
 })
+
+it('Drawer: an open date picker takes the first Escape; a closed one left in the page does not; closed, it is no modal', async () => {
+  const open = ref(true)
+  const Page = defineComponent({
+    setup: () => () => h(Drawer, { open: open.value, 'onUpdate:open': (v: boolean) => { open.value = v }, title: 'Edit' }, { default: () => h('input') }),
+  })
+  const w = mount(Page, { attachTo: attach() })
+  await flushPromises()
+  // What ant-design-vue leaves in the page: the picker's popup, shown while open and hidden with display: none after
+  const picker = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'ant-picker-dropdown' }))
+  const esc = async () => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await nextTick() }
+  await esc()
+  expect(open.value).toBe(true) // the picker's Escape
+  picker.style.display = 'none'
+  await esc()
+  expect(open.value).toBe(false)
+  await flushPromises()
+  // Ant keeps a closed drawer's body in the page; it must not count as an open dialog (toasts check for one)
+  expect(document.querySelector('[aria-modal="true"]')).toBeNull()
+  w.unmount()
+})

@@ -1,7 +1,8 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
 import { useRef, useState } from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { Button, Checkbox, Drawer, MenuItems, Modal, Popover, RadioGroup, Switch, Tabs, TextField } from '../src/react'
+import { useDialogContent } from '../src/react/basics'
 
 beforeEach(() => {
   // Radix sizes its hidden form inputs with ResizeObserver; jsdom has none
@@ -158,4 +159,15 @@ it('Escape inside a Popover in a Modal closes the Popover, not the Modal', async
   expect(hide).toHaveBeenCalled()
   expect(onClose).not.toHaveBeenCalled()
   spy.mockRestore()
+})
+
+it('A press on a toast is not a press outside the Modal or Drawer under it', () => {
+  // jsdom never fires Radix's outside press, so this checks the handler both dialogs pass to it; the browser check
+  // (_runs/ui-prs) clicks a real toast over a real Modal.
+  const { result } = renderHook(() => useDialogContent({ title: 'Edit', open: true, onClose() {} }))
+  const press = (target: Element) => { const e = new Event('pointerdownoutside', { cancelable: true }); Object.defineProperty(e, 'target', { value: target }); result.current.onPointerDownOutside(e); return e.defaultPrevented }
+  document.body.innerHTML = '<div class="ary-toasts"><div class="ary-toast"><button>✕</button></div></div><main></main>'
+  expect(press(document.querySelector('.ary-toast button')!)).toBe(true)
+  expect(press(document.querySelector('main')!)).toBe(false)
+  document.body.innerHTML = ''
 })
