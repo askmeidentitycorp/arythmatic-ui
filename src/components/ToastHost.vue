@@ -9,7 +9,7 @@
  */
 import { computed, onBeforeUnmount, onMounted, shallowRef } from 'vue'
 import { closeSvg, toneSvg } from '../feedbackSvg'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 import { getToastState, pauseToasts, resumeToasts, subscribeToasts, toast, toastKeydown, TOAST_LIMIT, type ToastItem } from '../toast'
 
 const state = shallowRef(getToastState())
@@ -33,6 +33,7 @@ function act(t: ToastItem) {
 function left(e: FocusEvent) {
   if (!(e.currentTarget as Element).contains(e.relatedTarget as Node | null)) resumeToasts('focus')
 }
+const labels = useLabels()
 </script>
 
 <template>

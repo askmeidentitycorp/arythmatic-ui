@@ -8,6 +8,7 @@ export declare const antLooks: {
             container: string;
             elevated: string;
             border: string;
+            input: string;
             border2: string;
             text: string;
             text2: string;
@@ -25,6 +26,7 @@ export declare const antLooks: {
             container: string;
             elevated: string;
             border: string;
+            input: string;
             border2: string;
             text: string;
             text2: string;
@@ -44,6 +46,7 @@ export declare const antLooks: {
             container: string;
             elevated: string;
             border: string;
+            input: string;
             border2: string;
             text: string;
             text2: string;
@@ -61,6 +64,7 @@ export declare const antLooks: {
             container: string;
             elevated: string;
             border: string;
+            input: string;
             border2: string;
             text: string;
             text2: string;
@@ -80,6 +84,7 @@ export declare const antLooks: {
             container: string;
             elevated: string;
             border: string;
+            input: string;
             border2: string;
             text: string;
             text2: string;
@@ -97,6 +102,7 @@ export declare const antLooks: {
             container: string;
             elevated: string;
             border: string;
+            input: string;
             border2: string;
             text: string;
             text2: string;

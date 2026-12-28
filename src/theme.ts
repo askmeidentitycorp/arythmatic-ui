@@ -91,7 +91,7 @@ export function antTokens(style: ThemeStyleName, dark: boolean) {
  * `accent`: a tenant's colour, as given to setAccent(), so Ant's buttons and links match.
  */
 export function antTheme<A>(style: ThemeStyleName, dark: boolean, ant: { defaultAlgorithm: A; darkAlgorithm: A }, accent?: string | null) {
-  const a = accent ? accentTokens(accent)[dark ? 'dark' : 'light'] : null
+  const a = accent ? tryAccent(accent)?.[dark ? 'dark' : 'light'] ?? null : null
   const t = { ...antTokens(style, dark), ...(a && { primary: a['--primary'], link: a['--primary-ink'] }) }
   return {
     algorithm: dark ? ant.darkAlgorithm : ant.defaultAlgorithm,
@@ -124,9 +124,14 @@ export function antTheme<A>(style: ThemeStyleName, dark: boolean, ant: { default
       Button: { borderRadius: 999, borderRadiusSM: 999, borderRadiusLG: 999, primaryShadow: 'none', defaultShadow: 'none' }, // dark text on amber: base.css
       Segmented: { itemSelectedBg: t.elevated, trackBg: t.track },
       Tabs: { itemSelectedColor: t.text, inkBarColor: t.primary, itemHoverColor: t.text, itemActiveColor: t.text },
+      // Fields get the 3:1 border (--line-input); buttons, tags, lists and dividers keep the global --line-strong.
+      ...Object.fromEntries(FIELDS.map((name) => [name, { colorBorder: t.input }])),
     },
   }
 }
+
+/** Ant components whose border is a field's edge, so it has to be seen (WCAG 1.4.11). */
+const FIELDS = ['Input', 'InputNumber', 'Select', 'Cascader', 'TreeSelect', 'AutoComplete', 'DatePicker', 'Checkbox', 'Radio', 'Mentions'] as const
 
 /** The variables setAccent() sets, for light and for dark. */
 export type AccentTokens = Record<'light' | 'dark', Record<'--primary' | '--primary-2' | '--primary-3' | '--primary-soft' | '--primary-ink' | '--primary-line' | '--primary-glow' | '--on-primary' | '--focus-ring', string>>
@@ -168,11 +173,16 @@ export function accentTokens(color: string): AccentTokens {
  * three styles. setAccent(null) goes back to amber. Pass the same colour to ThemeProvider's `accent` (or to
  * antTheme) so Ant's components match. Returns the values it set.
  */
+/** accentTokens(), but a colour it can't read (rgb(), #rrggbbaa, a name) warns and keeps amber instead of crashing the page. */
+function tryAccent(color: string): AccentTokens | null {
+  try { return accentTokens(color) } catch (e) { console.warn(`${(e as Error).message}; keeping the default accent`); return null }
+}
+
 export function setAccent(color: string | null, doc: Document = document): AccentTokens | null {
   const id = 'ary-accent'
   doc.getElementById(id)?.remove()
-  if (!color) return null
-  const t = accentTokens(color)
+  const t = color ? tryAccent(color) : null
+  if (!t) return null
   const decl = (v: Record<string, string>) => Object.entries(v).map(([k, x]) => `${k}: ${x};`).join(' ')
   const el = doc.createElement('style')
   el.id = id

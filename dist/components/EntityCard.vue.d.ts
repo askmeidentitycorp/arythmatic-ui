@@ -35,7 +35,7 @@ declare const __VLS_base: import("vue").DefineComponent<__VLS_Props & __VLS_Mode
 }>, {
     selected: boolean;
     actions: RowAction[];
-    variant: "compact" | "file" | "cover";
+    variant: "compact" | "cover" | "file";
 }, {}, {}, {}, string, import("vue").ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;
 declare const _default: typeof __VLS_export;

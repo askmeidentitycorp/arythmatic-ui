@@ -149,6 +149,8 @@ ary-tutor {
 /* Checkbox, radio and switch: the unchecked edge at 3:1, a dark mark on amber, as React's */
 .ant-checkbox:not(.ant-checkbox-checked, .ant-checkbox-indeterminate, .ant-checkbox-disabled) .ant-checkbox-inner,
 .ant-radio:not(.ant-radio-checked, .ant-radio-disabled) .ant-radio-inner { border-color: var(--muted); }
+/* Ant leaves the indeterminate box unfilled; filled, as React's is, so the mark reads in every look and accent */
+.ant-checkbox-indeterminate:not(.ant-checkbox-disabled) .ant-checkbox-inner { background-color: var(--primary); border-color: var(--primary); }
 .ant-checkbox-indeterminate:not(.ant-checkbox-disabled) .ant-checkbox-inner::after { background-color: var(--on-primary); }
 .ant-radio-checked:not(.ant-radio-disabled) .ant-radio-inner::after { background-color: var(--on-primary); }
 .ant-switch:not(.ant-switch-checked, .ant-switch-disabled) { background: var(--surface-3); box-shadow: inset 0 0 0 2px var(--muted); }

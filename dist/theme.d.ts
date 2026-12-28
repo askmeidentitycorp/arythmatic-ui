@@ -52,6 +52,7 @@ export declare function antTokens(style: ThemeStyleName, dark: boolean): {
     container: string;
     elevated: string;
     border: string;
+    input: string;
     border2: string;
     text: string;
     text2: string;
@@ -68,6 +69,7 @@ export declare function antTokens(style: ThemeStyleName, dark: boolean): {
     container: string;
     elevated: string;
     border: string;
+    input: string;
     border2: string;
     text: string;
     text2: string;
@@ -84,6 +86,7 @@ export declare function antTokens(style: ThemeStyleName, dark: boolean): {
     container: string;
     elevated: string;
     border: string;
+    input: string;
     border2: string;
     text: string;
     text2: string;
@@ -100,6 +103,7 @@ export declare function antTokens(style: ThemeStyleName, dark: boolean): {
     container: string;
     elevated: string;
     border: string;
+    input: string;
     border2: string;
     text: string;
     text2: string;
@@ -116,6 +120,7 @@ export declare function antTokens(style: ThemeStyleName, dark: boolean): {
     container: string;
     elevated: string;
     border: string;
+    input: string;
     border2: string;
     text: string;
     text2: string;
@@ -132,6 +137,7 @@ export declare function antTokens(style: ThemeStyleName, dark: boolean): {
     container: string;
     elevated: string;
     border: string;
+    input: string;
     border2: string;
     text: string;
     text2: string;
@@ -221,10 +227,4 @@ export type AccentTokens = Record<'light' | 'dark', Record<'--primary' | '--prim
  * Pure: setAccent() puts the result on the page.
  */
 export declare function accentTokens(color: string): AccentTokens;
-/**
- * Use a tenant's colour as the accent everywhere (Learner and Connect brand each tenant): setAccent('#2563eb').
- * It adds one <style> to <head> that outranks every look in tokens.css, so it holds in light and dark and in all
- * three styles. setAccent(null) goes back to amber. Pass the same colour to ThemeProvider's `accent` (or to
- * antTheme) so Ant's components match. Returns the values it set.
- */
 export declare function setAccent(color: string | null, doc?: Document): AccentTokens | null;

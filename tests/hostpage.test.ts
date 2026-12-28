@@ -39,7 +39,7 @@ const split = (sel: string) => {
   }
   return [...parts, sel.slice(start)].map((s) => s.trim())
 }
-const OURS = /\.ary-|\.ant-|ary-tutor|\[class[\^*]="\s?(ary|ant)-"\]/
+const OURS = /\.ary-|\.ant-|ary-tutor|\[data-ary-|\[class[\^*]="\s?(ary|ant)-"\]/
 
 it.each(Object.entries(SHEETS))('%s styles only the library and Ant, never the page', (_, files) => {
   for (const file of files) for (const [sel, body] of rules(read(file))) {

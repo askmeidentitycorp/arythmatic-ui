@@ -101,10 +101,17 @@ function resumeToasts(reason) {
   sync();
 }
 const OPEN_LAYER = 'dialog[open], [aria-modal="true"], .ant-modal-wrap:not([style*="none"]), .ant-dropdown:not(.ant-dropdown-hidden), .ant-select-dropdown:not(.ant-select-dropdown-hidden)';
+const popoverOpen = () => {
+  try {
+    return !!document.querySelector("[popover]:popover-open");
+  } catch {
+    return false;
+  }
+};
 function toastKeydown(e) {
   if (e.key !== "Escape" || e.defaultPrevented || !state.items.length) return;
   const inToasts = e.target instanceof Element && !!e.target.closest(".ary-toasts");
-  if (!inToasts && document.querySelector(OPEN_LAYER)) return;
+  if (!inToasts && (document.querySelector(OPEN_LAYER) || popoverOpen())) return;
   dismiss(state.items[state.items.length - 1].id);
 }
 const alertCircle = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 17.0 0a8.5 8.5 0 1 0-17.0 0z"/><path d="M12 8v4.5"/><path d="M10.9 15.8a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0z" fill="currentColor" stroke="none"/></svg>\n';
@@ -115,12 +122,12 @@ const closeSvg = sized(svg.x);
 export {
   TOAST_LIMIT as T,
   getServerToastState as a,
-  toneSvg as b,
-  closeSvg as c,
-  toast as d,
+  toastKeydown as b,
+  toneSvg as c,
+  closeSvg as d,
   getToastState as g,
   pauseToasts as p,
   resumeToasts as r,
   subscribeToasts as s,
-  toastKeydown as t
+  toast as t
 };

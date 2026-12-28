@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { beforeEach, expect, it } from 'vitest'
-import { antTokens, applyTheme, readTheme, saveTheme, toStyle } from '../src/theme'
+import { antTheme, antTokens, applyTheme, readTheme, saveTheme, toStyle } from '../src/theme'
 import { contrast, cssTokens, grounds, looks, over } from './helpers'
 
 it.each(looks)('text is readable (4.5:1): %s, dark %s', (style, dark) => {
@@ -28,7 +28,12 @@ it.each(looks)('input borders are 3:1 on whatever the input sits on: %s, dark %s
 it('fields use --line-input, dividers don\'t', () => {
   const css = readFileSync('src/css/components.css', 'utf8')
   for (const field of ['.ary-input', '.ary-search', '.ary-editor']) expect(css).toMatch(new RegExp(`^\\${field} \\{[^}]*border: 1px solid var\\(--line-input\\)`, 'm'))
-  expect(antTokens('normal', false).border).toBe(cssTokens('normal', false)['--line-input'])
+  expect(antTokens('normal', false).input).toBe(cssTokens('normal', false)['--line-input'])
+  // Ant: only field components take it; the global border (buttons, tags, lists) stays a divider colour
+  const theme = antTheme('normal', false, { defaultAlgorithm: 'd', darkAlgorithm: 'D' })
+  expect(theme.token.colorBorder).toBe(cssTokens('normal', false)['--line-strong'])
+  for (const name of ['Input', 'Select', 'DatePicker', 'Checkbox', 'Radio']) expect((theme.components as Record<string, { colorBorder?: string }>)[name]?.colorBorder, name).toBe(cssTokens('normal', false)['--line-input'])
+  expect((theme.components as Record<string, { colorBorder?: string }>).Button?.colorBorder).toBeUndefined()
 })
 
 beforeEach(() => localStorage.clear())
