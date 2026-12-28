@@ -33,7 +33,14 @@ it('the pointer on the toasts stops their clocks', () => {
   expect(document.querySelectorAll('.ary-toast')).toHaveLength(0)
 })
 
+// jsdom keeps no :focus-visible; say which focus is the keyboard's
+const keyboardFocus = (on: boolean) => {
+  const real = Element.prototype.matches
+  return vi.spyOn(Element.prototype, 'matches').mockImplementation(function (this: Element, sel: string) { return sel === ':focus-visible' ? on : real.call(this, sel) })
+}
+
 it('Tooltip opens on keyboard focus and closes on Escape; IconButton has one unless told not to', async () => {
+  const kb = keyboardFocus(true)
   render(<><Tooltip content="More about this"><button>Info</button></Tooltip><IconButton label="Delete" icon={null} /><IconButton label="Archive" icon={null} noTooltip /></>)
   act(() => { screen.getByRole('button', { name: 'Info' }).focus() })
   expect((await screen.findByRole('tooltip')).textContent).toBe('More about this')
@@ -44,6 +51,16 @@ it('Tooltip opens on keyboard focus and closes on Escape; IconButton has one unl
   act(() => { screen.getByRole('button', { name: 'Archive' }).focus() })
   expect(screen.queryByRole('tooltip')).toBeNull()
   expect(screen.getByRole('button', { name: 'Archive' }).getAttribute('title')).toBeNull()
+  kb.mockRestore()
+})
+
+it('Tooltip stays shut when a script puts focus back (a menu pick, a dialog closing)', async () => {
+  const kb = keyboardFocus(false)
+  render(<IconButton label="Delete" icon={null} />)
+  act(() => { screen.getByRole('button', { name: 'Delete' }).focus() })
+  await new Promise((r) => setTimeout(r, 50))
+  expect(screen.queryByRole('tooltip')).toBeNull()
+  kb.mockRestore()
 })
 
 it('Alert and Banner: errors are alerts, the close button is named', () => {

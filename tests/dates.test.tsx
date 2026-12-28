@@ -62,3 +62,9 @@ it('DateRangePicker keeps start before end', () => {
   fireEvent.blur(end)
   expect(onChange).toHaveBeenLastCalledWith({ from: new Date(2026, 0, 3), to: new Date(2026, 0, 10) })
 })
+
+it('reads back a day shown in a locale with its own digits', () => {
+  const day = new Date(2026, 11, 24)
+  for (const locale of ['ar-EG', 'fa-IR', 'hi-IN-u-nu-deva', 'bn-BD']) expect(parseDay(formatDay(day, locale), locale), locale).toEqual(day)
+  expect(parseDay('٢٤/١٢/٢٠٢٦', 'ar-EG')).toEqual(day)
+})

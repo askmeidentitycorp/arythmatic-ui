@@ -1,5 +1,5 @@
 "use client";
-import { M, S, a, b, c, d, r, s, e, t } from "../chunks/theme.js";
+import { M, S, a, b, c, d, e, r, s, f, t } from "../chunks/theme.js";
 import { G, a as a2, s as s2 } from "../chunks/glass.js";
 import { d as distParts, b as tint, i as initials, m as money, a as personColor, f as toDate, r as relativeTime, e as exactDateTime, g as toneColor, c as compactCount, p as percent, j as trapFocus } from "../chunks/focusTrap.js";
 import { h, t as t2 } from "../chunks/focusTrap.js";
@@ -947,7 +947,8 @@ export {
   a as accentTokens,
   b as antTheme,
   c as antTokens,
-  d as applyTheme,
+  d as applyDirection,
+  e as applyTheme,
   clampPage,
   compactCount,
   distParts,
@@ -967,7 +968,7 @@ export {
   r as readTheme,
   relativeTime,
   s as saveTheme,
-  e as setAccent,
+  f as setAccent,
   s2 as syncGlass,
   t2 as tagTone,
   tint,

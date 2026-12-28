@@ -40,7 +40,8 @@ interface FieldProps {
 
 function useCalendarText(locale?: string) {
   const labels = useLabels()
-  const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, o)
+  // Gregorian always: the values are Date objects, and the boxes read Gregorian days (fa-IR would show Persian years)
+  const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { calendar: 'gregory', ...o })
   return {
     weekStartsOn: weekStart(locale),
     formatters: {

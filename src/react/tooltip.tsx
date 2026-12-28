@@ -9,6 +9,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
  * Opens after 400 ms on hover, at once on keyboard focus, on a long press on touch screens; Escape closes it.
  * Never put the only copy of something in a tooltip: phones rarely see it. IconButton already has one.
  */
+const focusVisible = (el: Element) => { try { return el.matches(':focus-visible') } catch { return true } }
+
 export function Tooltip({ content, children, side = 'top', delay = 400 }: { content: ReactNode; children: ReactNode; side?: 'top' | 'bottom' | 'left' | 'right'; delay?: number }) {
   const [open, setOpen] = useState(false)
   const press = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -27,6 +29,9 @@ export function Tooltip({ content, children, side = 'top', delay = 400 }: { cont
     },
     onPointerUp: () => clearTimeout(press.current),
     onPointerCancel: () => clearTimeout(press.current),
+    // Focus a script put back (after a menu pick or a dialog closing) isn't someone tabbing there: no tooltip.
+    // preventDefault makes Radix skip its own focus handler.
+    onFocus: (e: React.FocusEvent<HTMLElement>) => { if (!focusVisible(e.currentTarget)) e.preventDefault() },
   }
   if (content === null || content === undefined || content === '') return <>{children}</>
   return (

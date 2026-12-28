@@ -67,9 +67,9 @@ export interface DialogProps {
     className?: string;
     children?: ReactNode;
 }
-/** The Radix content props for a DialogProps; the parts are drawn by the caller. */
 export declare function useDialogContent({ labelledBy, ariaLabel, initialFocusRef, closeOnBackdrop }: DialogProps): {
     onPointerDownOutside: ((e: Event) => void) | undefined;
+    onEscapeKeyDown: (e: globalThis.KeyboardEvent) => void;
     'aria-label'?: string | undefined;
     'aria-labelledby'?: string | undefined;
     onOpenAutoFocus(e: Event): void;

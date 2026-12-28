@@ -4,7 +4,7 @@ import { u } from "./chunks/locale.js";
 import { h, defineComponent, computed, watchEffect, onMounted, onBeforeUnmount, openBlock, createBlock, unref, withCtx, renderSlot, ref, watch, createElementBlock, createVNode, createCommentVNode, createTextVNode, toDisplayString, useModel, normalizeClass, createElementVNode, Fragment, mergeModels, useSlots, useAttrs, mergeProps, createSlots, renderList, normalizeProps, guardReactiveProps, resolveDynamicComponent, withModifiers, normalizeStyle, withDirectives, vModelCheckbox, useId, nextTick, vModelText } from "vue";
 import { s as syncGlass } from "./chunks/glass.js";
 import { G, a } from "./chunks/glass.js";
-import { d as applyTheme, e as setAccent, b as antTheme } from "./chunks/theme.js";
+import { e as applyTheme, d as applyDirection, f as setAccent, b as antTheme } from "./chunks/theme.js";
 import { M, S, a as a2, c, r, s, t } from "./chunks/theme.js";
 import { u as useTheme } from "./chunks/useTheme.js";
 import { s as s2 } from "./chunks/useTheme.js";
@@ -25,7 +25,7 @@ function confirmDanger({ onConfirm, ...options }) {
   Modal.confirm({
     ...options,
     okButtonProps: { danger: true },
-    cancelText: labels$1.cancel,
+    cancelText: options.cancelText ?? labels$1.cancel,
     autoFocusButton: "cancel",
     centered: true,
     async onOk() {
@@ -38,9 +38,9 @@ function confirmDanger({ onConfirm, ...options }) {
   });
 }
 const ACTIONS_KEY = "actions";
-const actionsColumn = (width = 56) => ({
+const actionsColumn = (width = 56, title = labels$1.actions) => ({
   key: ACTIONS_KEY,
-  title: h("span", { class: "ary-sr" }, labels$1.actions),
+  title: h("span", { class: "ary-sr" }, title),
   width,
   align: "center",
   fixed: "right"
@@ -114,9 +114,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
       applyTheme(style.value, dark.value, { darkClass, lightClass, themeAttr, styleAttr, normalName });
       syncGlass(style.value === "glass");
     });
-    watchEffect(() => {
-      if (props.direction) document.documentElement.dir = props.direction;
-    });
+    watchEffect(() => applyDirection(props.direction));
     watchEffect(() => {
       if (props.accent !== void 0) setAccent(props.accent);
     });
@@ -370,6 +368,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
       return own && { ...own, getCheckboxProps: (r4) => ({ "aria-label": `${labels2.select} ${props.rowLabel?.(r4) ?? ""}`.trim(), ...own.getCheckboxProps?.(r4) }) };
     });
     const skeletonColumns = computed(() => Math.min(6, Math.max(1, attrs.columns?.length ?? 4)));
+    const columns = computed(() => attrs.columns?.map((c4) => c4?.key === ACTIONS_KEY ? { ...c4, title: h("span", { class: "ary-sr" }, labels2.actions) } : c4));
     const passed = computed(() => Object.keys(slots).filter((n) => n !== "empty"));
     const box = ref();
     function nativeMixed(root) {
@@ -410,6 +409,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
           key: 1,
           pagination: false
         }, _ctx.$attrs, {
+          columns: columns.value,
           "row-selection": selection.value,
           "data-source": __props.dataSource,
           loading: __props.loading
@@ -422,7 +422,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
               ])
             };
           })
-        ]), 1040, ["row-selection", "data-source", "loading"]))
+        ]), 1040, ["columns", "row-selection", "data-source", "loading"]))
       ], 512));
     };
   }
@@ -477,7 +477,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
     function run(key) {
       const a7 = shown.value.find((x) => x.key === key);
       if (!a7 || a7.disabled) return;
-      if (a7.confirm) confirmDanger({ ...a7.confirm, onConfirm: a7.onClick });
+      if (a7.confirm) confirmDanger({ cancelText: labels2.cancel, ...a7.confirm, onConfirm: a7.onClick });
       else a7.onClick();
     }
     return (_ctx, _cache) => {
@@ -908,6 +908,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
       const t4 = e3.target;
       if (t4?.getAttribute?.("aria-expanded") === "true") return;
       if (t4?.closest?.(".ant-modal-wrap")) return;
+      if (document.querySelector(".ant-picker-dropdown:not(.ant-picker-dropdown-hidden)")) return;
       open.value = false;
     }
     watch(open, (isOpen) => {
@@ -1284,6 +1285,7 @@ export {
   actionsColumn,
   antTheme,
   c as antTokens,
+  applyDirection,
   applyTheme,
   c3 as clampPage,
   c2 as compactCount,

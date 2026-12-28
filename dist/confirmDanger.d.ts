@@ -4,6 +4,8 @@ export interface DangerConfirm {
     content?: string;
     /** The verb, e.g. "Delete user"; never a bare "OK". */
     okText: string;
+    /** The Cancel button; RowActionsMenu passes its own translated word. */
+    cancelText?: string;
 }
 /**
  * The one confirmation for every destructive action: a centred modal, a red button named after the action, focus on Cancel.

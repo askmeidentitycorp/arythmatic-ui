@@ -15,6 +15,8 @@ export declare function datePattern(locale?: string, words?: {
     month: string;
     year: string;
 }): string;
+/** Digits from any of those sets as 0-9, so a date shown as ٢٤/١٢/٢٠٢٦ can be typed back. */
+export declare const asciiDigits: (text: string) => string;
 /** What someone typed, read in their locale's order, or as 2026-12-24. Null when it isn't a real day. */
 export declare function parseDay(text: string, locale?: string): Date | null;
 /** Whether a day is outside min and max (both included). */

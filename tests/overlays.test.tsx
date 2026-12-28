@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useRef, useState } from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { Button, Checkbox, Drawer, Modal, RadioGroup, Switch, Tabs, TextField } from '../src/react'
+import { Button, Checkbox, Drawer, MenuItems, Modal, Popover, RadioGroup, Switch, Tabs, TextField } from '../src/react'
 
 beforeEach(() => {
   // Radix sizes its hidden form inputs with ResizeObserver; jsdom has none
@@ -124,4 +124,38 @@ it('Checkbox, Switch and RadioGroup are labelled, described, and report changes'
   fireEvent.click(yearly)
   expect(onPick).toHaveBeenCalledWith('y')
   expect(screen.getByRole<HTMLButtonElement>('radio', { name: 'Lifetime' }).disabled).toBe(true)
+})
+
+// jsdom has no popover API: open it the way the browser reports it, with a toggle event
+const toggle = (el: HTMLElement, newState: 'open' | 'closed') => act(() => { el.dispatchEvent(Object.assign(new Event('toggle'), { newState })) })
+
+it('Popover follows its trigger when the page scrolls', () => {
+  render(<Popover menu="Options" trigger={(p) => <button {...p}>Options</button>}>{(close) => <MenuItems close={close} items={[{ key: 'a', label: 'A', onClick() {} }]} />}</Popover>)
+  const trigger = screen.getByRole('button', { name: 'Options' })
+  let top = 100
+  trigger.getBoundingClientRect = () => ({ top, bottom: top + 30, left: 20, right: 120, width: 100, height: 30, x: 20, y: top, toJSON() {} })
+  const pop = document.getElementById(trigger.getAttribute('popovertarget')!)!
+  toggle(pop, 'open')
+  expect(pop.style.top).toBe('136px')
+  top = 40
+  act(() => { window.dispatchEvent(new Event('scroll')) })
+  expect(pop.style.top).toBe('76px')
+})
+
+it('Escape inside a Popover in a Modal closes the Popover, not the Modal', async () => {
+  const onClose = vi.fn()
+  const hide = vi.fn()
+  HTMLElement.prototype.hidePopover = hide
+  const real = Element.prototype.matches
+  const spy = vi.spyOn(Element.prototype, 'matches').mockImplementation(function (this: Element, sel: string) { return sel === ':popover-open' ? true : real.call(this, sel) })
+  render(<Modal open title="Edit" onClose={onClose}><Popover menu="More" trigger={(p) => <button {...p}>More</button>}>{(close) => <MenuItems close={close} items={[{ key: 'a', label: 'A', onClick() {} }]} />}</Popover></Modal>)
+  const pop = document.getElementById(screen.getByRole('button', { name: 'More' }).getAttribute('popovertarget')!)!
+  toggle(pop, 'open')
+  // jsdom hides [popover] with its own stylesheet, so find the item without the accessibility tree
+  const item = await waitFor(() => { const el = pop.querySelector<HTMLElement>('[role=menuitem]'); expect(el).toBeTruthy(); return el! })
+  act(() => { item.focus() })
+  fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+  expect(hide).toHaveBeenCalled()
+  expect(onClose).not.toHaveBeenCalled()
+  spy.mockRestore()
 })

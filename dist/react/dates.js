@@ -35,7 +35,7 @@ const CLASSES = {
 };
 function useCalendarText(locale) {
   const labels = useLabels();
-  const fmt = (o) => new Intl.DateTimeFormat(locale, o);
+  const fmt = (o) => new Intl.DateTimeFormat(locale, { calendar: "gregory", ...o });
   return {
     weekStartsOn: weekStart(locale),
     formatters: {

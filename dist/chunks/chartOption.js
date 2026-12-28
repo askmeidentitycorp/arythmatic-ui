@@ -2,7 +2,7 @@ import { BarChart, LineChart } from "echarts/charts";
 import { GridComponent, TooltipComponent } from "echarts/components";
 import { init, use } from "echarts/core";
 import { CanvasRenderer } from "echarts/renderers";
-import { g as chartInk, f as chartColors } from "./theme.js";
+import { h as chartInk, g as chartColors } from "./theme.js";
 use([BarChart, LineChart, GridComponent, TooltipComponent, CanvasRenderer]);
 const plain = (v) => new Intl.NumberFormat().format(v);
 const compact = (v) => new Intl.NumberFormat(void 0, { notation: Math.abs(v) >= 1e4 ? "compact" : "standard", maximumFractionDigits: 1 }).format(v);

@@ -97,12 +97,18 @@ export interface DialogProps {
   children?: ReactNode
 }
 /** The Radix content props for a DialogProps; the parts are drawn by the caller. */
+const openPopover = (el: Element | null) => {
+  const p = el?.closest<HTMLElement>('[popover]')
+  try { return p?.matches(':popover-open') ? p : null } catch { return null }
+}
 export function useDialogContent({ labelledBy, ariaLabel, initialFocusRef, closeOnBackdrop = true }: DialogProps) {
   return {
     ...useDialogFocus(initialFocusRef),
     ...(labelledBy && { 'aria-labelledby': labelledBy }),
     ...(ariaLabel && { 'aria-label': ariaLabel }),
     onPointerDownOutside: closeOnBackdrop ? undefined : (e: Event) => e.preventDefault(),
+    // Radix takes Escape first (capture, on the document); a Popover open inside the dialog closes before the dialog does.
+    onEscapeKeyDown: (e: globalThis.KeyboardEvent) => { const pop = openPopover(document.activeElement); if (pop) { e.preventDefault(); pop.hidePopover() } },
   }
 }
 /** The title and description, for Modal and Drawer */
