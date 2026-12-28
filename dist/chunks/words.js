@@ -51,7 +51,33 @@ const words = {
   remove: "Remove",
   // feedback
   notifications: "Notifications",
-  dismiss: "Dismiss"
+  dismiss: "Dismiss",
+  // navigation and data
+  pagination: "Pagination",
+  previousPage: "Previous page",
+  nextPage: "Next page",
+  page: "Page",
+  /** "1–20 of 128": {from}, {to} and {total} are filled in */
+  rangeOf: "{from}–{to} of {total}",
+  /** "Page 3 of 7" on phones */
+  pageOf: "Page {page} of {count}",
+  perPage: "{size} per page",
+  rowsPerPage: "Rows per page",
+  breadcrumb: "Breadcrumb",
+  showFullPath: "Show the full path",
+  chooseDate: "Choose a date",
+  startDate: "Start",
+  endDate: "End",
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
+  months: "Months",
+  commandPalette: "Command palette",
+  searchCommands: "Type a command or search",
+  recent: "Recent",
+  noResults: "No results",
+  toMove: "to move",
+  toChoose: "to choose",
+  toClose: "to close"
 };
 export {
   words as w

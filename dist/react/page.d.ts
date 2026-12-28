@@ -1,13 +1,13 @@
 import { type ReactNode } from 'react';
 import { type DistPart, type PillTone } from '../format';
-import { type RowAction } from './basics';
+import { type RowAction } from './dropdown';
 /** The top of every page: title, one line saying what it holds right now, actions. */
-export declare const PageHeader: ({ title, summary, breadcrumb, actions }: {
+export declare function PageHeader({ title, summary, breadcrumb, actions }: {
     title: string;
     summary?: ReactNode;
     breadcrumb?: ReactNode;
     actions?: ReactNode;
-}) => import("react").JSX.Element;
+}): import("react").JSX.Element;
 /** A row's state: a coloured dot on a soft tint. `color` for sets of stages with one colour each; `live` pulses (not with reduced motion). */
 export declare const StatusPill: ({ tone, color, children }: {
     tone?: PillTone;
@@ -146,20 +146,21 @@ export interface EntityCardProps {
 }
 /** One thing in a grid: a course, a batch, a file. The whole card opens `href`. */
 export declare function EntityCard({ title, href, variant, image, tintKey, coverLabel, status, meta, fileType, selected, onSelect, selecting, actions, state, footer }: EntityCardProps): import("react").JSX.Element;
+export type SortOrder = 'asc' | 'desc';
+export interface TableSort {
+    key: string;
+    order: SortOrder;
+}
 export interface Column<T> {
     key: string;
     title: ReactNode;
     width?: number;
     align?: 'end';
     render: (row: T) => ReactNode;
+    /** Sorts the rows here: (a, b) => a.amount - b.amount, written for ascending. `true` only marks it sortable; `onSortChange` sorts on the server. */
+    sort?: ((a: T, b: T) => number) | true;
 }
-/**
- * The one table look, with its loading, empty and error states.
- *
- *   <DataTable rows={rows} rowKey={(r) => r.id} columns={[{ key: 'name', title: 'Name', render: (r) => <PersonCell name={r.name} /> }]}
- *     loading={loading} error={error} onRetry={load} empty={<EmptyState title="No payments yet" />} />
- */
-export declare function DataTable<T>({ rows, rowKey, columns, loading, error, errorTitle, onRetry, empty, selected, onSelect, rowLabel }: {
+export interface DataTableProps<T> {
     rows?: T[];
     rowKey: (row: T) => string | number;
     columns: Column<T>[];
@@ -173,4 +174,26 @@ export declare function DataTable<T>({ rows, rowKey, columns, loading, error, er
     onSelect?: (keys: (string | number)[]) => void;
     /** Names a row's checkbox: (r) => r.name */
     rowLabel?: (row: T) => string;
-}): import("react").JSX.Element;
+    /** The sorted column. Leave it out and the table keeps its own, starting from `defaultSort`. */
+    sort?: TableSort | null;
+    defaultSort?: TableSort | null;
+    onSortChange?: (sort: TableSort | null) => void;
+    /** Turns pages on. Without `total` the table pages `rows` itself. */
+    pageSize?: number;
+    /** Server paging: `rows` is one page and this is the count of all of them */
+    total?: number;
+    /** The page, from 1. Leave it out and the table keeps its own. */
+    page?: number;
+    onPageChange?: (page: number, pageSize: number) => void;
+    /** Adds the page-size menu */
+    pageSizes?: number[];
+}
+/**
+ * The one table look, with its loading, empty and error states, sorting and pages.
+ *
+ *   <DataTable rows={rows} rowKey={(r) => r.id} columns={[{ key: 'name', title: 'Name', sort: (a, b) => a.name.localeCompare(b.name), render: (r) => <PersonCell name={r.name} /> }]}
+ *     pageSize={20} loading={loading} error={error} onRetry={load} empty={<EmptyState title="No payments yet" />} />
+ *
+ * Server side: give `sort`, `onSortChange`, `page`, `total` and `onPageChange`, mark columns `sort: true`, and pass one page of rows.
+ */
+export declare function DataTable<T>({ rows, rowKey, columns, loading, error, errorTitle, onRetry, empty, selected, onSelect, rowLabel, sort, defaultSort, onSortChange, pageSize, total, page, onPageChange, pageSizes }: DataTableProps<T>): import("react").JSX.Element;

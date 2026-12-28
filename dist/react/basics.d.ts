@@ -120,14 +120,4 @@ export declare const MenuItems: ({ items, close }: {
     items: MenuItem[];
     close: () => void;
 }) => import("react").JSX.Element;
-export interface RowAction extends MenuItem {
-    hidden?: boolean;
-    confirm?: DangerConfirm;
-}
-/** The one ⋮ menu for a row or card. Destructive actions go last, in red; one with `confirm` asks first. */
-export declare function RowActionsMenu({ actions, label, className }: {
-    actions: RowAction[];
-    label: string;
-    className?: string;
-}): import("react").JSX.Element | null;
 export {};

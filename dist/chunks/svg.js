@@ -23,5 +23,6 @@ const svg = { alertTriangle, bold, chevronDown, ellipsisVertical, image, inbox, 
 const sized = (raw) => raw.replace('width="24" height="24"', 'width="1em" height="1em"');
 export {
   svg as a,
+  search as b,
   sized as s
 };
