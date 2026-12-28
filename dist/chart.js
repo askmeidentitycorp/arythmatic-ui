@@ -2,7 +2,7 @@ import { defineComponent, ref, onMounted, watch, onBeforeUnmount, openBlock, cre
 import { m as mountChart, p as plain } from "./chunks/chartOption.js";
 import { b as useLabels } from "./chunks/locale.js";
 import { u as useTheme } from "./chunks/useTheme.js";
-import { f as chartColors } from "./chunks/theme.js";
+import { g as chartColors } from "./chunks/theme.js";
 const _hoisted_1 = { class: "ary-chart" };
 const _hoisted_2 = {
   key: 0,

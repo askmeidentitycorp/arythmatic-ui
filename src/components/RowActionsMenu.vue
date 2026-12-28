@@ -38,7 +38,7 @@ const items = computed(() => shown.value.flatMap((a, i) => {
 function run(key: string) {
   const a = shown.value.find((x) => x.key === key)
   if (!a || a.disabled) return
-  if (a.confirm) confirmDanger({ ...a.confirm, onConfirm: a.onClick })
+  if (a.confirm) confirmDanger({ cancelText: labels.cancel, ...a.confirm, onConfirm: a.onClick })
   else a.onClick()
 }
 </script>

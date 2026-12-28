@@ -1,3 +1,6 @@
+/** A layer opened from inside the trap (a dialog, Ant's popovers, a native popover) handles its own keys. */
+const LAYER = 'dialog[open], [role="dialog"], [role="alertdialog"], .ant-popover, .ant-dropdown, .ant-select-dropdown, .ant-picker-dropdown, .ant-modal-wrap, [popover]'
+
 /** What Tab can reach. */
 const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]'
 
@@ -10,6 +13,8 @@ export function trapFocus(box: HTMLElement, { onEscape, returnTo }: { onEscape: 
   // checkVisibility leaves out what CSS hides (the collapse button in the drawer); older browsers and jsdom lack it.
   const items = () => [...box.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => !el.closest('[inert], [hidden]') && (el.checkVisibility?.() ?? true))
   const onKey = (e: KeyboardEvent) => {
+    const at0 = document.activeElement
+    if (at0 && !box.contains(at0) && at0.closest(LAYER)) return
     if (e.key === 'Escape') { e.preventDefault(); onEscape(); return }
     if (e.key !== 'Tab') return
     const list = items()

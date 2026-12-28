@@ -7,6 +7,8 @@ export interface DangerConfirm {
   content?: string
   /** The verb, e.g. "Delete user"; never a bare "OK". */
   okText: string
+  /** The Cancel button; RowActionsMenu passes its own translated word. */
+  cancelText?: string
 }
 
 /**
@@ -17,7 +19,7 @@ export function confirmDanger({ onConfirm, ...options }: DangerConfirm & { onCon
   Modal.confirm({
     ...options,
     okButtonProps: { danger: true },
-    cancelText: labels.cancel,
+    cancelText: options.cancelText ?? labels.cancel,
     autoFocusButton: 'cancel',
     centered: true,
     async onOk() {

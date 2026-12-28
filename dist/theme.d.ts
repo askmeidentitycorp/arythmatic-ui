@@ -214,7 +214,7 @@ export declare function antTheme<A>(style: ThemeStyleName, dark: boolean, ant: {
     };
 };
 /** The variables setAccent() sets, for light and for dark. */
-export type AccentTokens = Record<'light' | 'dark', Record<'--primary' | '--primary-2' | '--primary-3' | '--primary-soft' | '--primary-ink' | '--primary-line' | '--primary-glow' | '--on-primary' | '--focus-ring', string>>;
+export type AccentTokens = Record<'light' | 'dark', Record<'--primary' | '--primary-2' | '--primary-3' | '--primary-soft' | '--primary-ink' | '--primary-line' | '--primary-glow' | '--on-primary' | '--focus-ring' | '--assist-bg', string>>;
 /**
  * A tenant's accent in place of Arythmatic amber, worked out so text stays readable:
  *   --on-primary   dark or white, whichever reads better on it (4.5:1 or more; if neither does, the accent is
@@ -227,4 +227,9 @@ export type AccentTokens = Record<'light' | 'dark', Record<'--primary' | '--prim
  * Pure: setAccent() puts the result on the page.
  */
 export declare function accentTokens(color: string): AccentTokens;
+/**
+ * The page's writing direction from a provider: sets dir on <html>, and when it goes back to undefined, removes the dir
+ * this set (one the app set itself stays).
+ */
+export declare function applyDirection(direction: 'ltr' | 'rtl' | undefined, doc?: Document): void;
 export declare function setAccent(color: string | null, doc?: Document): AccentTokens | null;
