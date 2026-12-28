@@ -155,8 +155,8 @@ function accentTokens(color) {
   const darkSoftOver = accentGrounds.dark.map((g) => mix(g, primary, 0.14));
   const darkInk = towards(primary, white, readable([...accentGrounds.dark, ...darkSoftOver]));
   return {
-    light: { ...base, "--primary-soft": lightSoft, "--primary-line": mix(primary, white, 0.5), "--primary-ink": lightInk, "--focus-ring": lightInk },
-    dark: { ...base, "--primary-soft": alpha(primary, 0.14), "--primary-line": alpha(primary, 0.38), "--primary-ink": darkInk, "--focus-ring": darkInk }
+    light: { ...base, "--primary-soft": lightSoft, "--primary-line": mix(primary, white, 0.5), "--primary-ink": lightInk, "--focus-ring": lightInk, "--assist-bg": mix(primary, white, 0.9) },
+    dark: { ...base, "--primary-soft": alpha(primary, 0.14), "--primary-line": alpha(primary, 0.38), "--primary-ink": darkInk, "--focus-ring": darkInk, "--assist-bg": mix(accentGrounds.dark[0], primary, 0.1) }
   };
 }
 function tryAccent(color) {
@@ -165,6 +165,16 @@ function tryAccent(color) {
   } catch (e) {
     console.warn(`${e.message}; keeping the default accent`);
     return null;
+  }
+}
+let ownDir = false;
+function applyDirection(direction, doc = document) {
+  if (direction) {
+    doc.documentElement.dir = direction;
+    ownDir = true;
+  } else if (ownDir) {
+    doc.documentElement.removeAttribute("dir");
+    ownDir = false;
   }
 }
 function setAccent(color, doc = document) {
@@ -177,6 +187,7 @@ function setAccent(color, doc = document) {
   el.id = id;
   el.textContent = `:root:root:root:root { ${decl(t.light)} }
 :root:root:root:root[data-mode="dark"] { ${decl(t.dark)} }
+:root:root:root:root:not([data-style="clay"], [data-style="glass"], [data-mode="dark"]) { --active-shadow: 0 2px 8px ${alpha(t.light["--primary"], 0.18)}; }
 `;
   doc.head.append(el);
   return t;
@@ -187,10 +198,11 @@ export {
   accentTokens as a,
   antTheme as b,
   antTokens as c,
-  applyTheme as d,
-  setAccent as e,
-  chartColors as f,
-  chartInk as g,
+  applyDirection as d,
+  applyTheme as e,
+  setAccent as f,
+  chartColors as g,
+  chartInk as h,
   peopleColors as p,
   readTheme as r,
   saveTheme as s,

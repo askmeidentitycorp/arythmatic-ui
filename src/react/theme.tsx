@@ -1,6 +1,6 @@
 import { createContext, use, useEffect, useLayoutEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react'
 import { syncGlass } from '../glass'
-import { applyTheme, MODES, readTheme, saveTheme, setAccent, STYLES, toStyle, type ThemeAttrs, type ThemeChoice, type ThemeMode, type ThemeStyleName } from '../theme'
+import { applyDirection, applyTheme, MODES, readTheme, saveTheme, setAccent, STYLES, toStyle, type ThemeAttrs, type ThemeChoice, type ThemeMode, type ThemeStyleName } from '../theme'
 import { words, type Direction, type Labels } from '../words'
 
 /** Words the components say on their own, in English. Give ThemeProvider `messages` to change them; `Object.assign(labels, {…})` before the first render still works. */
@@ -72,7 +72,7 @@ export function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, 
     applyTheme(style, dark, { darkClass, lightClass, themeAttr, styleAttr, normalName })
     syncGlass(style === 'glass') // the lit rim and, in Chromium, the bending (glass.ts)
   }, [ready, style, dark, darkClass, lightClass, themeAttr, styleAttr, normalName])
-  useBrowserLayoutEffect(() => { if (direction) document.documentElement.dir = direction }, [direction])
+  useBrowserLayoutEffect(() => applyDirection(direction), [direction])
   // Only when given: an app may call setAccent() itself.
   useBrowserLayoutEffect(() => { if (accent !== undefined) setAccent(accent) }, [accent])
   const theme = useMemo<Theme>(() => ({
