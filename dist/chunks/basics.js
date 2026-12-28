@@ -5,6 +5,13 @@ import { l as logo } from "./logo.js";
 import { s as sized, a as svg } from "./svg.js";
 import { a as useLabels } from "./theme2.js";
 import * as Radix from "@radix-ui/react-tooltip";
+const focusVisible = (el) => {
+  try {
+    return el.matches(":focus-visible");
+  } catch {
+    return true;
+  }
+};
 function Tooltip({ content, children, side = "top", delay = 400 }) {
   const [open, setOpen] = useState(false);
   const press = useRef(void 0);
@@ -24,7 +31,12 @@ function Tooltip({ content, children, side = "top", delay = 400 }) {
       }, 500);
     },
     onPointerUp: () => clearTimeout(press.current),
-    onPointerCancel: () => clearTimeout(press.current)
+    onPointerCancel: () => clearTimeout(press.current),
+    // Focus a script put back (after a menu pick or a dialog closing) isn't someone tabbing there: no tooltip.
+    // preventDefault makes Radix skip its own focus handler.
+    onFocus: (e) => {
+      if (!focusVisible(e.currentTarget)) e.preventDefault();
+    }
   };
   if (content === null || content === void 0 || content === "") return /* @__PURE__ */ jsx(Fragment, { children });
   return /* @__PURE__ */ jsx(Radix.Provider, { delayDuration: delay, skipDelayDuration: 300, children: /* @__PURE__ */ jsxs(Radix.Root, { open, onOpenChange: setOpen, children: [
