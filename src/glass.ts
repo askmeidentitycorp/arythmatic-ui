@@ -124,6 +124,7 @@ class Glass {
   private resize = new ResizeObserver((entries) => entries.forEach((e) => this.update(e.target as HTMLElement)))
   private mutate = new MutationObserver(() => this.schedule())
   private pending = 0
+  private nextId = 0
   private bend = canBend()
 
   constructor(private o: GlassOptions) {
@@ -163,11 +164,10 @@ class Glass {
     }
     if (!maps.specular) return
     el.style.setProperty('--ary-glass-spec', `url(${maps.specular})`)
-    el.classList.add('ary-glass-on')
-    if (this.bend) {
-      el.style.backdropFilter = `url(#${this.filter(key, w, h, maps)})`
-      el.classList.add('ary-glass-bend')
-    }
+    // An attribute, not a class: Vue and React own `class` and rewrite it on hover, tooltips and route changes,
+    // which would drop a class we added.
+    if (this.bend) el.style.backdropFilter = `url(#${this.filter(key, w, h, maps)})`
+    el.dataset.aryGlass = this.bend ? 'bend' : 'on'
   }
 
   /**
@@ -179,7 +179,8 @@ class Glass {
   private filter(key: string, w: number, h: number, maps: Maps) {
     let id = this.filters.get(key)
     if (id) return id
-    id = `ary-glass-${this.filters.size + 1}`
+    // A running count: after a MAX_SIZES reset, an id never points at another size's map.
+    id = `ary-glass-${++this.nextId}`
     this.defs!.insertAdjacentHTML('beforeend', `
       <filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
         <feGaussianBlur in="SourceGraphic" stdDeviation="${this.o.frost / 4}" edgeMode="duplicate" result="frost"/>
@@ -194,7 +195,7 @@ class Glass {
   private release(el: HTMLElement) {
     this.els.delete(el)
     this.resize.unobserve(el)
-    el.classList.remove('ary-glass-on', 'ary-glass-bend')
+    delete el.dataset.aryGlass
     el.style.removeProperty('--ary-glass-spec')
     el.style.removeProperty('backdrop-filter')
   }

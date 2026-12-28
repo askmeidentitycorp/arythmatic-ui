@@ -1,15 +1,15 @@
 const antLooks = {
   normal: {
-    light: { primary: "#ffaa00", link: "#8a5a00", layout: "#ffffff", container: "#ffffff", elevated: "#ffffff", border: "#948e86", border2: "#eeebe4", text: "#29221c", text2: "#5c5346", placeholder: "#757067", error: "#c93136", rowHover: "#fbfaf6", track: "#f2f0eb", radius: 10, radiusLG: 16 },
-    dark: { primary: "#ffaa00", link: "#ffc860", layout: "#171513", container: "#211d19", elevated: "#2a241f", border: "#767067", border2: "#2f2923", text: "#ebe5da", text2: "#c2b9aa", placeholder: "#a39a8b", error: "#ff6b70", rowHover: "#27221d", track: "#322b24", radius: 10, radiusLG: 16 }
+    light: { primary: "#ffaa00", link: "#8a5a00", layout: "#ffffff", container: "#ffffff", elevated: "#ffffff", border: "#e4e0d6", input: "#948e86", border2: "#eeebe4", text: "#29221c", text2: "#5c5346", placeholder: "#757067", error: "#c93136", rowHover: "#fbfaf6", track: "#f2f0eb", radius: 10, radiusLG: 16 },
+    dark: { primary: "#ffaa00", link: "#ffc860", layout: "#171513", container: "#211d19", elevated: "#2a241f", border: "#3a332b", input: "#767067", border2: "#2f2923", text: "#ebe5da", text2: "#c2b9aa", placeholder: "#a39a8b", error: "#ff6b70", rowHover: "#27221d", track: "#322b24", radius: 10, radiusLG: 16 }
   },
   clay: {
-    light: { primary: "#ffaa00", link: "#8a5a00", layout: "#f0efeb", container: "#f7f6f2", elevated: "#fbfaf7", border: "#8d8881", border2: "#e8e6e0", text: "#29221c", text2: "#5c5346", placeholder: "#757067", error: "#c93136", rowHover: "#f3f1ec", track: "#e8e6e0", radius: 14, radiusLG: 24 },
-    dark: { primary: "#ffaa00", link: "#ffc860", layout: "#1c1916", container: "#26211c", elevated: "#2f2923", border: "#7a746b", border2: "#322b24", text: "#ebe5da", text2: "#c2b9aa", placeholder: "#a39a8b", error: "#ff6b70", rowHover: "#2b2520", track: "#1f1b17", radius: 14, radiusLG: 24 }
+    light: { primary: "#ffaa00", link: "#8a5a00", layout: "#f0efeb", container: "#f7f6f2", elevated: "#fbfaf7", border: "#dedbd3", input: "#8d8881", border2: "#e8e6e0", text: "#29221c", text2: "#5c5346", placeholder: "#757067", error: "#c93136", rowHover: "#f3f1ec", track: "#e8e6e0", radius: 14, radiusLG: 24 },
+    dark: { primary: "#ffaa00", link: "#ffc860", layout: "#1c1916", container: "#26211c", elevated: "#2f2923", border: "#3b342c", input: "#7a746b", border2: "#322b24", text: "#ebe5da", text2: "#c2b9aa", placeholder: "#a39a8b", error: "#ff6b70", rowHover: "#2b2520", track: "#1f1b17", radius: 14, radiusLG: 24 }
   },
   glass: {
-    light: { primary: "#ffaa00", link: "#8a5a00", layout: "#f3f2ee", container: "rgba(255, 255, 255, .62)", elevated: "#ffffff", border: "#8d8984", border2: "rgba(41, 34, 28, .08)", text: "#29221c", text2: "#544b3f", placeholder: "#757067", error: "#c93136", rowHover: "rgba(255, 255, 255, .55)", track: "rgba(41, 34, 28, .07)", radius: 12, radiusLG: 20 },
-    dark: { primary: "#ffaa00", link: "#ffc860", layout: "#120f0c", container: "rgba(41, 34, 28, .5)", elevated: "#221d18", border: "#6c6963", border2: "rgba(255, 255, 255, .07)", text: "#ece6db", text2: "#c8bfb0", placeholder: "#a39a8b", error: "#ff6b70", rowHover: "rgba(255, 255, 255, .05)", track: "rgba(255, 255, 255, .08)", radius: 12, radiusLG: 20 }
+    light: { primary: "#ffaa00", link: "#8a5a00", layout: "#f3f2ee", container: "rgba(255, 255, 255, .62)", elevated: "#ffffff", border: "rgba(41, 34, 28, .13)", input: "#8d8984", border2: "rgba(41, 34, 28, .08)", text: "#29221c", text2: "#544b3f", placeholder: "#757067", error: "#c93136", rowHover: "rgba(255, 255, 255, .55)", track: "rgba(41, 34, 28, .07)", radius: 12, radiusLG: 20 },
+    dark: { primary: "#ffaa00", link: "#ffc860", layout: "#120f0c", container: "rgba(41, 34, 28, .5)", elevated: "#221d18", border: "rgba(255, 255, 255, .12)", input: "#6c6963", border2: "rgba(255, 255, 255, .07)", text: "#ece6db", text2: "#c8bfb0", placeholder: "#a39a8b", error: "#ff6b70", rowHover: "rgba(255, 255, 255, .05)", track: "rgba(255, 255, 255, .08)", radius: 12, radiusLG: 20 }
   }
 };
 const antShared = { font: "'Stack Sans Text', system-ui, -apple-system, 'Segoe UI', sans-serif", warning: "#e8a33d", success: "#1c8559", controlHeight: 36, fontSize: 14, cardPadding: 20 };
@@ -102,7 +102,7 @@ function antTokens(style, dark) {
   return antLooks[toStyle(style) ?? "normal"][dark ? "dark" : "light"];
 }
 function antTheme(style, dark, ant, accent) {
-  const a = accent ? accentTokens(accent)[dark ? "dark" : "light"] : null;
+  const a = accent ? tryAccent(accent)?.[dark ? "dark" : "light"] ?? null : null;
   const t = { ...antTokens(style, dark), ...a && { primary: a["--primary"], link: a["--primary-ink"] } };
   return {
     algorithm: dark ? ant.darkAlgorithm : ant.defaultAlgorithm,
@@ -135,10 +135,13 @@ function antTheme(style, dark, ant, accent) {
       Button: { borderRadius: 999, borderRadiusSM: 999, borderRadiusLG: 999, primaryShadow: "none", defaultShadow: "none" },
       // dark text on amber: base.css
       Segmented: { itemSelectedBg: t.elevated, trackBg: t.track },
-      Tabs: { itemSelectedColor: t.text, inkBarColor: t.primary, itemHoverColor: t.text, itemActiveColor: t.text }
+      Tabs: { itemSelectedColor: t.text, inkBarColor: t.primary, itemHoverColor: t.text, itemActiveColor: t.text },
+      // Fields get the 3:1 border (--line-input); buttons, tags, lists and dividers keep the global --line-strong.
+      ...Object.fromEntries(FIELDS.map((name) => [name, { colorBorder: t.input }]))
     }
   };
 }
+const FIELDS = ["Input", "InputNumber", "Select", "Cascader", "TreeSelect", "AutoComplete", "DatePicker", "Checkbox", "Radio", "Mentions"];
 function accentTokens(color) {
   const [ink, white] = [accentText.dark, accentText.light];
   let primary = mix(color, color, 0);
@@ -156,11 +159,19 @@ function accentTokens(color) {
     dark: { ...base, "--primary-soft": alpha(primary, 0.14), "--primary-line": alpha(primary, 0.38), "--primary-ink": darkInk, "--focus-ring": darkInk }
   };
 }
+function tryAccent(color) {
+  try {
+    return accentTokens(color);
+  } catch (e) {
+    console.warn(`${e.message}; keeping the default accent`);
+    return null;
+  }
+}
 function setAccent(color, doc = document) {
   const id = "ary-accent";
   doc.getElementById(id)?.remove();
-  if (!color) return null;
-  const t = accentTokens(color);
+  const t = color ? tryAccent(color) : null;
+  if (!t) return null;
   const decl = (v) => Object.entries(v).map(([k, x]) => `${k}: ${x};`).join(" ");
   const el = doc.createElement("style");
   el.id = id;

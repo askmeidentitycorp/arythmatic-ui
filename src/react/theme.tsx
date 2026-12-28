@@ -84,8 +84,11 @@ export function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, 
     },
   }), [choice, style, dark, storageKey])
   const page = <ThemeContext value={theme}><LinkContext value={link}><DirectionContext value={direction}>{children}</DirectionContext></LinkContext></ThemeContext>
-  return messages ? <MessagesProvider messages={messages}>{page}</MessagesProvider> : page
+  // Always the same root, so translations that arrive after the first render don't remount the app.
+  return <MessagesProvider messages={messages ?? NO_MESSAGES}>{page}</MessagesProvider>
 }
+
+const NO_MESSAGES = {}
 
 /** Style cards and a Light / Dark / System switch. AppShell has it in the sidebar; also fits a settings page. */
 export function AppearancePicker() {

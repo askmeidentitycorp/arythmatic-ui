@@ -61,8 +61,9 @@ function ThemeProvider({ storageKey, defaults = DEFAULTS, fixed = false, link = 
     }
   }), [choice, style, dark, storageKey]);
   const page = /* @__PURE__ */ jsx(ThemeContext, { value: theme, children: /* @__PURE__ */ jsx(LinkContext, { value: link, children: /* @__PURE__ */ jsx(DirectionContext, { value: direction, children }) }) });
-  return messages ? /* @__PURE__ */ jsx(MessagesProvider, { messages, children: page }) : page;
+  return /* @__PURE__ */ jsx(MessagesProvider, { messages: messages ?? NO_MESSAGES, children: page });
 }
+const NO_MESSAGES = {};
 function AppearancePicker() {
   const theme = useTheme();
   const labels2 = useLabels();
