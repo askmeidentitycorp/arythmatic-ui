@@ -1,9 +1,40 @@
 "use client";
-import { jsx, jsxs, Fragment } from "react/jsx-runtime";
-import { useState, useRef, useId, useEffect } from "react";
+import { jsx, Fragment, jsxs } from "react/jsx-runtime";
+import { useState, useRef, useEffect, useId } from "react";
 import { l as logo } from "./logo.js";
 import { s as sized, a as svg } from "./svg.js";
 import { a as useLabels } from "./theme2.js";
+import * as Radix from "@radix-ui/react-tooltip";
+function Tooltip({ content, children, side = "top", delay = 400 }) {
+  const [open, setOpen] = useState(false);
+  const press = useRef(void 0);
+  const hide = useRef(void 0);
+  useEffect(() => () => {
+    clearTimeout(press.current);
+    clearTimeout(hide.current);
+  }, []);
+  const touch = {
+    onPointerDown: (e) => {
+      if (e.pointerType !== "touch") return;
+      clearTimeout(press.current);
+      press.current = setTimeout(() => {
+        setOpen(true);
+        clearTimeout(hide.current);
+        hide.current = setTimeout(() => setOpen(false), 1500);
+      }, 500);
+    },
+    onPointerUp: () => clearTimeout(press.current),
+    onPointerCancel: () => clearTimeout(press.current)
+  };
+  if (content === null || content === void 0 || content === "") return /* @__PURE__ */ jsx(Fragment, { children });
+  return /* @__PURE__ */ jsx(Radix.Provider, { delayDuration: delay, skipDelayDuration: 300, children: /* @__PURE__ */ jsxs(Radix.Root, { open, onOpenChange: setOpen, children: [
+    /* @__PURE__ */ jsx(Radix.Trigger, { asChild: true, ...touch, children }),
+    /* @__PURE__ */ jsx(Radix.Portal, { children: /* @__PURE__ */ jsxs(Radix.Content, { className: "ary-tooltip", side, sideOffset: 6, collisionPadding: 8, children: [
+      content,
+      /* @__PURE__ */ jsx(Radix.Arrow, { className: "ary-tooltip__arrow", width: 10, height: 5 })
+    ] }) })
+  ] }) });
+}
 const cx = (...names) => names.filter(Boolean).join(" ");
 const Icon = ({ svg: raw, className }) => /* @__PURE__ */ jsx("span", { className: cx("ary-icon", className), "aria-hidden": true, dangerouslySetInnerHTML: { __html: sized(raw) } });
 const Own = ({ name, className }) => /* @__PURE__ */ jsx(Icon, { svg: svg[name], className });
@@ -14,7 +45,10 @@ function Button({ variant = "default", danger, size, loading, icon, className, d
     children
   ] });
 }
-const IconButton = ({ label, icon, className, ...rest }) => /* @__PURE__ */ jsx(Button, { variant: "text", className: cx("icon", className), icon, "aria-label": label, title: label, ...rest });
+const IconButton = ({ label, icon, className, tooltip, noTooltip, ...rest }) => {
+  const button = /* @__PURE__ */ jsx(Button, { variant: "text", className: cx("icon", className), icon, "aria-label": label, ...rest });
+  return noTooltip ? button : /* @__PURE__ */ jsx(Tooltip, { content: tooltip ?? label, children: button });
+};
 function useField({ hint, error }) {
   const id = useId();
   return { id, note: error || hint ? `${id}-note` : void 0 };
@@ -184,5 +218,6 @@ export {
   IconButton as a,
   Modal as b,
   cx as c,
-  TextField as d
+  TextField as d,
+  Tooltip as e
 };

@@ -23,10 +23,15 @@ export interface ButtonProps extends ComponentProps<'button'> {
     icon?: ReactNode;
 }
 export declare function Button({ variant, danger, size, loading, icon, className, disabled, children, type, ...rest }: ButtonProps): import("react").JSX.Element;
-/** An icon-only button that can't ship without a name. */
-export declare const IconButton: ({ label, icon, className, ...rest }: Omit<ButtonProps, "children" | "icon"> & {
+/**
+ * An icon-only button that can't ship without a name. The name shows as a tooltip on hover, keyboard focus and long press;
+ * `tooltip` says something else there, `noTooltip` leaves it out (a toolbar that labels its buttons another way).
+ */
+export declare const IconButton: ({ label, icon, className, tooltip, noTooltip, ...rest }: Omit<ButtonProps, "children" | "icon"> & {
     label: string;
     icon: ReactNode;
+    tooltip?: string;
+    noTooltip?: boolean;
 }) => import("react").JSX.Element;
 interface FieldOwn {
     label: string;

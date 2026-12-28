@@ -260,13 +260,13 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
   setup(__props) {
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("span", {
-        class: "ary-pill",
+        class: normalizeClass(["ary-pill", { live: __props.tone === "live" }]),
         style: normalizeStyle({ backgroundColor: __props.color ?? unref(toneColor)[__props.tone] })
       }, [
         createElementVNode("span", _hoisted_1$2, [
           renderSlot(_ctx.$slots, "default")
         ])
-      ], 4);
+      ], 6);
     };
   }
 });

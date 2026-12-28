@@ -3,6 +3,9 @@
  *
  *   <StatusPill tone="success">Published</StatusPill>
  *   <StatusPill color="#7048e8">Qualified</StatusPill>   a fixed colour, for sets of stages with one colour each
+ *   <StatusPill tone="live">Live</StatusPill>             a meeting under way: a red dot that pulses, and holds still for reduced motion
+ *
+ * Meetings' status map: scheduled → `scheduled`, waiting → `soon`, in_progress and live → `live`, ended → `neutral`, cancelled → `danger`.
  */
 import { type PillTone } from '../format';
 type __VLS_Props = {

@@ -3,12 +3,52 @@ import { M, S, a, b, c, d, r, s, e, t } from "../chunks/theme.js";
 import { G, a as a2, s as s2 } from "../chunks/glass.js";
 import { d as distParts, b as tint, i as initials, m as money, a as personColor, f as toDate, r as relativeTime, e as exactDateTime, g as toneColor, c as compactCount, p as percent, j as trapFocus } from "../chunks/focusTrap.js";
 import { h, t as t2 } from "../chunks/focusTrap.js";
-import { a as useLabels, b as useLink, c as useDirection, A as AppearancePicker } from "../chunks/theme2.js";
-import { M as M2, T, l, u } from "../chunks/theme2.js";
-import { B as Button, O as Own, c as cx, R as RowActionsMenu, P as Popover, M as MenuItems, A as ArythmaticLogo } from "../chunks/basics.js";
-import { C, I, a as a3, b as b2, S as S2, T as T2, d as d2 } from "../chunks/basics.js";
-import { jsxs, jsx, Fragment } from "react/jsx-runtime";
-import { useState, useRef, useEffect } from "react";
+import { l as labels, a as useLabels, b as useLink, c as useDirection, A as AppearancePicker } from "../chunks/theme2.js";
+import { M as M2, T, u } from "../chunks/theme2.js";
+import { c as cx, B as Button, O as Own, R as RowActionsMenu, P as Popover, M as MenuItems, A as ArythmaticLogo, I as Icon } from "../chunks/basics.js";
+import { C, a as a3, b as b2, S as S2, T as T2, d as d2, e as e2 } from "../chunks/basics.js";
+import { jsx, jsxs, Fragment } from "react/jsx-runtime";
+import { useState, useRef, useEffect, useSyncExternalStore } from "react";
+import { s as subscribeToasts, g as getToastState, a as getServerToastState, t as toastKeydown, r as resumeToasts, T as TOAST_LIMIT, b as toneSvg, c as closeSvg, d as toast, p as pauseToasts } from "../chunks/feedbackSvg.js";
+const Spinner = ({ size = "md", label, className }) => /* @__PURE__ */ jsxs("span", { className: cx("ary-spin", size, className), role: "status", children: [
+  /* @__PURE__ */ jsx("span", { className: "ary-spin__ring", "aria-hidden": true }),
+  /* @__PURE__ */ jsx("span", { className: "ary-sr", children: label ?? labels.loading })
+] });
+const Busy = ({ label, className, style, children }) => /* @__PURE__ */ jsxs("div", { className, style, "aria-busy": true, children: [
+  /* @__PURE__ */ jsx("span", { className: "ary-sr", children: label ?? labels.loading }),
+  children
+] });
+const range = (n) => Array.from({ length: n }, (_, i) => i + 1);
+const SkeletonText = ({ lines = 3, label }) => /* @__PURE__ */ jsx(Busy, { label, className: "ary-skel-text", children: range(lines).map((i) => /* @__PURE__ */ jsx("i", { className: "ary-skel", style: i === lines && lines > 1 ? { width: "60%" } : void 0, "aria-hidden": true }, i)) });
+const WIDTHS = ["70%", "45%", "55%", "35%", "60%"];
+const SkeletonTable = ({ rows = 6, columns = 4, label }) => /* @__PURE__ */ jsxs(Busy, { label, className: "ary-surface ary-table ary-skel-table", children: [
+  /* @__PURE__ */ jsx("div", { className: "ary-skel-table__row head", "aria-hidden": true, children: range(columns).map((c2) => /* @__PURE__ */ jsx("span", { className: "ary-skel-table__cell", children: /* @__PURE__ */ jsx("i", { className: "ary-skel", style: { width: "40%" } }) }, c2)) }),
+  range(rows).map((r2) => /* @__PURE__ */ jsx("div", { className: "ary-skel-table__row", "aria-hidden": true, children: range(columns).map((c2) => /* @__PURE__ */ jsxs("span", { className: "ary-skel-table__cell", children: [
+    c2 === 1 && /* @__PURE__ */ jsx("i", { className: "ary-skel round" }),
+    /* @__PURE__ */ jsx("i", { className: "ary-skel", style: { width: WIDTHS[(r2 + c2) % WIDTHS.length] } })
+  ] }, c2)) }, r2))
+] });
+const SkeletonCards = ({ count = 6, min = 280, variant = "cover", label }) => /* @__PURE__ */ jsx(Busy, { label, className: "ary-cards", style: { "--ary-card-min": `${min}px` }, children: range(count).map((i) => /* @__PURE__ */ jsxs("div", { className: cx("ary-surface ary-card ary-skel-card", variant), "aria-hidden": true, children: [
+  variant === "cover" && /* @__PURE__ */ jsx("div", { className: "ary-card__cover ary-skel block" }),
+  /* @__PURE__ */ jsxs("div", { className: "ary-card__body", children: [
+    /* @__PURE__ */ jsx("i", { className: "ary-skel title", style: { width: "75%" } }),
+    /* @__PURE__ */ jsx("i", { className: "ary-skel", style: { width: "45%" } }),
+    /* @__PURE__ */ jsxs("div", { className: "ary-card__foot", children: [
+      /* @__PURE__ */ jsxs("span", { className: "ary-skel-row", children: [
+        /* @__PURE__ */ jsx("i", { className: "ary-skel round" }),
+        /* @__PURE__ */ jsx("i", { className: "ary-skel", style: { width: "6em" } })
+      ] }),
+      /* @__PURE__ */ jsx("i", { className: "ary-skel", style: { width: "4em" } })
+    ] })
+  ] })
+] }, i)) });
+const SkeletonList = ({ rows = 5, avatar = true, label }) => /* @__PURE__ */ jsx(Busy, { label, className: "ary-skel-list", children: range(rows).map((i) => /* @__PURE__ */ jsxs("div", { className: "ary-skel-list__row", "aria-hidden": true, children: [
+  avatar && /* @__PURE__ */ jsx("i", { className: "ary-skel round lg" }),
+  /* @__PURE__ */ jsxs("span", { className: "ary-skel-list__text", children: [
+    /* @__PURE__ */ jsx("i", { className: "ary-skel", style: { width: i % 2 ? "55%" : "40%" } }),
+    /* @__PURE__ */ jsx("i", { className: "ary-skel", style: { width: i % 2 ? "30%" : "45%" } })
+  ] })
+] }, i)) });
 const PageHeader = ({ title, summary, breadcrumb, actions }) => /* @__PURE__ */ jsxs("header", { className: "ary-header", children: [
   /* @__PURE__ */ jsxs("div", { className: "ary-header__text", children: [
     breadcrumb && /* @__PURE__ */ jsx("nav", { className: "ary-header__line", "aria-label": "Breadcrumb", children: breadcrumb }),
@@ -17,7 +57,7 @@ const PageHeader = ({ title, summary, breadcrumb, actions }) => /* @__PURE__ */ 
   ] }),
   actions && /* @__PURE__ */ jsx("div", { className: "ary-header__actions", children: actions })
 ] });
-const StatusPill = ({ tone = "neutral", color, children }) => /* @__PURE__ */ jsx("span", { className: "ary-pill", style: { backgroundColor: color ?? toneColor[tone] }, children: /* @__PURE__ */ jsx("span", { className: "ary-pill__text", children }) });
+const StatusPill = ({ tone = "neutral", color, children }) => /* @__PURE__ */ jsx("span", { className: cx("ary-pill", tone === "live" && "live"), style: { backgroundColor: color ?? toneColor[tone] }, children: /* @__PURE__ */ jsx("span", { className: "ary-pill__text", children }) });
 const StatCards = ({ stats, loading }) => /* @__PURE__ */ jsx("div", { className: "ary-stats", "aria-busy": loading, children: stats.map((s3) => /* @__PURE__ */ jsxs("div", { className: "ary-surface ary-stats__stat", children: [
   /* @__PURE__ */ jsxs("div", { className: "ary-stats__top", children: [
     /* @__PURE__ */ jsx("span", { className: "ary-stats__label", children: s3.label }),
@@ -28,14 +68,14 @@ const StatCards = ({ stats, loading }) => /* @__PURE__ */ jsx("div", { className
 ] }, s3.label)) });
 function StatusTabs({ tabs, value, onChange, label }) {
   const at = tabs.findIndex((t3) => t3.value === value);
-  function onKeyDown(e2) {
+  function onKeyDown(e3) {
     const last = tabs.length - 1;
-    const forward = getComputedStyle(e2.currentTarget).direction === "rtl" ? "ArrowLeft" : "ArrowRight";
-    const next = e2.key === "Home" ? 0 : e2.key === "End" ? last : e2.key === "ArrowLeft" || e2.key === "ArrowRight" ? e2.key === forward ? at >= last ? 0 : at + 1 : at <= 0 ? last : at - 1 : -1;
+    const forward = getComputedStyle(e3.currentTarget).direction === "rtl" ? "ArrowLeft" : "ArrowRight";
+    const next = e3.key === "Home" ? 0 : e3.key === "End" ? last : e3.key === "ArrowLeft" || e3.key === "ArrowRight" ? e3.key === forward ? at >= last ? 0 : at + 1 : at <= 0 ? last : at - 1 : -1;
     if (!tabs[next]) return;
-    e2.preventDefault();
+    e3.preventDefault();
     onChange(tabs[next].value);
-    e2.currentTarget.querySelectorAll("[role=tab]")[next]?.focus();
+    e3.currentTarget.querySelectorAll("[role=tab]")[next]?.focus();
   }
   return /* @__PURE__ */ jsx("div", { className: "ary-tabs", role: "tablist", "aria-label": label, onKeyDown, children: tabs.map((t3, i) => /* @__PURE__ */ jsxs("button", { type: "button", role: "tab", className: "ary-tabs__tab", "aria-selected": i === at, tabIndex: i === Math.max(0, at) ? 0 : -1, onClick: () => onChange(t3.value), children: [
     t3.label,
@@ -43,8 +83,8 @@ function StatusTabs({ tabs, value, onChange, label }) {
   ] }, String(t3.value))) });
 }
 function FilterBar({ search = "", onSearch, searchLabel, activeFilters = 0, onClear, end, children }) {
-  const labels = useLabels();
-  searchLabel ??= labels.search;
+  const labels2 = useLabels();
+  searchLabel ??= labels2.search;
   const [text, setText] = useState(search);
   const timer = useRef(void 0);
   const send = useRef(onSearch);
@@ -66,13 +106,13 @@ function FilterBar({ search = "", onSearch, searchLabel, activeFilters = 0, onCl
   return /* @__PURE__ */ jsxs("div", { className: "ary-surface ary-filters", children: [
     onSearch && /* @__PURE__ */ jsxs("label", { className: "ary-filters__search ary-search", children: [
       /* @__PURE__ */ jsx(Own, { name: "search", className: "ary-muted" }),
-      /* @__PURE__ */ jsx("input", { type: "search", value: text, placeholder: searchLabel, "aria-label": searchLabel, onChange: (e2) => type(e2.target.value), onKeyDown: (e2) => {
-        if (e2.key === "Enter") type(text, 0);
+      /* @__PURE__ */ jsx("input", { type: "search", value: text, placeholder: searchLabel, "aria-label": searchLabel, onChange: (e3) => type(e3.target.value), onKeyDown: (e3) => {
+        if (e3.key === "Enter") type(text, 0);
       } })
     ] }),
     children,
     activeFilters > 0 && /* @__PURE__ */ jsxs(Button, { variant: "text", size: "small", onClick: onClear, children: [
-      labels.clearFilters,
+      labels2.clearFilters,
       " (",
       activeFilters,
       ")"
@@ -81,7 +121,7 @@ function FilterBar({ search = "", onSearch, searchLabel, activeFilters = 0, onCl
   ] });
 }
 function FilterChip({ label, options, value, onChange }) {
-  const labels = useLabels();
+  const labels2 = useLabels();
   const current = options.find((o) => o.value === value);
   return /* @__PURE__ */ jsxs("span", { className: cx("ary-filter", current && "on"), children: [
     /* @__PURE__ */ jsx(Popover, { menu: label, trigger: (p) => /* @__PURE__ */ jsxs("button", { type: "button", className: "ary-filter__btn ary-filter__pick", ...p, children: [
@@ -91,19 +131,19 @@ function FilterChip({ label, options, value, onChange }) {
         /* @__PURE__ */ jsx("strong", { children: current.label })
       ] }) : /* @__PURE__ */ jsx(Own, { name: "chevronDown" })
     ] }), children: (close) => /* @__PURE__ */ jsx(MenuItems, { close, items: options.map((o) => ({ key: o.value, label: o.label, onClick: () => onChange(o.value) })) }) }),
-    current && /* @__PURE__ */ jsx("button", { type: "button", className: "ary-filter__btn ary-filter__clear", "aria-label": `${labels.clear}: ${label}`, onClick: () => onChange(null), children: /* @__PURE__ */ jsx(Own, { name: "x" }) })
+    current && /* @__PURE__ */ jsx("button", { type: "button", className: "ary-filter__btn ary-filter__clear", "aria-label": `${labels2.clear}: ${label}`, onClick: () => onChange(null), children: /* @__PURE__ */ jsx(Own, { name: "x" }) })
   ] });
 }
 function BulkActionBar({ count, onClear, children }) {
-  const labels = useLabels();
-  return count > 0 && /* @__PURE__ */ jsxs("div", { className: "ary-surface ary-bulk", role: "region", "aria-label": labels.actions, children: [
+  const labels2 = useLabels();
+  return count > 0 && /* @__PURE__ */ jsxs("div", { className: "ary-surface ary-bulk", role: "region", "aria-label": labels2.actions, children: [
     /* @__PURE__ */ jsxs("span", { "aria-live": "polite", children: [
       /* @__PURE__ */ jsx("b", { className: "ary-bulk__count", children: count }),
       " ",
-      labels.selected
+      labels2.selected
     ] }),
     children,
-    /* @__PURE__ */ jsx(Button, { variant: "text", className: "ary-bulk__clear", onClick: onClear, children: labels.clearSelection })
+    /* @__PURE__ */ jsx(Button, { variant: "text", className: "ary-bulk__clear", onClick: onClear, children: labels2.clearSelection })
   ] });
 }
 const EmptyState = ({ title, description, icon, compact, children }) => /* @__PURE__ */ jsxs("div", { className: cx("ary-empty", compact && "compact"), children: [
@@ -113,14 +153,14 @@ const EmptyState = ({ title, description, icon, compact, children }) => /* @__PU
   children && /* @__PURE__ */ jsx("div", { className: "ary-empty__action", children })
 ] });
 function ErrorState({ title, message, retrying, onRetry }) {
-  const labels = useLabels();
+  const labels2 = useLabels();
   return /* @__PURE__ */ jsxs("div", { className: "ary-error", role: "alert", children: [
     /* @__PURE__ */ jsx(Own, { name: "alertTriangle", className: "ary-error__icon" }),
     /* @__PURE__ */ jsxs("div", { className: "ary-error__text", children: [
-      /* @__PURE__ */ jsx("strong", { children: title ?? labels.loadFailed }),
-      /* @__PURE__ */ jsx("span", { children: message ?? labels.loadFailedHint })
+      /* @__PURE__ */ jsx("strong", { children: title ?? labels2.loadFailed }),
+      /* @__PURE__ */ jsx("span", { children: message ?? labels2.loadFailedHint })
     ] }),
-    onRetry && /* @__PURE__ */ jsx(Button, { loading: retrying, icon: /* @__PURE__ */ jsx(Own, { name: "refreshCw" }), onClick: onRetry, children: labels.retry })
+    onRetry && /* @__PURE__ */ jsx(Button, { loading: retrying, icon: /* @__PURE__ */ jsx(Own, { name: "refreshCw" }), onClick: onRetry, children: labels2.retry })
   ] });
 }
 function PersonAvatar({ name, src, size = 28 }) {
@@ -169,7 +209,7 @@ function DistBar({ label, parts, legend }) {
 const CardGrid = ({ min = 280, children }) => /* @__PURE__ */ jsx("div", { className: "ary-cards", style: { "--ary-card-min": `${min}px` }, children });
 function EntityCard({ title, href, variant = "cover", image, tintKey, coverLabel, status, meta, fileType, selected, onSelect, selecting, actions = [], state, footer }) {
   const Link = useLink();
-  const labels = useLabels();
+  const labels2 = useLabels();
   const [broken, setBroken] = useState();
   const picture = variant === "cover" && image && broken !== image;
   const colors = tint(tintKey ?? title);
@@ -182,8 +222,8 @@ function EntityCard({ title, href, variant = "cover", image, tintKey, coverLabel
       variant === "file" && /* @__PURE__ */ jsx("span", { className: "ary-card__tile", style: colors, "aria-hidden": true, children: fileType }),
       status && /* @__PURE__ */ jsx(StatusPill, { tone: status.tone, color: status.color, children: status.label }),
       /* @__PURE__ */ jsxs("span", { className: "ary-card__tools", children: [
-        onSelect && /* @__PURE__ */ jsx("label", { className: "ary-card__check", children: /* @__PURE__ */ jsx("input", { type: "checkbox", checked: !!selected, "aria-label": `${labels.select}: ${title}`, onChange: (e2) => onSelect(e2.target.checked) }) }),
-        /* @__PURE__ */ jsx(RowActionsMenu, { className: "ary-card__menu", actions, label: `${labels.actions}: ${title}` })
+        onSelect && /* @__PURE__ */ jsx("label", { className: "ary-card__check", children: /* @__PURE__ */ jsx("input", { type: "checkbox", checked: !!selected, "aria-label": `${labels2.select}: ${title}`, onChange: (e3) => onSelect(e3.target.checked) }) }),
+        /* @__PURE__ */ jsx(RowActionsMenu, { className: "ary-card__menu", actions, label: `${labels2.actions}: ${title}` })
       ] })
     ] }),
     /* @__PURE__ */ jsxs("div", { className: "ary-card__body", children: [
@@ -195,34 +235,25 @@ function EntityCard({ title, href, variant = "cover", image, tintKey, coverLabel
   ] });
 }
 function DataTable({ rows = [], rowKey, columns, loading, error, errorTitle, onRetry, empty, selected, onSelect, rowLabel }) {
-  const labels = useLabels();
+  const labels2 = useLabels();
   if (error) return /* @__PURE__ */ jsx(ErrorState, { title: errorTitle, message: error, retrying: loading, onRetry });
-  if (!rows.length && loading) {
-    return /* @__PURE__ */ jsxs("div", { className: "ary-surface ary-table", "aria-busy": true, children: [
-      /* @__PURE__ */ jsx("span", { className: "ary-sr", children: labels.loading }),
-      Array.from({ length: 6 }, (_, i) => /* @__PURE__ */ jsxs("div", { className: "ary-table__skeleton", "aria-hidden": true, children: [
-        /* @__PURE__ */ jsx("i", { style: { width: "32%" } }),
-        /* @__PURE__ */ jsx("i", { style: { width: "18%" } }),
-        /* @__PURE__ */ jsx("i", { style: { width: "14%" } })
-      ] }, i))
-    ] });
-  }
-  if (!rows.length) return /* @__PURE__ */ jsx("div", { className: "ary-surface ary-table", children: empty ?? /* @__PURE__ */ jsx(EmptyState, { title: labels.nothingHere }) });
+  if (!rows.length && loading) return /* @__PURE__ */ jsx(SkeletonTable, { columns: Math.min(6, Math.max(1, columns.length || 4)) });
+  if (!rows.length) return /* @__PURE__ */ jsx("div", { className: "ary-surface ary-table", children: empty ?? /* @__PURE__ */ jsx(EmptyState, { title: labels2.nothingHere }) });
   const keys = rows.map(rowKey);
   const on = new Set(selected);
   const count = keys.filter((k) => on.has(k)).length;
   const others = (selected ?? []).filter((k) => !keys.includes(k));
   return /* @__PURE__ */ jsx("div", { className: "ary-surface ary-table ary-table__scroll", "aria-busy": loading, children: /* @__PURE__ */ jsxs("table", { children: [
     /* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", { children: [
-      onSelect && /* @__PURE__ */ jsx("th", { className: "ary-table__check", children: /* @__PURE__ */ jsx("input", { type: "checkbox", "aria-label": labels.selectAll, checked: count === keys.length, ref: (el) => {
+      onSelect && /* @__PURE__ */ jsx("th", { className: "ary-table__check", children: /* @__PURE__ */ jsx("input", { type: "checkbox", "aria-label": labels2.selectAll, checked: count === keys.length, ref: (el) => {
         if (el) el.indeterminate = count > 0 && count < keys.length;
-      }, onChange: (e2) => onSelect(e2.target.checked ? [...others, ...keys] : others) }) }),
+      }, onChange: (e3) => onSelect(e3.target.checked ? [...others, ...keys] : others) }) }),
       columns.map((c2) => /* @__PURE__ */ jsx("th", { scope: "col", style: { width: c2.width, textAlign: c2.align }, children: c2.title }, c2.key))
     ] }) }),
     /* @__PURE__ */ jsx("tbody", { children: rows.map((r2, i) => {
       const k = keys[i];
       return /* @__PURE__ */ jsxs("tr", { className: on.has(k) ? "selected" : void 0, children: [
-        onSelect && /* @__PURE__ */ jsx("td", { className: "ary-table__check", children: /* @__PURE__ */ jsx("input", { type: "checkbox", "aria-label": `${labels.select}: ${rowLabel?.(r2) ?? k}`, checked: on.has(k), onChange: (e2) => onSelect(e2.target.checked ? [...selected ?? [], k] : (selected ?? []).filter((x) => x !== k)) }) }),
+        onSelect && /* @__PURE__ */ jsx("td", { className: "ary-table__check", children: /* @__PURE__ */ jsx("input", { type: "checkbox", "aria-label": `${labels2.select}: ${rowLabel?.(r2) ?? k}`, checked: on.has(k), onChange: (e3) => onSelect(e3.target.checked ? [...selected ?? [], k] : (selected ?? []).filter((x) => x !== k)) }) }),
         columns.map((c2) => /* @__PURE__ */ jsx("td", { style: { textAlign: c2.align }, children: c2.render(r2) }, c2.key))
       ] }, k);
     }) })
@@ -230,7 +261,7 @@ function DataTable({ rows = [], rowKey, columns, loading, error, errorTitle, onR
 }
 function AppShell({ appName, storageKey, path, nav, bottomNav = [], user, userMenu, logo, direction, children }) {
   const Link = useLink();
-  const labels = useLabels();
+  const labels2 = useLabels();
   const inherited = useDirection();
   const dir = direction ?? inherited;
   const [wantCollapsed, setWantCollapsed] = useState(false);
@@ -285,27 +316,27 @@ function AppShell({ appName, storageKey, path, nav, bottomNav = [], user, userMe
       user.sub && /* @__PURE__ */ jsx("span", { className: "ary-muted ary-small ary-ellipsis", children: user.sub })
     ] })
   ] });
-  return /* @__PURE__ */ jsxs("div", { className: cx("ary-shell", collapsed && "collapsed", drawer && "open"), dir, onKeyDown: (e2) => {
-    if (e2.key === "Escape") setDrawer(false);
+  return /* @__PURE__ */ jsxs("div", { className: cx("ary-shell", collapsed && "collapsed", drawer && "open"), dir, onKeyDown: (e3) => {
+    if (e3.key === "Escape") setDrawer(false);
   }, children: [
     /* @__PURE__ */ jsxs("header", { className: "mobile-bar", children: [
-      /* @__PURE__ */ jsx("button", { ref: menuButton, type: "button", className: "icon-btn", "aria-label": labels.openMenu, "aria-expanded": drawer, onClick: () => setDrawer(true), children: /* @__PURE__ */ jsx(Own, { name: "menu" }) }),
+      /* @__PURE__ */ jsx("button", { ref: menuButton, type: "button", className: "icon-btn", "aria-label": labels2.openMenu, "aria-expanded": drawer, onClick: () => setDrawer(true), children: /* @__PURE__ */ jsx(Own, { name: "menu" }) }),
       brand(false)
     ] }),
-    drawer && /* @__PURE__ */ jsx("button", { type: "button", className: "scrim", tabIndex: -1, "aria-label": labels.closeMenu, onClick: () => setDrawer(false) }),
+    drawer && /* @__PURE__ */ jsx("button", { type: "button", className: "scrim", tabIndex: -1, "aria-label": labels2.closeMenu, onClick: () => setDrawer(false) }),
     /* @__PURE__ */ jsxs("aside", { ref: sidebar, className: "sidebar", children: [
       /* @__PURE__ */ jsxs("div", { className: "top", children: [
         brand(collapsed),
-        /* @__PURE__ */ jsx("button", { type: "button", className: "icon-btn collapse", "aria-label": collapsed ? labels.expandSidebar : labels.collapseSidebar, onClick: toggle, children: /* @__PURE__ */ jsx(Own, { name: collapsed ? "panelLeftOpen" : "panelLeftClose" }) })
+        /* @__PURE__ */ jsx("button", { type: "button", className: "icon-btn collapse", "aria-label": collapsed ? labels2.expandSidebar : labels2.collapseSidebar, onClick: toggle, children: /* @__PURE__ */ jsx(Own, { name: collapsed ? "panelLeftOpen" : "panelLeftClose" }) })
       ] }),
-      /* @__PURE__ */ jsx("nav", { className: "nav", "aria-label": labels.mainNavigation, children: nav.map((s3, i) => /* @__PURE__ */ jsxs("div", { className: "group", children: [
+      /* @__PURE__ */ jsx("nav", { className: "nav", "aria-label": labels2.mainNavigation, children: nav.map((s3, i) => /* @__PURE__ */ jsxs("div", { className: "group", children: [
         s3.title && /* @__PURE__ */ jsx("div", { className: "section", children: /* @__PURE__ */ jsx("span", { className: "label", children: s3.title }) }),
         links(s3.items)
       ] }, i)) }),
       /* @__PURE__ */ jsxs("div", { className: "bottom", children: [
-        /* @__PURE__ */ jsx(Popover, { side: narrow ? "top" : "end", trigger: (p) => /* @__PURE__ */ jsxs("button", { type: "button", className: cx("item", p["aria-expanded"] && "active"), "aria-label": labels.appearance, title: collapsed ? labels.appearance : void 0, ...p, children: [
+        /* @__PURE__ */ jsx(Popover, { side: narrow ? "top" : "end", trigger: (p) => /* @__PURE__ */ jsxs("button", { type: "button", className: cx("item", p["aria-expanded"] && "active"), "aria-label": labels2.appearance, title: collapsed ? labels2.appearance : void 0, ...p, children: [
           /* @__PURE__ */ jsx(Own, { name: "palette", className: "item-icon" }),
-          /* @__PURE__ */ jsx("span", { className: "label", children: labels.appearance })
+          /* @__PURE__ */ jsx("span", { className: "label", children: labels2.appearance })
         ] }), children: () => /* @__PURE__ */ jsx(AppearancePicker, {}) }),
         links(bottomNav),
         user && (userMenu?.length ? /* @__PURE__ */ jsx(Popover, { side: "top", menu: user.name, trigger: (p) => /* @__PURE__ */ jsx("button", { type: "button", className: "me", "aria-label": collapsed ? user.name : void 0, ...p, children: me }), children: (close) => /* @__PURE__ */ jsx(MenuItems, { items: userMenu, close }) }) : /* @__PURE__ */ jsx("div", { className: "me", children: me }))
@@ -314,10 +345,61 @@ function AppShell({ appName, storageKey, path, nav, bottomNav = [], user, userMe
     /* @__PURE__ */ jsx("main", { className: "main", children })
   ] });
 }
+function ToastHost() {
+  const state = useSyncExternalStore(subscribeToasts, getToastState, getServerToastState);
+  useEffect(() => {
+    document.addEventListener("keydown", toastKeydown);
+    return () => {
+      document.removeEventListener("keydown", toastKeydown);
+      resumeToasts("hover");
+      resumeToasts("focus");
+    };
+  }, []);
+  const act = (t3) => {
+    toast.dismiss(t3.id);
+    t3.action?.onClick();
+  };
+  const left = (e3) => {
+    if (!e3.currentTarget.contains(e3.relatedTarget)) resumeToasts("focus");
+  };
+  return /* @__PURE__ */ jsxs("section", { className: "ary-toasts", "aria-label": labels.notifications, onMouseEnter: () => pauseToasts("hover"), onMouseLeave: () => resumeToasts("hover"), onFocus: () => pauseToasts("focus"), onBlur: left, children: [
+    /* @__PURE__ */ jsx("ol", { className: "ary-toasts__list", children: state.items.slice(-TOAST_LIMIT).map((t3) => /* @__PURE__ */ jsxs("li", { className: `ary-toast ${t3.tone}`, children: [
+      t3.tone === "loading" ? /* @__PURE__ */ jsx("span", { className: "ary-toast__icon", "aria-hidden": true, children: /* @__PURE__ */ jsx("span", { className: "ary-spin sm", children: /* @__PURE__ */ jsx("span", { className: "ary-spin__ring" }) }) }) : /* @__PURE__ */ jsx(Icon, { svg: toneSvg[t3.tone], className: "ary-toast__icon" }),
+      /* @__PURE__ */ jsxs("div", { className: "ary-toast__text", children: [
+        /* @__PURE__ */ jsx("strong", { className: "ary-toast__title", children: t3.message }),
+        t3.description && /* @__PURE__ */ jsx("span", { className: "ary-toast__desc", children: t3.description })
+      ] }),
+      t3.action && /* @__PURE__ */ jsx("button", { type: "button", className: "ary-btn small ary-toast__action", onClick: () => act(t3), children: t3.action.label }),
+      /* @__PURE__ */ jsx("button", { type: "button", className: "ary-dismiss", "aria-label": labels.dismiss, onClick: () => toast.dismiss(t3.id), children: /* @__PURE__ */ jsx(Icon, { svg: closeSvg }) })
+    ] }, t3.id)) }),
+    /* @__PURE__ */ jsx("div", { className: "ary-sr", role: "status", "aria-live": "polite", children: state.polite }),
+    /* @__PURE__ */ jsx("div", { className: "ary-sr", role: "alert", children: state.alert })
+  ] });
+}
+const Dismiss = ({ onClick }) => /* @__PURE__ */ jsx("button", { type: "button", className: "ary-dismiss", "aria-label": labels.dismiss, onClick, children: /* @__PURE__ */ jsx(Icon, { svg: closeSvg }) });
+const Alert = ({ tone = "info", title, action, onDismiss, className, children }) => /* @__PURE__ */ jsxs("div", { className: cx("ary-alert", tone, className), role: tone === "error" ? "alert" : "status", children: [
+  /* @__PURE__ */ jsx(Icon, { svg: toneSvg[tone], className: "ary-alert__icon" }),
+  /* @__PURE__ */ jsxs("div", { className: "ary-alert__text", children: [
+    title && /* @__PURE__ */ jsx("strong", { className: "ary-alert__title", children: title }),
+    children && /* @__PURE__ */ jsx("span", { className: "ary-alert__desc", children })
+  ] }),
+  action && /* @__PURE__ */ jsx("div", { className: "ary-alert__action", children: action }),
+  onDismiss && /* @__PURE__ */ jsx(Dismiss, { onClick: onDismiss })
+] });
+const Banner = ({ tone = "info", action, onDismiss, className, children }) => /* @__PURE__ */ jsxs("div", { className: cx("ary-banner", tone, className), role: tone === "error" ? "alert" : "status", children: [
+  /* @__PURE__ */ jsxs("div", { className: "ary-banner__inner", children: [
+    /* @__PURE__ */ jsx(Icon, { svg: toneSvg[tone], className: "ary-banner__icon" }),
+    /* @__PURE__ */ jsx("span", { className: "ary-banner__text", children }),
+    action && /* @__PURE__ */ jsx("span", { className: "ary-banner__action", children: action })
+  ] }),
+  onDismiss && /* @__PURE__ */ jsx(Dismiss, { onClick: onDismiss })
+] });
 export {
+  Alert,
   AppShell,
   AppearancePicker,
   ArythmaticLogo,
+  Banner,
   BulkActionBar,
   Button,
   CardGrid,
@@ -331,7 +413,7 @@ export {
   FilterChip,
   G as GLASS_DEFAULTS,
   a2 as GLASS_SELECTOR,
-  I as Icon,
+  Icon,
   a3 as IconButton,
   M as MODES,
   MenuItems,
@@ -347,12 +429,20 @@ export {
   RowActionsMenu,
   S as STYLES,
   S2 as SelectField,
+  SkeletonCards,
+  SkeletonList,
+  SkeletonTable,
+  SkeletonText,
+  Spinner,
   StatCards,
   StatusPill,
   StatusTabs,
+  TOAST_LIMIT,
   T2 as TextArea,
   d2 as TextField,
   T as ThemeProvider,
+  ToastHost,
+  e2 as Tooltip,
   a as accentTokens,
   b as antTheme,
   c as antTokens,
@@ -362,7 +452,7 @@ export {
   exactDateTime,
   h as humanize,
   initials,
-  l as labels,
+  labels,
   money,
   percent,
   personColor,
@@ -375,6 +465,7 @@ export {
   tint,
   toDate,
   t as toStyle,
+  toast,
   toneColor,
   useDirection,
   useLabels,

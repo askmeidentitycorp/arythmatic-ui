@@ -50,6 +50,8 @@ export declare const words: {
     imageText: string;
     apply: string;
     remove: string;
+    notifications: string;
+    dismiss: string;
 };
 export type Labels = typeof words;
 /** Which way the app's writing runs. 'rtl' mirrors the shell: the sidebar sits on the right. */
