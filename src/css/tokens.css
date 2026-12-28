@@ -78,9 +78,9 @@
 
   /* ---- Scales: the same in every look. Use these, never a px literal. ---- */
   /* Spacing, on a 4 px grid */
-  --space-0: 0; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-0: 0px; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
   --space-6: 24px; --space-7: 32px; --space-8: 40px; --space-9: 48px; --space-10: 64px;
-  /* Type: 7 sizes replace the 15 in use; line heights to match */
+  /* Type: 8 sizes replace the 15 in use; line heights to match */
   --text-xs: 12px; --text-sm: 13px; --text-md: 14px; --text-lg: 16px; --text-xl: 20px; --text-2xl: 24px; --text-3xl: 32px; --text-4xl: 44px;
   --leading-tight: 1.2; --leading-normal: 1.5;
   --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
