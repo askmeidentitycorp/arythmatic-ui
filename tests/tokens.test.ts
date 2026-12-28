@@ -56,6 +56,6 @@ it('every token is used by the library, or kept on purpose', () => {
   const used = (n: string) => code.includes(`var(${n})`) || code.includes(`var(${n},`)
   // The scales are the vocabulary for everyone; the tints are picked by number (format.ts tint()); the rest are read by the
   // apps' own CSS (checked in Learner, Connect, Notes, Meetings, CRM and the LMS dashboard) or set by setAccent.
-  const kept = [/^--(space|text|leading|weight|z|dur|ease|bp)-/, /^--tint-\d(-ink)?$/, /^--(assist-bg|assist-border|dot-track|faint|mint|primary-3|primary-glow|shadow-sm)$/]
+  const kept = [/^--(space|ary-text|ary-leading|weight|z|dur|ary-ease|bp)-/, /^--tint-\d(-ink)?$/, /^--(assist-bg|assist-border|dot-track|faint|mint|primary-3|primary-glow|ary-shadow-sm)$/]
   expect([...new Set(names)].filter((n) => !used(n) && !kept.some((k) => k.test(n)))).toEqual([])
 })

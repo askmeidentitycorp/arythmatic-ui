@@ -7,6 +7,7 @@ may break, and the entry says so with `BREAKING:`.
 
 ## 0.3.0
 
+- BREAKING: the variables whose names Tailwind 4 also uses get an `ary-` prefix, so `react.css` beside Tailwind no longer resizes Tailwind's utilities (`text-sm` was 13 px instead of 14): `--text-xs`…`--text-4xl` → `--ary-text-*`, `--leading-tight`/`-normal` → `--ary-leading-*`, `--ease-out`/`-in-out` → `--ary-ease-*`, and `--radius-sm`, `--shadow-sm`, `--font-mono` → `--ary-radius-sm`, `--ary-shadow-sm`, `--ary-font-mono`. An app that reads one of those in its own CSS renames it.
 - BREAKING (React): `@arythmatic/ui/react` also needs `@radix-ui/react-dropdown-menu` (DropdownMenu and RowActionsMenu sit on it). The date pickers are in `@arythmatic/ui/react/dates` and need `react-day-picker@9` and `@radix-ui/react-popover`.
 - Navigation and data: React `DataTable` sorts and pages, `Pagination` (and the page helpers), `DropdownMenu`, `Breadcrumb`, `Badge`, `DatePicker` and `DateRangePicker`, and a `CommandPalette` for Vue and React. Ant's pagination, breadcrumb, menus, dates, badges and sorters match the library; the count badge is the filled red, readable in every look. All of it reads `messages`.
 - Date boxes read days typed in a locale's own digits (٢٤/١٢/٢٠٢٦), and always show the Gregorian calendar the values are in.
