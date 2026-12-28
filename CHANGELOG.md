@@ -13,7 +13,8 @@ may break, and the entry says so with `BREAKING:`.
 - Translations and direction: `messages` and `direction` on `ThemeProvider`, `provideMessages`/`useLabels`/`provideDirection`, React `MessagesProvider`.
 - `setAccent(color)` and `accent` on `ThemeProvider` for a tenant's own colour; a colour it can't read keeps amber.
 - `@arythmatic/ui/core` (no Ant, no vue-router) and `/shell` entries; `svgIcon` is exported.
-- The AppShell drawer traps focus on phones.
+- The AppShell drawer traps focus on phones, and leaves keys to a dialog or popover opened from it.
+- Vue `confirmDanger` takes `cancelText`, and DataTable's actions header follows `messages`. `applyDirection()`: going back from `rtl` clears `dir`.
 - Glass marks controls with `data-ary-glass`, so hover and route changes no longer drop the rim.
 - Spacing, type, layer and motion scales (`--space-*`, `--text-*`, `--z-*`, `--dur-*`, `--ease-*`) and a `--focus-ring` token at 3:1 or more on light and dark.
 - CI on every PR: type check, tests, build, `dist/` in step with `src/`, an axe check and screenshots of every playground page in all six looks, compared with `main`. Tagged versions publish to GitHub Packages.
