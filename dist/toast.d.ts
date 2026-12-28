@@ -1,15 +1,3 @@
-/**
- * Toasts: a short note that something just happened ("Invoice sent"), in a corner, gone on its own.
- * Framework-free: one list, drawn by the Vue or the React <ToastHost />. Put one host at the root of the app,
- * then call toast() from anywhere: a store, a request helper, a component.
- *
- *   toast.success('Invoice sent', { action: { label: 'Undo', onClick: unsend } })
- *   toast.error("Couldn't save", 'The server didn't answer.')      a description as the second argument, as the LMS store has it
- *   toast.promise(save(), { loading: 'Saving…', success: 'Saved', error: (e) => errorReason(e) })
- *
- * Not for something the person must act on before going on (a modal), a problem with one field (say it at the field),
- * or a state of the whole page, such as a trial running out (a Banner).
- */
 export type ToastTone = 'info' | 'success' | 'warning' | 'error' | 'loading';
 export interface ToastAction {
     label: string;
