@@ -1,3 +1,4 @@
+import { p as peopleColors } from "./theme.js";
 const toneColor = {
   success: "var(--success)",
   neutral: "var(--muted)",
@@ -63,9 +64,8 @@ function humanize(code) {
   const words = (code ?? "").replace(/[_\s-]+/g, " ").trim();
   return words ? words[0].toUpperCase() + words.slice(1).toLowerCase() : "—";
 }
-const PEOPLE = ["#3b6a8f", "#2b7a4b", "#946000", "#a8455a", "#7d4f7a", "#2a7570", "#b4501d", "#4f4840"];
 const hash = (s) => [...s].reduce((h, ch) => h * 31 + ch.codePointAt(0) >>> 0, 0);
-const personColor = (name) => PEOPLE[hash(name ?? "") % PEOPLE.length];
+const personColor = (name) => peopleColors[hash(name ?? "") % peopleColors.length];
 const tint = (key) => {
   const n = hash(String(key).trim().toLowerCase()) % 5 + 1;
   return { background: `var(--tint-${n})`, color: `var(--tint-${n}-ink)` };
@@ -82,18 +82,48 @@ function distParts(parts) {
   const total = shown.reduce((sum, p) => sum + p.value, 0);
   return shown.map((p) => ({ ...p, share: new Intl.NumberFormat(void 0, { style: "percent" }).format(p.value / total) }));
 }
+const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
+function trapFocus(box, { onEscape, returnTo }) {
+  const items = () => [...box.querySelectorAll(FOCUSABLE)].filter((el) => !el.closest("[inert], [hidden]") && (el.checkVisibility?.() ?? true));
+  const onKey = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      onEscape();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const list = items();
+    if (!list.length) return;
+    const at = document.activeElement;
+    const [first, last] = [list[0], list[list.length - 1]];
+    if (e.shiftKey && (at === first || !box.contains(at))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (at === last || !box.contains(at))) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+  document.addEventListener("keydown", onKey, true);
+  items()[0]?.focus();
+  return () => {
+    document.removeEventListener("keydown", onKey, true);
+    returnTo?.focus();
+  };
+}
 export {
-  tint as a,
-  percent as b,
+  personColor as a,
+  tint as b,
   compactCount as c,
   distParts as d,
-  toDate as e,
-  exactDateTime as f,
-  tagTone as g,
+  exactDateTime as e,
+  toDate as f,
+  toneColor as g,
   humanize as h,
   initials as i,
+  trapFocus as j,
   money as m,
-  personColor as p,
+  percent as p,
   relativeTime as r,
-  toneColor as t
+  tagTone as t
 };

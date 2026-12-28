@@ -1,7 +1,7 @@
 import { defineComponent, useModel, watch, onBeforeUnmount, ref, openBlock, createElementBlock, normalizeClass, unref, createElementVNode, Fragment, renderList, toDisplayString, createCommentVNode, renderSlot, withKeys, withModifiers, withDirectives, vModelText, createVNode, mergeModels, nextTick } from "vue";
 import { useEditor, EditorContent } from "@tiptap/vue-3";
 import { e as editorHtml, a as editorExtensions, s as syncEditor, b as setBlock, c as currentBlock, d as blocks, f as editorTools, g as applyLink, h as applyImage } from "./chunks/editorTools.js";
-import { l as labels } from "./chunks/labels.js";
+import { b as useLabels } from "./chunks/locale.js";
 import { s as sized, a as svg } from "./chunks/svg.js";
 const _hoisted_1 = ["aria-label"];
 const _hoisted_2 = ["aria-label", "value"];
@@ -35,6 +35,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
   }),
   emits: ["update:modelValue"],
   setup(__props) {
+    const labels = useLabels();
     const props = __props;
     const model = useModel(__props, "modelValue");
     const editor = useEditor({

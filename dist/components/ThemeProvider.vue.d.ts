@@ -1,6 +1,11 @@
+import { type ThemeAttrs } from '../theme';
+import type { Direction, Labels } from '../words';
 type __VLS_Props = {
     fixed?: boolean;
-};
+    messages?: Partial<Labels>;
+    direction?: Direction;
+    accent?: string | null;
+} & ThemeAttrs;
 declare const __VLS_template: () => {
     __VLS_Slots: {
         default?: (props: {}) => any;

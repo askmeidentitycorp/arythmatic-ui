@@ -1,18 +1,13 @@
 import { BarChart, LineChart } from "echarts/charts";
 import { GridComponent, TooltipComponent } from "echarts/components";
-import { use, init } from "echarts/core";
+import { init, use } from "echarts/core";
 import { CanvasRenderer } from "echarts/renderers";
+import { g as chartInk, f as chartColors } from "./theme.js";
 use([BarChart, LineChart, GridComponent, TooltipComponent, CanvasRenderer]);
-const chartColors = {
-  light: ["#c98600", "#2f6fc4", "#d0553a", "#178f6c", "#8a55b5"],
-  dark: ["#d08a00", "#3987e5", "#d95f45", "#25a07a", "#a074d0"]
-};
 const plain = (v) => new Intl.NumberFormat().format(v);
 const compact = (v) => new Intl.NumberFormat(void 0, { notation: Math.abs(v) >= 1e4 ? "compact" : "standard", maximumFractionDigits: 1 }).format(v);
 function chartOption(p, dark) {
-  const muted = dark ? "#c2b9aa" : "#5c5346";
-  const grid = dark ? "rgba(255, 255, 255, .08)" : "rgba(41, 34, 28, .08)";
-  const surface = dark ? "#211d19" : "#ffffff";
+  const { muted, grid, surface, text } = chartInk[dark ? "dark" : "light"];
   const colors = dark ? chartColors.dark : chartColors.light;
   const line = p.type === "line";
   const flat = !!p.horizontal && !line;
@@ -43,7 +38,7 @@ function chartOption(p, dark) {
       trigger: "axis",
       backgroundColor: surface,
       borderColor: grid,
-      textStyle: { color: dark ? "#ebe5da" : "#29221c", fontSize: 12 },
+      textStyle: { color: text, fontSize: 12 },
       axisPointer: line ? { type: "line", lineStyle: { color: muted, type: "solid", width: 1 } } : { type: "shadow", shadowStyle: { color: grid } },
       valueFormatter: (v) => typeof v === "number" ? (p.format ?? plain)(v) : "—"
     },
@@ -85,7 +80,6 @@ function mountChart(el) {
   };
 }
 export {
-  chartColors as c,
   mountChart as m,
   plain as p
 };

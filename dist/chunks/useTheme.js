@@ -1,5 +1,5 @@
 import { reactive } from "vue";
-import { readTheme, saveTheme } from "../theme.js";
+import { r as readTheme, t as toStyle, s as saveTheme } from "./theme.js";
 const mq = typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 let key = "ary.theme";
 const theme = reactive({
@@ -9,8 +9,9 @@ const theme = reactive({
   get dark() {
     return this.mode === "system" ? this.systemDark : this.mode === "dark";
   },
+  /** 'solid' is taken as 'normal' */
   set(p) {
-    Object.assign(theme, p);
+    Object.assign(theme, p, p.style ? { style: toStyle(p.style) ?? "normal" } : {});
     saveTheme(key, theme);
   }
 });

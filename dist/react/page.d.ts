@@ -61,11 +61,11 @@ export declare function FilterChip({ label, options, value, onChange }: {
     onChange: (v: string | null) => void;
 }): import("react").JSX.Element;
 /** Shows above a list while rows are selected, and stays in view as it scrolls. */
-export declare const BulkActionBar: ({ count, onClear, children }: {
+export declare function BulkActionBar({ count, onClear, children }: {
     count: number;
     onClear: () => void;
     children?: ReactNode;
-}) => false | import("react").JSX.Element;
+}): false | import("react").JSX.Element;
 /** Nothing to show, after a load that worked: what's missing, why, and the first step as children. */
 export declare const EmptyState: ({ title, description, icon, compact, children }: {
     title: string;
@@ -75,12 +75,12 @@ export declare const EmptyState: ({ title, description, icon, compact, children 
     children?: ReactNode;
 }) => import("react").JSX.Element;
 /** A load that failed, in place of what it would have shown. */
-export declare const ErrorState: ({ title, message, retrying, onRetry }: {
+export declare function ErrorState({ title, message, retrying, onRetry }: {
     title?: string;
     message?: string;
     retrying?: boolean;
     onRetry?: () => void;
-}) => import("react").JSX.Element;
+}): import("react").JSX.Element;
 /** A person's picture, or their initials on a colour that stays theirs. */
 export declare function PersonAvatar({ name, src, size }: {
     name?: string | null;

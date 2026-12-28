@@ -4,7 +4,7 @@ import { useEditor, useEditorState, EditorContent } from "@tiptap/react";
 import { useRef, useEffect, useState } from "react";
 import { e as editorHtml, a as editorExtensions, s as syncEditor, c as currentBlock, f as editorTools, d as blocks, b as setBlock, g as applyLink, h as applyImage } from "../chunks/editorTools.js";
 import { B as Button, c as cx, O as Own } from "../chunks/basics.js";
-import { l as labels } from "../chunks/theme.js";
+import { a as useLabels } from "../chunks/theme2.js";
 function RichTextEditor({ value, onChange, label, placeholder, fields, images, topHeading = 2, disabled = false, tools }) {
   const change = useRef(onChange);
   useEffect(() => {
@@ -34,6 +34,7 @@ function RichTextEditor({ value, onChange, label, placeholder, fields, images, t
     undo: e.can().undo(),
     redo: e.can().redo()
   } : null });
+  const labels = useLabels();
   const [asking, setAsking] = useState(null);
   const [address, setAddress] = useState("");
   const [alt, setAlt] = useState("");

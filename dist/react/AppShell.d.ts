@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react';
 import { type MenuItem } from './basics';
+import type { Direction } from '../words';
 export interface NavItem {
     label: string;
     icon: ReactNode; /** A path in this app */
@@ -15,8 +16,9 @@ export interface NavSection {
  * The frame of every app: sidebar (a drawer on phones), Appearance, the signed-in person, and the page.
  *
  *   <AppShell appName="Arythmatic Notes" storageKey="notes.collapsed" path={usePathname()} nav={nav} user={{ name, sub: 'Admin' }} userMenu={[{ key: 'out', label: 'Sign out', onClick: signOut }]}>
+ * `direction` ('ltr' or 'rtl', else ThemeProvider's): 'rtl' puts the sidebar on the right.
  */
-export declare function AppShell({ appName, storageKey, path, nav, bottomNav, user, userMenu, logo, children }: {
+export declare function AppShell({ appName, storageKey, path, nav, bottomNav, user, userMenu, logo, direction, children }: {
     appName: string;
     storageKey: string; /** Where the person is: usePathname() in Next */
     path: string;
@@ -29,5 +31,6 @@ export declare function AppShell({ appName, storageKey, path, nav, bottomNav, us
     } | null;
     userMenu?: MenuItem[];
     logo?: (collapsed: boolean) => ReactNode;
+    direction?: Direction;
     children: ReactNode;
 }): import("react").JSX.Element;

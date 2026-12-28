@@ -52,3 +52,5 @@ export declare const words: {
     remove: string;
 };
 export type Labels = typeof words;
+/** Which way the app's writing runs. 'rtl' mirrors the shell: the sidebar sits on the right. */
+export type Direction = 'ltr' | 'rtl';

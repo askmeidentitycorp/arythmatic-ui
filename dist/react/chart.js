@@ -1,11 +1,13 @@
 "use client";
 import { jsxs, jsx } from "react/jsx-runtime";
 import { useRef, useEffect } from "react";
-import { p as plain, m as mountChart, c as chartColors } from "../chunks/chartOption.js";
-import { u as useTheme, l as labels } from "../chunks/theme.js";
+import { p as plain, m as mountChart } from "../chunks/chartOption.js";
+import { u as useTheme, a as useLabels } from "../chunks/theme2.js";
+import { f as chartColors } from "../chunks/theme.js";
 function Chart(props) {
   const { label, categories, series, height = 260, format = plain } = props;
   const { dark } = useTheme();
+  const labels = useLabels();
   const el = useRef(null);
   const chart = useRef(void 0);
   useEffect(() => {
