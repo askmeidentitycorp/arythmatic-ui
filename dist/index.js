@@ -1,23 +1,23 @@
-import { Modal, theme, ConfigProvider, Input, Button, Dropdown, Menu, Table, Tooltip, Select, Drawer } from "ant-design-vue";
-import { l as labels, a as provideMessages, p as provideDirection, b as useLabels } from "./chunks/locale.js";
-import { u } from "./chunks/locale.js";
-import { h, defineComponent, computed, watchEffect, onMounted, onBeforeUnmount, openBlock, createBlock, unref, withCtx, renderSlot, ref, watch, createElementBlock, createVNode, createCommentVNode, createTextVNode, toDisplayString, useModel, normalizeClass, createElementVNode, Fragment, mergeModels, useSlots, useAttrs, mergeProps, createSlots, renderList, normalizeProps, guardReactiveProps, resolveDynamicComponent, withModifiers, normalizeStyle, withDirectives, vModelCheckbox, useId, nextTick, vModelText } from "vue";
-import { s as syncGlass } from "./chunks/glass.js";
-import { G, a } from "./chunks/glass.js";
 import { e as applyTheme, d as applyDirection, f as setAccent, b as antTheme } from "./chunks/theme.js";
-import { M, S, a as a2, c, r, s, t } from "./chunks/theme.js";
+import { M, S, a, c, r, s, t } from "./chunks/theme.js";
+import { s as syncGlass } from "./chunks/glass.js";
+import { G, a as a2 } from "./chunks/glass.js";
 import { u as useTheme } from "./chunks/useTheme.js";
 import { s as s2 } from "./chunks/useTheme.js";
-import { _, a as a3 } from "./chunks/AppShell.vue_vue_type_script_setup_true_lang.js";
-import { e as IconSearch, f as IconChevronDown, g as IconX, h as IconAlert, i as IconRefresh, j as IconEllipsis, a as _sfc_main$h, s as svgIcon } from "./chunks/PersonAvatar.vue_vue_type_script_setup_true_lang.js";
-import { _ as _2 } from "./chunks/PersonAvatar.vue_vue_type_script_setup_true_lang.js";
-import { j as _sfc_main$e, c as _sfc_main$f, n as _sfc_main$g } from "./chunks/Banner.vue_vue_type_script_setup_true_lang.js";
-import { _ as _3, a as a4, b, d, e, f, g, h as h2, i, k, l, m, o, p } from "./chunks/Banner.vue_vue_type_script_setup_true_lang.js";
-import { RouterLink } from "vue-router";
+import { l as labels, a as provideMessages, p as provideDirection, b as useLabels } from "./chunks/locale.js";
+import { u } from "./chunks/locale.js";
 import { b as tint, i as initials } from "./chunks/focusTrap.js";
-import { c as c2, d as d2, e as e2, h as h3, m as m2, p as p2, a as a5, r as r2, t as t2, f as f2, g as g2, j } from "./chunks/focusTrap.js";
+import { c as c2, d, e, h, m, p, a as a3, r as r2, t as t2, f, g, j } from "./chunks/focusTrap.js";
+import { e as IconSearch, f as IconChevronDown, g as IconX, h as IconAlert, i as IconRefresh, j as IconEllipsis, a as _sfc_main$h, s as svgIcon } from "./chunks/PersonAvatar.vue_vue_type_script_setup_true_lang.js";
+import { _ } from "./chunks/PersonAvatar.vue_vue_type_script_setup_true_lang.js";
+import { j as _sfc_main$e, c as _sfc_main$f, n as _sfc_main$g } from "./chunks/Banner.vue_vue_type_script_setup_true_lang.js";
+import { _ as _2, a as a4, b, d as d2, e as e2, f as f2, g as g2, h as h2, i, k, l, m as m2, o, p as p2 } from "./chunks/Banner.vue_vue_type_script_setup_true_lang.js";
 import { e as anyShown } from "./chunks/feedbackSvg.js";
 import { T, t as t3 } from "./chunks/feedbackSvg.js";
+import { _ as _3, a as a5 } from "./chunks/AppShell.vue_vue_type_script_setup_true_lang.js";
+import { Modal, theme, ConfigProvider, Input, Button, Dropdown, Menu, Table, Tooltip, Select, Drawer } from "ant-design-vue";
+import { h as h3, defineComponent, computed, watchEffect, onMounted, onBeforeUnmount, openBlock, createBlock, unref, withCtx, renderSlot, ref, watch, createElementBlock, createVNode, createCommentVNode, createTextVNode, toDisplayString, useModel, normalizeClass, createElementVNode, Fragment, mergeModels, useSlots, useAttrs, mergeProps, createSlots, renderList, normalizeProps, guardReactiveProps, resolveDynamicComponent, withModifiers, normalizeStyle, withDirectives, vModelCheckbox, useId, nextTick, vModelText } from "vue";
+import { RouterLink } from "vue-router";
 import { g as groupCommands, m as moveActive, h as hotkeyMatches, b as readRecent, s as saveRecent } from "./chunks/paging.js";
 import { c as c3, d as d3, a as a6, p as p3, r as r3 } from "./chunks/paging.js";
 import { n as navSvg } from "./chunks/navIcons.js";
@@ -41,7 +41,7 @@ function confirmDanger({ onConfirm, ...options }) {
 const ACTIONS_KEY = "actions";
 const actionsColumn = (width = 56, title = labels.actions) => ({
   key: ACTIONS_KEY,
-  title: h("span", { class: "ary-sr" }, title),
+  title: h3("span", { class: "ary-sr" }, title),
   width,
   align: "center",
   fixed: "right"
@@ -127,7 +127,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
     });
     onBeforeUnmount(() => stopAnt());
     const PICKERS = ["Select", "Cascader", "TreeSelect", "AutoComplete"];
-    const renderEmpty = (name) => h("div", { class: "ary-empty-quiet" }, PICKERS.includes(name ?? "") ? labels2.noMatches : labels2.nothingHere);
+    const renderEmpty = (name) => h3("div", { class: "ary-empty-quiet" }, PICKERS.includes(name ?? "") ? labels2.noMatches : labels2.nothingHere);
     return (_ctx, _cache) => {
       return openBlock(), createBlock(unref(ConfigProvider), {
         theme: config.value,
@@ -369,7 +369,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
       return own && { ...own, getCheckboxProps: (r4) => ({ "aria-label": `${labels2.select} ${props.rowLabel?.(r4) ?? ""}`.trim(), ...own.getCheckboxProps?.(r4) }) };
     });
     const skeletonColumns = computed(() => Math.min(6, Math.max(1, attrs.columns?.length ?? 4)));
-    const columns = computed(() => attrs.columns?.map((c4) => c4?.key === ACTIONS_KEY ? { ...c4, title: h("span", { class: "ary-sr" }, labels2.actions) } : c4));
+    const columns = computed(() => attrs.columns?.map((c4) => c4?.key === ACTIONS_KEY ? { ...c4, title: h3("span", { class: "ary-sr" }, labels2.actions) } : c4));
     const passed = computed(() => Object.keys(slots).filter((n) => n !== "empty"));
     const box = ref();
     function nativeMixed(root) {
@@ -472,7 +472,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
     const props = __props;
     const shown = computed(() => props.actions.filter((a7) => !a7.hidden).sort((a7, b2) => Number(!!a7.danger) - Number(!!b2.danger)));
     const items = computed(() => shown.value.flatMap((a7, i2) => {
-      const item = { key: a7.key, label: a7.label, title: a7.title, disabled: a7.disabled, danger: a7.danger, icon: a7.icon && (() => h(a7.icon)) };
+      const item = { key: a7.key, label: a7.label, title: a7.title, disabled: a7.disabled, danger: a7.danger, icon: a7.icon && (() => h3(a7.icon)) };
       return a7.danger && i2 > 0 && !shown.value[i2 - 1].danger ? [{ type: "divider" }, item] : [item];
     }));
     function run(key) {
@@ -1242,10 +1242,10 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
 });
 export {
   ACTIONS_KEY,
-  _ as AppShell,
-  a3 as AppearancePicker,
-  _2 as ArythmaticLogo,
-  _3 as Banner,
+  _3 as AppShell,
+  a5 as AppearancePicker,
+  _ as ArythmaticLogo,
+  _2 as Banner,
   _sfc_main$a as BulkActionBar,
   a4 as CardGrid,
   _sfc_main as CommandPalette,
@@ -1259,15 +1259,15 @@ export {
   _sfc_main$c as FilterBar,
   _sfc_main$b as FilterChip,
   G as GLASS_DEFAULTS,
-  a as GLASS_SELECTOR,
+  a2 as GLASS_SELECTOR,
   _sfc_main$7 as IconButton,
   M as MODES,
-  d as MoneyCell,
-  e as PageHeader,
+  d2 as MoneyCell,
+  e2 as PageHeader,
   _sfc_main$h as PersonAvatar,
   _sfc_main$4 as PersonCell,
-  f as ProgressCell,
-  g as RelativeTime,
+  f2 as ProgressCell,
+  g2 as RelativeTime,
   _sfc_main$6 as RowActionsMenu,
   S as STYLES,
   _sfc_main$2 as SelectField,
@@ -1276,13 +1276,13 @@ export {
   _sfc_main$e as SkeletonTable,
   k as SkeletonText,
   l as Spinner,
-  m as StatCards,
+  m2 as StatCards,
   _sfc_main$g as StatusPill,
   o as StatusTabs,
   T as TOAST_LIMIT,
   _sfc_main$d as ThemeProvider,
-  p as ToastHost,
-  a2 as accentTokens,
+  p2 as ToastHost,
+  a as accentTokens,
   actionsColumn,
   antTheme,
   c as antTokens,
@@ -1292,22 +1292,22 @@ export {
   c2 as compactCount,
   confirmDanger,
   d4 as datePattern,
-  d2 as distParts,
-  e2 as exactDateTime,
+  d as distParts,
+  e as exactDateTime,
   fixAnt,
   f3 as formatDay,
   groupCommands,
   d3 as hotkeyKeys,
   hotkeyMatches,
-  h3 as humanize,
+  h as humanize,
   initials,
   labels,
-  m2 as money,
+  m as money,
   a6 as pageCount,
   p3 as pageItems,
   p4 as parseDay,
-  p2 as percent,
-  a5 as personColor,
+  p as percent,
+  a3 as personColor,
   provideDirection,
   provideMessages,
   r3 as rangeText,
@@ -1320,10 +1320,10 @@ export {
   syncGlass,
   t2 as tagTone,
   tint,
-  f2 as toDate,
+  f as toDate,
   t as toStyle,
   t3 as toast,
-  g2 as toneColor,
+  g as toneColor,
   j as trapFocus,
   u as useDirection,
   useLabels,
