@@ -5,7 +5,9 @@
  *   <BulkActionBar :count="selected.length" @clear="selected = []"><a-button>Archive</a-button></BulkActionBar>
  */
 import { Button } from 'ant-design-vue'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
+
+const labels = useLabels()
 
 defineProps<{ count: number }>()
 const emit = defineEmits<{ clear: [] }>()

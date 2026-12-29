@@ -2,13 +2,15 @@
 /** AppShell's links; not exported. Styled in AppShell. */
 import { Tooltip } from 'ant-design-vue'
 import { RouterLink } from 'vue-router'
+import { useDirection } from '../locale'
 import type { NavItem } from './AppShell.vue'
 
 defineProps<{ items: NavItem[]; selected?: string; collapsed: boolean }>()
+const dir = useDirection()
 </script>
 
 <template>
-  <Tooltip v-for="n in items" :key="n.to ?? n.href" :title="collapsed ? n.label : ''" placement="right">
+  <Tooltip v-for="n in items" :key="n.to ?? n.href" :title="collapsed ? n.label : ''" :placement="dir === 'rtl' ? 'left' : 'right'">
     <component :is="n.to ? RouterLink : 'a'" v-bind="n.to ? { to: n.to } : { href: n.href, target: '_blank', rel: 'noopener' }"
       class="item" :class="{ active: n.to && n.to === selected }" :aria-current="n.to && n.to === selected ? 'page' : undefined"
       :aria-label="!collapsed ? undefined : n.badge ? `${n.label} (${n.badge})` : n.label">

@@ -1,19 +1,6 @@
-/* Page defaults and Ant Design fixes, for the Vue apps. */
-::selection { background: var(--primary); color: var(--on-primary); }
-button, input, textarea, select { font-family: inherit; }
-body {
-  margin: 0;
-  font-family: var(--font);
-  font-size: 14px;
-  background-color: var(--bg);
-  background-image: var(--bg-art);
-  background-attachment: fixed;
-  color: var(--text);
-  -webkit-font-smoothing: antialiased;
-  transition: background-color .2s;
-}
-h1, h2, h3, .ant-card-head-title, .ant-statistic-content, .ant-modal-title, .ant-drawer-title { font-family: var(--font-display); }
-h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+/* Ant Design fixes, for the Vue apps. Every rule is on an Ant class (or ary-), so pages without Ant don't change.
+   The page defaults that used to open this file are in base.css. */
+.ant-card-head-title, .ant-statistic-content, .ant-modal-title, .ant-drawer-title { font-family: var(--font-display); }
 
 /* ---- Ant Design ---- */
 .ant-card {
@@ -38,7 +25,7 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 .ant-tabs .ant-tabs-tab:hover { color: var(--ink); }
 /* Placeholders were the library's #bfbfbf (1.8:1). */
 .ant-input::placeholder, .ant-input-affix-wrapper input::placeholder, textarea.ant-input::placeholder,
-.ant-picker input::placeholder, .ant-input-number-input::placeholder, input::placeholder, textarea::placeholder { color: var(--placeholder); opacity: 1; }
+.ant-picker input::placeholder, .ant-input-number-input::placeholder { color: var(--placeholder); opacity: 1; }
 .ant-select-selection-placeholder { color: var(--placeholder) !important; }
 .ant-empty-description, .ant-empty-normal .ant-empty-description { color: var(--muted); }
 /* Light preset tags whose text fails on their own wash (antd defaults ~2.8–3.9:1). */
@@ -83,6 +70,23 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 :root:is([data-style="clay"], [data-style="glass"]) :is(.ant-segmented-item-selected, .ant-segmented-thumb, .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)) { box-shadow: var(--fx-raised); }
 .ant-dropdown .ant-dropdown-menu { border-radius: 12px; padding: 6px; }
 
+/* Keyboard focus: one ring on every Ant control, 3:1 on every surface (tokens.css --focus-ring). Ant's own is a pale
+   amber glow, under 2:1 on white. :root outranks Ant's runtime styles, which may load after this file. Fields show it
+   only for keyboard focus (:has(:focus-visible)); their amber border still marks a click. */
+:root :is(.ant-btn, .ant-switch, .ant-tabs-tab-btn, .ant-tabs-tabpane, .ant-pagination-item, .ant-pagination-prev, .ant-pagination-next,
+  .ant-collapse-header, .ant-modal-close, .ant-drawer-close, .ant-tag-close-icon, .ant-typography a, .ant-table-row-expand-icon,
+  .ant-input-number-handler, .ant-upload, .ant-rate-star > div, .ant-slider-handle):focus-visible,
+:root .ant-input:not(.ant-input-affix-wrapper .ant-input, .ant-input-group-wrapper .ant-input):focus-visible,
+:root :is(.ant-input-affix-wrapper, .ant-input-number, .ant-picker, .ant-radio-button-wrapper, .ant-segmented-item):has(input:focus-visible),
+:root :is(.ant-select, .ant-cascader, .ant-tree-select):has(input:focus-visible) .ant-select-selector,
+:root :is(.ant-checkbox, .ant-radio):has(> input:focus-visible) :is(.ant-checkbox-inner, .ant-radio-inner) {
+  outline: var(--focus-ring-width) solid var(--focus-ring) !important; outline-offset: 2px;
+}
+/* Inside a menu the ring sits on the item's own edge */
+:root :is(.ant-dropdown-menu-item, .ant-menu-item, .ant-menu-submenu-title, .ant-select-item):focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring) !important; outline-offset: -2px;
+}
+
 /* The assistant widget (<ary-tutor>) in the app's own colours and type */
 ary-tutor {
   --ary-tutor-accent: var(--primary);
@@ -91,12 +95,14 @@ ary-tutor {
   --ary-tutor-font: var(--font);
 }
 
-/* Pressed state for buttons, and no motion for people who ask for none */
+/* Pressed state for buttons, and no motion in Ant's own parts for people who ask for none */
 .ant-btn:not(:disabled):active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important; }
+  :is([class^="ant-"], [class*=" ant-"]), :is([class^="ant-"], [class*=" ant-"])::after {
+    transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important;
+  }
 }
 @media print {
-  .ant-layout, body { background: #fff !important; }
+  .ant-layout { background: none !important; }
   .ary-page { padding: 0 !important; }
 }

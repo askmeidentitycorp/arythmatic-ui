@@ -1,0 +1,22 @@
+/* Page defaults: body, headings, selection, and no motion for people who ask for none.
+   These reach the app's own elements, so they are opt-in: style.css includes them (the Vue apps rely on them);
+   scoped.css and react.css don't. Add `@arythmatic/ui/base.css` yourself if you want them there. */
+::selection { background: var(--primary); color: var(--on-primary); }
+button, input, textarea, select { font-family: inherit; }
+input::placeholder, textarea::placeholder { color: var(--placeholder); opacity: 1; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--text-md);
+  background-color: var(--bg);
+  background-image: var(--bg-art);
+  background-attachment: fixed;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--dur-base);
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important; }
+}
+@media print { body { background: none !important; } }

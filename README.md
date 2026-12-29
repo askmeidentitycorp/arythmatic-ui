@@ -7,12 +7,16 @@ See everything: `npm install && npm run dev`, then `/` for Vue and `/react.html`
 | Import | What | Needs |
 |---|---|---|
 | `@arythmatic/ui` | The Vue components, plus everything in `theme` | Vue 3.5, Ant Design Vue 4, vue-router 4 or 5 |
+| `@arythmatic/ui/core` | The same without what needs Ant or the router: `theme`, `labels` and `useLabels`, the helpers, `svgIcon`, and `PageHeader`, `StatCards`, `StatusTabs`, `CardGrid`, `DistBar`, `EmptyState`, `StatusPill`, `PersonAvatar`, `ProgressCell`, `MoneyCell`, `RelativeTime` | Vue 3.5 |
+| `@arythmatic/ui/shell` | `AppShell` on its own | Vue 3.5, Ant Design Vue 4, vue-router |
 | `@arythmatic/ui/chart`, `/editor` | Vue `Chart`, `RichTextEditor` | ECharts; Tiptap 3 |
-| `@arythmatic/ui/style.css` | For Vue: fonts, tokens, page defaults, Ant Design fixes, component styles | |
+| `@arythmatic/ui/style.css` | For Vue: fonts, tokens, page defaults (`base.css`), Ant Design fixes, component styles | |
+| `@arythmatic/ui/scoped.css` | `style.css` without the page defaults: changes nothing outside `.ary-*` and `.ant-*` | |
+| `@arythmatic/ui/base.css` | Only the page defaults (see below) | |
 | `@arythmatic/ui/react` | The React components, plus everything in `theme` | React 19 |
 | `@arythmatic/ui/react/chart`, `/react/editor` | React `Chart`, `RichTextEditor` | ECharts; Tiptap 3 |
 | `@arythmatic/ui/react.css` | For React: fonts, tokens, component styles. No page defaults, so it sits beside Tailwind | |
-| `@arythmatic/ui/theme` | Read, save and apply a person's look; `antTheme()` for Ant's ConfigProvider | Nothing: any app |
+| `@arythmatic/ui/theme` | Read, save and apply a person's look (with the app's own theme names); `setAccent()` for a tenant's colour; `antTheme()` for Ant's ConfigProvider | Nothing: any app |
 | `@arythmatic/ui/tokens.css`, `/fonts.css` | Only the CSS variables; only the fonts | Nothing: any app |
 
 ## Set up a Vue app
@@ -44,16 +48,43 @@ The fonts come with the CSS: remove any Google Fonts links. In `index.html`, app
     try {
       var t = JSON.parse(localStorage.getItem('crm.theme') || '{}') // same key as setupTheme
       var dark = t.mode === 'dark' || (t.mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+      var style = ['clay', 'glass'].indexOf(t.style) >= 0 ? t.style : 'normal' // 'solid' and anything else is Normal
       var el = document.documentElement
-      el.dataset.style = ['clay', 'glass'].indexOf(t.style) >= 0 ? t.style : 'normal'
+      el.dataset.style = style
       el.dataset.mode = dark ? 'dark' : 'light'
       el.style.colorScheme = dark ? 'dark' : 'light'
+      // Only if you pass ThemeProvider your app's own names (see "Your app's theme names"); keep the lines you use:
+      // el.classList.toggle('dark', dark)                                           // darkClass="dark"
+      // el.classList.toggle('light', !dark)                                         // lightClass="light"
+      // el.setAttribute('data-theme', dark ? 'dark' : 'light')                      // themeAttr="data-theme"
+      // el.setAttribute('data-visual-style', style === 'normal' ? 'solid' : style) // styleAttr="data-visual-style" normalName="solid"
     } catch (e) {}
   })()
 </script>
 ```
 
 `useTheme()` gives `style`, `mode`, `dark` and `set({ mode: 'dark' })`, the same as the CRM's old Pinia store.
+
+### Your app's theme names
+
+The library keys its looks off `<html data-style data-mode>`. An app whose own CSS reads other names keeps them while it moves over: `ThemeProvider` (Vue and React) and `applyTheme(style, dark, attrs)` also set them. `'solid'` is taken as `'normal'` wherever a style comes in (saved choices, `defaults`, `set()`).
+
+| App | Its names | Pass |
+|---|---|---|
+| Learner | `class="dark"` / `class="light"` on `<html>` | `darkClass="dark" lightClass="light"` |
+| Connect | `data-theme="light\|dark"` | `themeAttr="data-theme"` |
+| Notes | `class="dark"`, `data-theme`, `data-visual-style="solid\|clay\|glass"` | `darkClass="dark" themeAttr="data-theme" styleAttr="data-visual-style" normalName="solid"` |
+| Meetings | `data-theme`, `data-visual-style="solid\|clay\|glass"` | `themeAttr="data-theme" styleAttr="data-visual-style" normalName="solid"` |
+
+(Learner also puts the class on `<body>`; the provider sets `<html>` only.) Add the matching lines to the no-flash script above.
+
+### Page defaults (`base.css`)
+
+`base.css` is the only part of the library that styles the app's own elements: the body's font, size, colours and the Glass background, headings in the display font, the amber text selection, placeholder colour, form controls in the page font, and, for people who ask for reduced motion, no transitions or animations anywhere. `style.css` includes it, so Vue apps look as they did. An app with its own page styles uses `scoped.css` instead (and can still add `base.css` on its own). `react.css` leaves it out; add `import '@arythmatic/ui/base.css'` if you want it. Everything else is scoped to `.ary-*` and `.ant-*`, and reduced motion there only stops the library's and Ant's own transitions; a test checks a plain page looks the same with and without the library's CSS.
+
+### A tenant's own colour (`setAccent`)
+
+Learner and Connect brand each tenant. `setAccent('#2563eb')` (from `@arythmatic/ui/theme`, or either entry) puts the tenant's colour in place of amber in every look, light and dark: it sets `--primary` and works out `--primary-2`, `--primary-3`, `--primary-soft`, `--primary-line`, `--primary-glow`, `--on-primary` (dark or white, whichever reads 4.5:1 or better on it) and `--primary-ink` (accent-coloured text, darkened or lightened until it is 4.5:1 on every surface), and points `--focus-ring` at the ink. A colour nothing reads on (a mid grey) is nudged just far enough that text does. `setAccent(null)` goes back to amber; `accentTokens(color)` gives the values without touching the page. In Vue, pass it to `ThemeProvider`'s `accent` instead, so Ant's buttons and links follow (`antTheme(style, dark, ant, accent)` if you build Ant's theme yourself); React's `ThemeProvider` takes `accent` too.
 
 ## Set up a React app
 
@@ -92,12 +123,22 @@ Each file in `src/components` opens with an example.
 | Text | `RichTextEditor` |
 | A table cell | `StatusPill`, `PersonCell`, `PersonAvatar`, `ProgressCell`, `MoneyCell`, `RelativeTime`, `RowActionsMenu` |
 | Actions | `IconButton`, `confirmDanger()` |
-| Helpers | `money`, `relativeTime`, `exactDateTime`, `initials`, `humanize`, `tagTone`, `actionsColumn` |
+| Helpers | `money`, `relativeTime`, `exactDateTime`, `initials`, `humanize`, `tagTone`, `actionsColumn`, `svgIcon` (Vue: an `@arythmatic/icons` SVG as a component Ant lays out like its own) |
 | CSS classes | `ary-page`, `ary-surface`, `ary-chip`, `ary-date-chip` (`late`, `ok`), `ary-delta` (`up`, `down`, `flat`), `ary-ref`, `ary-muted`, `ary-small`, `ary-ellipsis`, `ary-sr` |
 
 In Vue, for everything else (buttons, forms, modals, dates) use Ant Design Vue directly: `ThemeProvider` and `style.css` already give it the look. Don't wrap an Ant component only to restyle it.
 
-**Other languages:** the few words the components say themselves are in `labels`. Set them with `Object.assign(labels, { retry: t('common.retry') })`, again when the language changes.
+**Other languages and right-to-left:** the few words the components say themselves (`retry`, `search`, `openMenu`…, all in `src/words.ts`) come from `ThemeProvider`'s `messages`, falling back to English `labels`:
+
+```vue
+<ThemeProvider :messages="{ retry: t('common.retry'), search: t('common.search') }" :direction="locale === 'ar' ? 'rtl' : 'ltr'">
+```
+
+```tsx
+<ThemeProvider storageKey="notes.theme" messages={messages} direction={dir}>
+```
+
+The messages are reactive, so a language switch re-renders them. For one part of the app, `provideMessages(() => ({…}))` in a Vue component or `<MessagesProvider messages={…}>` in React; your own components read the words with `useLabels()`. `Object.assign(labels, {…})` still works as the app-wide fallback. `direction="rtl"` sets `dir` on `<html>`, gives Ant's ConfigProvider the direction, and mirrors `AppShell` (the sidebar and its drawer sit on the right; `AppShell` also takes its own `direction`). The components' CSS uses logical properties (`margin-inline-start`, `inset-inline-start`), so build yours the same way. Ant's own texts (date pickers, pagination) still come from Ant's `locale` on your own ConfigProvider.
 
 **Charts:** `npm install echarts`. Two measures on different scales are two charts, never two axes; parts of a whole are a `DistBar`, not a pie. At most five series, always in the same order.
 
@@ -120,6 +161,6 @@ In Vue, for everything else (buttons, forms, modals, dates) use Ant Design Vue d
 
 ## Changing it
 
-1. Edit `src/`. A colour lives in `src/css/tokens.css` and, for Ant, in `antTokens()`; a test fails if the two disagree or text gets too faint.
+1. Edit `src/`. **Colours live in one place, `src/tokens/tokens.json`** (one block per look, plus the shared scales; `$comment` lines become the CSS comments). `npm run tokens` writes `src/css/tokens.css` and `src/tokens/generated.ts` (Ant's values, chart and avatar colours) from it, and `npm run build` does it first. Never edit those two files by hand: a test fails if they don't match the JSON, if a hex colour is typed into the TypeScript, or if text gets too faint.
 2. Look at it with `npm run dev` in all three styles, light and dark, and at phone width.
 3. `npm test && npm run build`, then commit `src/` and `dist/` together (apps install `dist/` straight from the tag) and tag a new version.

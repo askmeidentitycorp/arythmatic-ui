@@ -3,7 +3,7 @@ import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 import { useState, useRef, useId, useEffect } from "react";
 import { l as logo } from "./logo.js";
 import { s as sized, a as svg } from "./svg.js";
-import { l as labels } from "./theme.js";
+import { a as useLabels } from "./theme2.js";
 const cx = (...names) => names.filter(Boolean).join(" ");
 const Icon = ({ svg: raw, className }) => /* @__PURE__ */ jsx("span", { className: cx("ary-icon", className), "aria-hidden": true, dangerouslySetInnerHTML: { __html: sized(raw) } });
 const Own = ({ name, className }) => /* @__PURE__ */ jsx(Icon, { svg: svg[name], className });
@@ -41,6 +41,7 @@ function SelectField({ label, hint, error, className, ...rest }) {
 function Modal({ open, title, onClose, footer, children }) {
   const ref = useRef(null);
   const id = useId();
+  const labels = useLabels();
   useEffect(() => {
     const d = ref.current;
     if (!d || !open) return;
@@ -81,6 +82,7 @@ function Modal({ open, title, onClose, footer, children }) {
 }
 function ConfirmDanger({ title, content, okText, onConfirm, onClose }) {
   const [busy, setBusy] = useState(false);
+  const labels = useLabels();
   async function go() {
     setBusy(true);
     try {

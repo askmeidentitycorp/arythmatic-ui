@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { chartColors, mountChart, plain, type ChartProps } from '../chartOption'
-import { labels, useTheme } from './theme'
+import { useLabels, useTheme } from './theme'
 
 export { chartColors, type ChartProps, type ChartSeries } from '../chartOption'
 
@@ -8,6 +8,7 @@ export { chartColors, type ChartProps, type ChartSeries } from '../chartOption'
 export function Chart(props: ChartProps) {
   const { label, categories, series, height = 260, format = plain } = props
   const { dark } = useTheme()
+  const labels = useLabels()
   const el = useRef<HTMLDivElement>(null)
   const chart = useRef<ReturnType<typeof mountChart>>(undefined)
   useEffect(() => { chart.current = mountChart(el.current!); return () => chart.current?.destroy() }, [])

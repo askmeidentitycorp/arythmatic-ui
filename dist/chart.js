@@ -1,7 +1,8 @@
 import { defineComponent, ref, onMounted, watch, onBeforeUnmount, openBlock, createElementBlock, Fragment, renderList, createElementVNode, normalizeStyle, unref, createTextVNode, toDisplayString, createCommentVNode } from "vue";
-import { m as mountChart, c as chartColors, p as plain } from "./chunks/chartOption.js";
-import { l as labels } from "./chunks/labels.js";
+import { m as mountChart, p as plain } from "./chunks/chartOption.js";
+import { b as useLabels } from "./chunks/locale.js";
 import { u as useTheme } from "./chunks/useTheme.js";
+import { g as chartColors } from "./chunks/theme.js";
 const _hoisted_1 = { class: "ary-chart" };
 const _hoisted_2 = {
   key: 0,
@@ -26,6 +27,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
     integer: { type: Boolean }
   },
   setup(__props) {
+    const labels = useLabels();
     const props = __props;
     const theme = useTheme();
     const el = ref();

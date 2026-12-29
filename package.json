@@ -16,6 +16,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    },
+    "./shell": {
+      "types": "./dist/shell.d.ts",
+      "default": "./dist/shell.js"
+    },
     "./chart": {
       "types": "./dist/chart.d.ts",
       "default": "./dist/chart.js"
@@ -41,15 +49,18 @@
       "default": "./dist/react/editor.js"
     },
     "./style.css": "./dist/style.css",
+    "./scoped.css": "./dist/scoped.css",
+    "./base.css": "./dist/base.css",
     "./react.css": "./dist/react.css",
     "./tokens.css": "./dist/tokens.css",
     "./fonts.css": "./dist/fonts.css"
   },
   "scripts": {
     "dev": "vite playground --config vite.config.ts",
+    "tokens": "node scripts/build-tokens.mjs",
     "type-check": "vue-tsc --noEmit",
     "test": "vitest run",
-    "build": "vue-tsc --noEmit && vite build && vue-tsc -p tsconfig.build.json"
+    "build": "node scripts/build-tokens.mjs && vue-tsc --noEmit && vite build && vue-tsc -p tsconfig.build.json"
   },
   "peerDependencies": {
     "@tiptap/core": "^3.14.0",

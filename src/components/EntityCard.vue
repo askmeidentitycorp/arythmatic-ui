@@ -14,9 +14,11 @@
 import { computed, ref, watch } from 'vue'
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
 import { initials, tint, type PillTone } from '../format'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 import RowActionsMenu, { type RowAction } from './RowActionsMenu.vue'
 import StatusPill from './StatusPill.vue'
+
+const labels = useLabels()
 
 const props = withDefaults(defineProps<{
   title: string

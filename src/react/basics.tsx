@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
 import { logo } from '../logo'
 import { sized, svg, type SvgName } from '../svg'
-import { labels } from './theme'
+import { useLabels } from './theme'
 
 export const cx = (...names: (string | false | null | undefined)[]) => names.filter(Boolean).join(' ')
 
@@ -58,6 +58,7 @@ export function SelectField({ label, hint, error, className, ...rest }: FieldOwn
 export function Modal({ open, title, onClose, footer, children }: { open: boolean; title: string; onClose: () => void; footer?: ReactNode; children?: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
   const id = useId()
+  const labels = useLabels()
   useEffect(() => {
     const d = ref.current
     if (!d || !open) return
@@ -84,6 +85,7 @@ export interface DangerConfirm { title: string; /** What will happen, in a sente
 /** Asks before something destructive. Focus starts on Cancel; the button spins until `onConfirm` settles, then it closes. Report errors inside `onConfirm`. */
 export function ConfirmDanger({ title, content, okText, onConfirm, onClose }: DangerConfirm & { onConfirm: () => unknown; onClose: () => void }) {
   const [busy, setBusy] = useState(false)
+  const labels = useLabels()
   async function go() {
     setBusy(true)
     try { await onConfirm() } catch (e) { console.error(e) } finally { onClose() }

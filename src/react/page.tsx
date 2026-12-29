@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { compactCount, distParts, exactDateTime, initials, money, percent, personColor, relativeTime, tint, toDate, toneColor, type DistPart, type PillTone } from '../format'
 import { Button, cx, MenuItems, Own, Popover, RowActionsMenu, type RowAction } from './basics'
-import { labels, useLink } from './theme'
+import { useLabels, useLink } from './theme'
 
 /** The top of every page: title, one line saying what it holds right now, actions. */
 export const PageHeader = ({ title, summary, breadcrumb, actions }: { title: string; summary?: ReactNode; breadcrumb?: ReactNode; actions?: ReactNode }) => (
@@ -57,9 +57,11 @@ export function StatusTabs({ tabs, value, onChange, label }: { tabs: StatusTab[]
 }
 
 /** Search and filters above a list. `onSearch` waits 300 ms after typing; Enter sends it at once. No `onSearch`, no search box. */
-export function FilterBar({ search = '', onSearch, searchLabel = labels.search, activeFilters = 0, onClear, end, children }: {
+export function FilterBar({ search = '', onSearch, searchLabel, activeFilters = 0, onClear, end, children }: {
   search?: string; onSearch?: (v: string) => void; searchLabel?: string; activeFilters?: number; onClear?: () => void; end?: ReactNode; children?: ReactNode
 }) {
+  const labels = useLabels()
+  searchLabel ??= labels.search
   const [text, setText] = useState(search)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const send = useRef(onSearch)
@@ -89,6 +91,7 @@ export function FilterBar({ search = '', onSearch, searchLabel = labels.search, 
 export interface FilterOption { value: string; label: string }
 /** One filter as a pill: "Type ⌄" opens its options, "Type: Video ✕" once set. */
 export function FilterChip({ label, options, value, onChange }: { label: string; options: FilterOption[]; value: string | null; onChange: (v: string | null) => void }) {
+  const labels = useLabels()
   const current = options.find((o) => o.value === value)
   return (
     <span className={cx('ary-filter', current && 'on')}>
@@ -101,13 +104,16 @@ export function FilterChip({ label, options, value, onChange }: { label: string;
 }
 
 /** Shows above a list while rows are selected, and stays in view as it scrolls. */
-export const BulkActionBar = ({ count, onClear, children }: { count: number; onClear: () => void; children?: ReactNode }) => count > 0 && (
-  <div className="ary-surface ary-bulk" role="region" aria-label={labels.actions}>
-    <span aria-live="polite"><b className="ary-bulk__count">{count}</b> {labels.selected}</span>
-    {children}
-    <Button variant="text" className="ary-bulk__clear" onClick={onClear}>{labels.clearSelection}</Button>
-  </div>
-)
+export function BulkActionBar({ count, onClear, children }: { count: number; onClear: () => void; children?: ReactNode }) {
+  const labels = useLabels()
+  return count > 0 && (
+    <div className="ary-surface ary-bulk" role="region" aria-label={labels.actions}>
+      <span aria-live="polite"><b className="ary-bulk__count">{count}</b> {labels.selected}</span>
+      {children}
+      <Button variant="text" className="ary-bulk__clear" onClick={onClear}>{labels.clearSelection}</Button>
+    </div>
+  )
+}
 
 /** Nothing to show, after a load that worked: what's missing, why, and the first step as children. */
 export const EmptyState = ({ title, description, icon, compact, children }: { title: string; description?: string; icon?: ReactNode; compact?: boolean; children?: ReactNode }) => (
@@ -120,13 +126,16 @@ export const EmptyState = ({ title, description, icon, compact, children }: { ti
 )
 
 /** A load that failed, in place of what it would have shown. */
-export const ErrorState = ({ title = labels.loadFailed, message = labels.loadFailedHint, retrying, onRetry }: { title?: string; message?: string; retrying?: boolean; onRetry?: () => void }) => (
-  <div className="ary-error" role="alert">
-    <Own name="alertTriangle" className="ary-error__icon" />
-    <div className="ary-error__text"><strong>{title}</strong><span>{message}</span></div>
-    {onRetry && <Button loading={retrying} icon={<Own name="refreshCw" />} onClick={onRetry}>{labels.retry}</Button>}
-  </div>
-)
+export function ErrorState({ title, message, retrying, onRetry }: { title?: string; message?: string; retrying?: boolean; onRetry?: () => void }) {
+  const labels = useLabels()
+  return (
+    <div className="ary-error" role="alert">
+      <Own name="alertTriangle" className="ary-error__icon" />
+      <div className="ary-error__text"><strong>{title ?? labels.loadFailed}</strong><span>{message ?? labels.loadFailedHint}</span></div>
+      {onRetry && <Button loading={retrying} icon={<Own name="refreshCw" />} onClick={onRetry}>{labels.retry}</Button>}
+    </div>
+  )
+}
 
 /** A person's picture, or their initials on a colour that stays theirs. */
 export function PersonAvatar({ name, src, size = 28 }: { name?: string | null; src?: string | null; size?: number }) {
@@ -206,6 +215,7 @@ export interface EntityCardProps {
 /** One thing in a grid: a course, a batch, a file. The whole card opens `href`. */
 export function EntityCard({ title, href, variant = 'cover', image, tintKey, coverLabel, status, meta, fileType, selected, onSelect, selecting, actions = [], state, footer }: EntityCardProps) {
   const Link = useLink()
+  const labels = useLabels()
   const [broken, setBroken] = useState<string>()
   const picture = variant === 'cover' && image && broken !== image
   const colors = tint(tintKey ?? title)
@@ -248,6 +258,7 @@ export function DataTable<T>({ rows = [], rowKey, columns, loading, error, error
   /** Names a row's checkbox: (r) => r.name */
   rowLabel?: (row: T) => string
 }) {
+  const labels = useLabels()
   if (error) return <ErrorState title={errorTitle} message={error} retrying={loading} onRetry={onRetry} />
   if (!rows.length && loading) {
     return (

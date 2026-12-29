@@ -1,12 +1,6 @@
-/**
- * Series colours in their fixed order: amber, blue, clay red, green, violet. They tell apart with every common kind of
- * colour blindness and hold 3:1 on the card, in light and dark; neighbours are what was checked, so don't reorder them.
- * ECharts draws on a canvas, so the CSS variables can't reach it.
- */
-export declare const chartColors: {
-    light: string[];
-    dark: string[];
-};
+import { chartColors } from './tokens/generated';
+/** Series colours in their fixed order (amber, blue, clay red, green, violet), from tokens.json; don't reorder them. */
+export { chartColors };
 export interface ChartSeries {
     name: string;
     data: (number | null)[];

@@ -11,8 +11,10 @@ import { Dropdown, Menu } from 'ant-design-vue'
 import { computed, h, type Component } from 'vue'
 import { confirmDanger, type DangerConfirm } from '../confirmDanger'
 import { IconEllipsis } from '../icons'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
 import IconButton from './IconButton.vue'
+
+const labels = useLabels()
 
 export interface RowAction {
   key: string
@@ -36,7 +38,7 @@ const items = computed(() => shown.value.flatMap((a, i) => {
 function run(key: string) {
   const a = shown.value.find((x) => x.key === key)
   if (!a || a.disabled) return
-  if (a.confirm) confirmDanger({ ...a.confirm, onConfirm: a.onClick })
+  if (a.confirm) confirmDanger({ cancelText: labels.cancel, ...a.confirm, onConfirm: a.onClick })
   else a.onClick()
 }
 </script>

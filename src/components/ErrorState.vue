@@ -2,7 +2,9 @@
 /** A load that failed, in place of what it would have shown. Retry shows only when `@retry` is listened for. */
 import { Button } from 'ant-design-vue'
 import { IconAlert, IconRefresh } from '../icons'
-import { labels } from '../labels'
+import { useLabels } from '../locale'
+
+const labels = useLabels()
 
 defineProps<{ title?: string; message?: string; retrying?: boolean; onRetry?: () => void }>()
 </script>

@@ -1,4 +1,5 @@
 import { type Component } from 'vue';
+import type { Direction } from '../words';
 export interface NavItem {
     label: string;
     icon: Component;
@@ -25,6 +26,7 @@ type __VLS_Props = {
     } | null;
     /** localStorage key that remembers a collapsed sidebar */
     storageKey: string;
+    direction?: Direction;
 };
 type __VLS_Slots = {
     default(): unknown;
