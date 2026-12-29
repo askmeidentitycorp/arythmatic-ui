@@ -1,5 +1,6 @@
 /** `@arythmatic/ui`: the Vue components. Styles: `@arythmatic/ui/style.css`. */
 export * from './theme';
+export { GLASS_DEFAULTS, GLASS_SELECTOR, syncGlass, type GlassOptions } from './glass';
 export { setupTheme, useTheme } from './useTheme';
 export { labels } from './labels';
 export { confirmDanger, type DangerConfirm } from './confirmDanger';

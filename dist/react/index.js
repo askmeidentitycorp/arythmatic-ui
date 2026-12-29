@@ -1,11 +1,12 @@
 "use client";
 import { MODES, STYLES, antTheme, antTokens, applyTheme, readTheme, saveTheme } from "../theme.js";
+import { G, a, s } from "../chunks/glass.js";
 import { d as distParts, a as tint, i as initials, m as money, p as personColor, e as toDate, r as relativeTime, f as exactDateTime, t as toneColor, c as compactCount, b as percent } from "../chunks/format.js";
 import { h, g } from "../chunks/format.js";
 import { l as labels, a as useLink, A as AppearancePicker } from "../chunks/theme.js";
 import { T, u } from "../chunks/theme.js";
 import { B as Button, O as Own, c as cx, R as RowActionsMenu, P as Popover, M as MenuItems, A as ArythmaticLogo } from "../chunks/basics.js";
-import { C, I, a, b, S, T as T2, d } from "../chunks/basics.js";
+import { C, I, a as a2, b, S, T as T2, d } from "../chunks/basics.js";
 import { jsxs, jsx, Fragment } from "react/jsx-runtime";
 import { useState, useRef, useEffect } from "react";
 const PageHeader = ({ title, summary, breadcrumb, actions }) => /* @__PURE__ */ jsxs("header", { className: "ary-header", children: [
@@ -17,14 +18,14 @@ const PageHeader = ({ title, summary, breadcrumb, actions }) => /* @__PURE__ */ 
   actions && /* @__PURE__ */ jsx("div", { className: "ary-header__actions", children: actions })
 ] });
 const StatusPill = ({ tone = "neutral", color, children }) => /* @__PURE__ */ jsx("span", { className: "ary-pill", style: { backgroundColor: color ?? toneColor[tone] }, children: /* @__PURE__ */ jsx("span", { className: "ary-pill__text", children }) });
-const StatCards = ({ stats, loading }) => /* @__PURE__ */ jsx("div", { className: "ary-stats", "aria-busy": loading, children: stats.map((s) => /* @__PURE__ */ jsxs("div", { className: "ary-surface ary-stats__stat", children: [
+const StatCards = ({ stats, loading }) => /* @__PURE__ */ jsx("div", { className: "ary-stats", "aria-busy": loading, children: stats.map((s2) => /* @__PURE__ */ jsxs("div", { className: "ary-surface ary-stats__stat", children: [
   /* @__PURE__ */ jsxs("div", { className: "ary-stats__top", children: [
-    /* @__PURE__ */ jsx("span", { className: "ary-stats__label", children: s.label }),
-    s.trend && !loading && /* @__PURE__ */ jsx("span", { className: `ary-delta ${s.trend.direction}`, children: s.trend.text })
+    /* @__PURE__ */ jsx("span", { className: "ary-stats__label", children: s2.label }),
+    s2.trend && !loading && /* @__PURE__ */ jsx("span", { className: `ary-delta ${s2.trend.direction}`, children: s2.trend.text })
   ] }),
-  loading ? /* @__PURE__ */ jsx("span", { className: "ary-stats__skeleton", "aria-hidden": true }) : /* @__PURE__ */ jsx("span", { className: "ary-stats__value", children: s.value }),
-  s.hint && !loading && /* @__PURE__ */ jsx("span", { className: "ary-muted ary-small", children: s.hint })
-] }, s.label)) });
+  loading ? /* @__PURE__ */ jsx("span", { className: "ary-stats__skeleton", "aria-hidden": true }) : /* @__PURE__ */ jsx("span", { className: "ary-stats__value", children: s2.value }),
+  s2.hint && !loading && /* @__PURE__ */ jsx("span", { className: "ary-muted ary-small", children: s2.hint })
+] }, s2.label)) });
 function StatusTabs({ tabs, value, onChange, label }) {
   const at = tabs.findIndex((t) => t.value === value);
   function onKeyDown(e) {
@@ -246,7 +247,7 @@ function AppShell({ appName, storageKey, path, nav, bottomNav = [], user, userMe
     } catch {
     }
   }
-  const selected = [...nav.flatMap((s) => s.items), ...bottomNav].filter((n) => !n.external && (path === n.href || n.href !== "/" && path.startsWith(`${n.href}/`))).sort((a2, b2) => b2.href.length - a2.href.length)[0]?.href;
+  const selected = [...nav.flatMap((s2) => s2.items), ...bottomNav].filter((n) => !n.external && (path === n.href || n.href !== "/" && path.startsWith(`${n.href}/`))).sort((a3, b2) => b2.href.length - a3.href.length)[0]?.href;
   const brand = (small) => /* @__PURE__ */ jsx(Link, { href: "/", className: "brand", "aria-label": appName, children: logo?.(small) ?? /* @__PURE__ */ jsx("span", { className: small ? "mark" : "wordmark", children: /* @__PURE__ */ jsx(ArythmaticLogo, { mark: small }) }) });
   const links = (items) => items.map((n) => {
     const Tag = n.external ? "a" : Link;
@@ -277,9 +278,9 @@ function AppShell({ appName, storageKey, path, nav, bottomNav = [], user, userMe
         brand(collapsed),
         /* @__PURE__ */ jsx("button", { type: "button", className: "icon-btn collapse", "aria-label": collapsed ? labels.expandSidebar : labels.collapseSidebar, onClick: toggle, children: /* @__PURE__ */ jsx(Own, { name: collapsed ? "panelLeftOpen" : "panelLeftClose" }) })
       ] }),
-      /* @__PURE__ */ jsx("nav", { className: "nav", "aria-label": labels.mainNavigation, children: nav.map((s, i) => /* @__PURE__ */ jsxs("div", { className: "group", children: [
-        s.title && /* @__PURE__ */ jsx("div", { className: "section", children: /* @__PURE__ */ jsx("span", { className: "label", children: s.title }) }),
-        links(s.items)
+      /* @__PURE__ */ jsx("nav", { className: "nav", "aria-label": labels.mainNavigation, children: nav.map((s2, i) => /* @__PURE__ */ jsxs("div", { className: "group", children: [
+        s2.title && /* @__PURE__ */ jsx("div", { className: "section", children: /* @__PURE__ */ jsx("span", { className: "label", children: s2.title }) }),
+        links(s2.items)
       ] }, i)) }),
       /* @__PURE__ */ jsxs("div", { className: "bottom", children: [
         /* @__PURE__ */ jsx(Popover, { side: narrow ? "top" : "end", trigger: (p) => /* @__PURE__ */ jsxs("button", { type: "button", className: cx("item", p["aria-expanded"] && "active"), "aria-label": labels.appearance, title: collapsed ? labels.appearance : void 0, ...p, children: [
@@ -308,8 +309,10 @@ export {
   ErrorState,
   FilterBar,
   FilterChip,
+  G as GLASS_DEFAULTS,
+  a as GLASS_SELECTOR,
   I as Icon,
-  a as IconButton,
+  a2 as IconButton,
   MODES,
   MenuItems,
   b as Modal,
@@ -344,6 +347,7 @@ export {
   readTheme,
   relativeTime,
   saveTheme,
+  s as syncGlass,
   g as tagTone,
   tint,
   toDate,

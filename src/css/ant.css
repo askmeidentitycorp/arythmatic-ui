@@ -75,8 +75,12 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 .ant-drawer-content, .ant-modal .ant-modal-content { border-radius: var(--radius); }
 /* Glass: frost the pop-overs too */
 :root[data-style="glass"] :is(.ant-dropdown-menu, .ant-select-dropdown, .ant-popover-inner, .ant-picker-dropdown .ant-picker-panel-container) { -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
-/* Clay: puffy primary buttons */
-:root[data-style="clay"] .ant-btn-primary { box-shadow: 4px 4px 10px rgba(255, 170, 0, .35), inset 1px 1px 2px rgba(255, 255, 255, .35), inset -2px -2px 4px rgba(0, 0, 0, .12); }
+/* Clay and Glass: the look sits on the controls (tokens.css --fx-*). Scoped to those two, so Normal keeps Ant's own
+   button shadow. Text and link buttons stay flat: they are words, not objects. */
+:root:is([data-style="clay"], [data-style="glass"]) .ant-btn:not(.ant-btn-link, .ant-btn-text, :disabled) { box-shadow: var(--fx-raised); }
+:root:is([data-style="clay"], [data-style="glass"]) .ant-btn.ant-btn-primary:not(:disabled) { box-shadow: var(--fx-raised-accent); }
+:root:is([data-style="clay"], [data-style="glass"]) .ant-avatar { box-shadow: var(--fx-avatar); }
+:root:is([data-style="clay"], [data-style="glass"]) :is(.ant-segmented-item-selected, .ant-segmented-thumb, .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)) { box-shadow: var(--fx-raised); }
 .ant-dropdown .ant-dropdown-menu { border-radius: 12px; padding: 6px; }
 
 /* The assistant widget (<ary-tutor>) in the app's own colours and type */

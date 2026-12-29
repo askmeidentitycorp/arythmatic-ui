@@ -1,5 +1,7 @@
 import { applyTheme, antTheme, MODES, STYLES } from "./theme.js";
 import { antTokens, readTheme, saveTheme } from "./theme.js";
+import { s as syncGlass } from "./chunks/glass.js";
+import { G, a } from "./chunks/glass.js";
 import { u as useTheme } from "./chunks/useTheme.js";
 import { s } from "./chunks/useTheme.js";
 import { l as labels } from "./chunks/labels.js";
@@ -44,7 +46,10 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
     const theme$1 = useTheme();
     const style = computed(() => props.fixed ? "normal" : theme$1.style);
     const dark = computed(() => !props.fixed && theme$1.dark);
-    watchEffect(() => applyTheme(style.value, dark.value));
+    watchEffect(() => {
+      applyTheme(style.value, dark.value);
+      syncGlass(style.value === "glass");
+    });
     const config = computed(() => antTheme(style.value, dark.value, theme));
     const PICKERS = ["Select", "Cascader", "TreeSelect", "AutoComplete"];
     const renderEmpty = (name) => h2("div", { class: "ary-empty-quiet" }, PICKERS.includes(name ?? "") ? labels.noMatches : labels.nothingHere);
@@ -245,7 +250,7 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
     const route = useRoute();
     const selected = computed(() => {
       const hits = [...props.nav.flatMap((s2) => s2.items), ...props.bottomNav ?? []].flatMap((n) => n.to && (route.path === n.to || n.to !== "/" && route.path.startsWith(`${n.to}/`)) ? [n.to] : []);
-      return hits.sort((a, b) => b.length - a.length)[0];
+      return hits.sort((a2, b) => b.length - a2.length)[0];
     });
     function stored() {
       try {
@@ -934,16 +939,16 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
   },
   setup(__props) {
     const props = __props;
-    const shown = computed(() => props.actions.filter((a) => !a.hidden).sort((a, b) => Number(!!a.danger) - Number(!!b.danger)));
-    const items = computed(() => shown.value.flatMap((a, i) => {
-      const item = { key: a.key, label: a.label, title: a.title, disabled: a.disabled, danger: a.danger, icon: a.icon && (() => h2(a.icon)) };
-      return a.danger && i > 0 && !shown.value[i - 1].danger ? [{ type: "divider" }, item] : [item];
+    const shown = computed(() => props.actions.filter((a2) => !a2.hidden).sort((a2, b) => Number(!!a2.danger) - Number(!!b.danger)));
+    const items = computed(() => shown.value.flatMap((a2, i) => {
+      const item = { key: a2.key, label: a2.label, title: a2.title, disabled: a2.disabled, danger: a2.danger, icon: a2.icon && (() => h2(a2.icon)) };
+      return a2.danger && i > 0 && !shown.value[i - 1].danger ? [{ type: "divider" }, item] : [item];
     }));
     function run(key) {
-      const a = shown.value.find((x) => x.key === key);
-      if (!a || a.disabled) return;
-      if (a.confirm) confirmDanger({ ...a.confirm, onConfirm: a.onClick });
-      else a.onClick();
+      const a2 = shown.value.find((x) => x.key === key);
+      if (!a2 || a2.disabled) return;
+      if (a2.confirm) confirmDanger({ ...a2.confirm, onConfirm: a2.onClick });
+      else a2.onClick();
     }
     return (_ctx, _cache) => {
       return shown.value.length ? (openBlock(), createBlock(unref(Dropdown), {
@@ -1332,6 +1337,8 @@ export {
   _sfc_main$b as ErrorState,
   _sfc_main$f as FilterBar,
   _sfc_main$e as FilterChip,
+  G as GLASS_DEFAULTS,
+  a as GLASS_SELECTOR,
   _sfc_main$8 as IconButton,
   MODES,
   _sfc_main$1 as MoneyCell,
@@ -1364,6 +1371,7 @@ export {
   relativeTime,
   saveTheme,
   s as setupTheme,
+  syncGlass,
   g as tagTone,
   tint,
   toDate,
