@@ -1,6 +1,6 @@
 import { type ChartProps } from '../chartOption';
 declare const __VLS_export: import("vue").DefineComponent<ChartProps, {}, {}, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<ChartProps> & Readonly<{}>, {
-    type: "bar" | "line";
+    type: "line" | "bar";
     height: number;
     format: (v: number) => string;
 }, {}, {}, {}, string, import("vue").ComponentProvideOptions, false, {}, any>;

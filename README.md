@@ -13,7 +13,7 @@ See everything: `npm install && npm run dev`, then `/` for Vue and `/react.html`
 | `@arythmatic/ui/style.css` | For Vue: fonts, tokens, page defaults (`base.css`), Ant Design fixes, component styles | |
 | `@arythmatic/ui/scoped.css` | `style.css` without the page defaults: changes nothing outside `.ary-*` and `.ant-*` | |
 | `@arythmatic/ui/base.css` | Only the page defaults (see below) | |
-| `@arythmatic/ui/react` | The React components, plus everything in `theme` | React 19 and six Radix packages (see below) |
+| `@arythmatic/ui/react` | The React components, plus everything in `theme` | React 19 and seven Radix packages (see below); `/react/dates` also needs `react-day-picker` 9 and `@radix-ui/react-popover` |
 | `@arythmatic/ui/react/chart`, `/react/editor` | React `Chart`, `RichTextEditor` | ECharts; Tiptap 3, plus the Radix packages above (the editor's toolbar uses the React components) |
 | `@arythmatic/ui/react.css` | For React: fonts, tokens, component styles. No page defaults, so it sits beside Tailwind | |
 | `@arythmatic/ui/theme` | Read, save and apply a person's look (with the app's own theme names); `setAccent()` for a tenant's colour; `antTheme()` for Ant's ConfigProvider | Nothing: any app |
@@ -89,7 +89,9 @@ Learner and Connect brand each tenant. `setAccent('#2563eb')` (from `@arythmatic
 ## Set up a React app
 
 ```bash
-npm install @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-checkbox @radix-ui/react-switch @radix-ui/react-radio-group @radix-ui/react-tooltip
+npm install @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-checkbox @radix-ui/react-switch @radix-ui/react-radio-group @radix-ui/react-tooltip @radix-ui/react-dropdown-menu
+# and for @arythmatic/ui/react/dates
+npm install react-day-picker@9 @radix-ui/react-popover
 ```
 
 ```tsx
@@ -170,6 +172,21 @@ The messages are reactive, so a language switch re-renders them. For one part of
 **Tabs** (React): pills over panels, "Details, Activity, Files". To filter one list, use `StatusTabs`, which has no panels. Vue keeps Ant's `a-tabs`.
 
 **Checkbox, Switch, RadioGroup** (React): labelled, with `hint`, `error` and `disabled`. Amber when on, with a dark mark; the off edge is `--muted`, 3:1 on every surface. A Switch acts at once; in a form saved with a button, use a Checkbox. More than about six options, a `SelectField`. Vue keeps Ant's, restyled to match.
+## Navigation and data
+
+React needs `npm install @radix-ui/react-dropdown-menu` for `@arythmatic/ui/react` (DropdownMenu and RowActionsMenu sit on it), and `npm install react-day-picker@9 @radix-ui/react-popover` for the date pickers, which come from `@arythmatic/ui/react/dates`. Vue needs nothing new.
+
+| Component | Use it for | Not for | Replaces |
+|---|---|---|---|
+| `DataTable` (React) `sort`, `pageSize` | Sorting: give a column `sort: (a, b) => …` and the table sorts; `sort: true` with `sort`/`onSortChange` and the server sorts. Pages: `pageSize`; add `total`, `page`, `onPageChange` when the server pages. Headers are buttons with `aria-sort`. | Lists of cards: `Pagination` under a `CardGrid` | Sorting and page buttons each React app writes around its table |
+| `Pagination` (React) | Pages under any list: "1–20 of 128", previous and next, numbers with gaps, a page-size menu. "Page 3 of 7" on phones. | Infinite feeds; under 2 pages (it still shows "1–8 of 8") | Hand-built pagers in the React apps |
+| `DropdownMenu` (React) | A button's menu: groups with headings, separators, ticks (`type: 'checkbox'`, stays open), submenus, shortcuts, red rows last. Keyboard and typeahead from Radix. | Choosing a value in a form: `SelectField`. A row's ⋮: `RowActionsMenu`, which is now this menu with its old props | Hand-built menus: `Popover` + `MenuItems`, the learner dashboard's `DropdownMenu` in `HomePage.tsx` |
+| `DatePicker`, `DateRangePicker` (React) | A day, typed (in the reader's order, or 2026-12-24) or picked; `min`, `max`, `isDisabled`. Alt+↓ opens the calendar; arrows, Page Up and Page Down move. | Date and time together; a year or a month on its own | `<input type="date">` fields in the React apps |
+| `Breadcrumb` (React) | Where a page sits, in `PageHeader`'s `breadcrumb`. The last item is the page (`aria-current`); on phones the middle folds into "…". | A single back link: use a link | The learner dashboard's breadcrumb markup in `app/docs/[category]/page.tsx` and `CourseDetails.tsx` |
+| `Badge` (React) | A count or dot on an icon or button: `max` gives "99+"; `label` is what a screen reader hears. Tones `danger` (default), `brand`, `neutral`, `success`. | A row's state: `StatusPill`. Counts in tabs and the sidebar: they draw their own | Counts drawn with `ary-chip` or app CSS |
+| `CommandPalette` (Vue and React) | Ctrl+K (Cmd+K on a Mac) to jump or act: `commands` with `group`, `keywords`, `description`, `shortcut`, `icon`, `disabled`; `recentKey` remembers the last five; `:filter="false"` with `loading` and `query` for server results. `hotkey` changes or (null) removes the shortcut. Mount it once in the frame. | Searching a list's own rows: `FilterBar` | Meetings' `CommandPalette.vue` and the LMS dashboard's `SearchCommand.vue` with its store |
+
+In Vue, the date picker, menus, pagination, breadcrumb and badge are Ant's (`a-date-picker`, `a-dropdown`, `a-pagination`, `a-breadcrumb`, `a-badge`); `style.css` now gives them the React ones' look: round days, amber-filled current page and picked day, chevrons between crumbs.
 
 ## Design rules
 

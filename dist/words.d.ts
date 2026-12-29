@@ -52,6 +52,31 @@ export declare const words: {
     remove: string;
     notifications: string;
     dismiss: string;
+    pagination: string;
+    previousPage: string;
+    nextPage: string;
+    page: string;
+    /** "1–20 of 128": {from}, {to} and {total} are filled in */
+    rangeOf: string;
+    /** "Page 3 of 7" on phones */
+    pageOf: string;
+    perPage: string;
+    rowsPerPage: string;
+    breadcrumb: string;
+    showFullPath: string;
+    chooseDate: string;
+    startDate: string;
+    endDate: string;
+    previousMonth: string;
+    nextMonth: string;
+    months: string;
+    commandPalette: string;
+    searchCommands: string;
+    recent: string;
+    noResults: string;
+    toMove: string;
+    toChoose: string;
+    toClose: string;
 };
 export type Labels = typeof words;
 /** Which way the app's writing runs. 'rtl' mirrors the shell: the sidebar sits on the right. */

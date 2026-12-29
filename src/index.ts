@@ -33,3 +33,11 @@ export { default as Banner } from './components/Banner.vue'
 export { default as Field, type FieldAttrs } from './components/Field.vue'
 export { default as SelectField } from './components/SelectField.vue'
 export { default as Drawer } from './components/Drawer.vue'
+// navigation and data
+export { default as CommandPalette } from './components/CommandPalette.vue'
+export { groupCommands, hotkeyKeys, hotkeyMatches, type CommandGroup } from './commands'
+/** A command for the Vue CommandPalette: its `icon` is a component, e.g. svgIcon(raw). */
+export type Command = import('./commands').Command<import('vue').Component>
+export { clampPage, pageCount, pageItems, rangeText } from './paging'
+export { datePattern, formatDay, parseDay } from './dates'
+export { fixAnt, watchAnt } from './antA11y'

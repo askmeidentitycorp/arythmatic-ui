@@ -2,6 +2,7 @@ import bell from '@arythmatic/icons/svg/ui/Bell.svg?raw'
 import book from '@arythmatic/icons/svg/ui/BookOpen.svg?raw'
 import users from '@arythmatic/icons/svg/ui/Users.svg?raw'
 import layers from '@arythmatic/icons/svg/ui/Layers.svg?raw'
+import compass from '@arythmatic/icons/svg/ui/Compass.svg?raw'
 import '../src/css/fonts.css'
 import '../src/css/tokens.css'
 import '../src/css/components.css'
@@ -14,6 +15,7 @@ import { RichTextEditor } from '../src/react/editor'
 import { courses, message, months, overdue, paid, picture } from './data'
 import { Feedback } from './react-feedback'
 import { Checkbox, Drawer, RadioGroup, Switch, Tabs, type DrawerProps } from '../src/react'
+import { Navigation } from './ReactNavigation'
 
 // What Tailwind's reset gives the React apps
 document.head.insertAdjacentHTML('beforeend', '<style>*,::before,::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--font)}</style>')
@@ -148,9 +150,9 @@ function App() {
   return (
     <ThemeProvider storageKey="ary-ui.theme" link={stable}>
       <AppShell appName="Arythmatic UI" storageKey="ary-ui.collapsed" path={path} user={{ name: 'Asha Rao', sub: 'Admin' }} userMenu={[{ key: 'out', label: 'Sign out', onClick() {} }]}
-        nav={[{ title: 'React', items: [{ label: 'List page', href: '/', icon: <Icon svg={users} />, badge: 3 }, { label: 'Cards', href: '/courses', icon: <Icon svg={book} /> }, { label: 'Charts and more', href: '/rest', icon: <Icon svg={bell} /> }, { label: 'Feedback', href: '/feedback', icon: <Icon svg={bell} /> }, { label: 'Overlays and forms', href: '/overlays', icon: <Icon svg={layers} /> }] }]}
+        nav={[{ title: 'React', items: [{ label: 'List page', href: '/', icon: <Icon svg={users} />, badge: 3 }, { label: 'Cards', href: '/courses', icon: <Icon svg={book} /> }, { label: 'Charts and more', href: '/rest', icon: <Icon svg={bell} /> }, { label: 'Feedback', href: '/feedback', icon: <Icon svg={bell} /> }, { label: 'Overlays and forms', href: '/overlays', icon: <Icon svg={layers} /> }, { label: 'Navigation and data', href: '/nav', icon: <Icon svg={compass} /> }] }]}
         bottomNav={[{ label: 'Vue version', href: '/index.html', icon: <Icon svg={book} />, external: true }]}>
-        <div className="ary-page">{path === '/courses' ? <Courses /> : path === '/rest' ? <Rest /> : path === '/feedback' ? <Feedback /> : path === '/overlays' ? <Overlays /> : <People />}</div>
+        <div className="ary-page">{path === '/courses' ? <Courses /> : path === '/rest' ? <Rest /> : path === '/feedback' ? <Feedback /> : path === '/overlays' ? <Overlays /> : path === '/nav' ? <Navigation /> : <People />}</div>
       </AppShell>
     </ThemeProvider>
   )

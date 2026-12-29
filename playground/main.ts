@@ -15,6 +15,7 @@ import Feedback from './Feedback.vue'
 import Forms from './Forms.vue'
 import List from './List.vue'
 import Overlays from './Overlays.vue'
+import Navigation from './Navigation.vue'
 import States from './States.vue'
 
 setupTheme('ary-ui.theme')
@@ -24,5 +25,6 @@ createApp(App)
     { path: '/cards', component: Cards }, { path: '/charts', component: Charts }, { path: '/editor', component: EditorPage },
     { path: '/feedback', component: Feedback },
     { path: '/overlays', component: Overlays },
+    { path: '/navigation', component: Navigation },
   ] }))
   .mount('#app')

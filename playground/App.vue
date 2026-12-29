@@ -7,6 +7,7 @@ import pen from '@arythmatic/icons/svg/ui/PenLine.svg?raw'
 import code from '@arythmatic/icons/svg/ui/Code.svg?raw'
 import users from '@arythmatic/icons/svg/ui/Users.svg?raw'
 import layers from '@arythmatic/icons/svg/ui/Layers.svg?raw'
+import compass from '@arythmatic/icons/svg/ui/Compass.svg?raw'
 import { Menu } from 'ant-design-vue'
 import { AppShell, ThemeProvider, type NavSection } from '../src'
 import { svgIcon } from '../src/icons'
@@ -20,6 +21,7 @@ const nav: NavSection[] = [{ title: 'Components', items: [
   { to: '/states', label: 'States', icon: svgIcon(bell) },
   { to: '/feedback', label: 'Feedback', icon: svgIcon(bell) },
   { to: '/overlays', label: 'Overlays and fields', icon: svgIcon(layers) },
+  { to: '/navigation', label: 'Navigation and data', icon: svgIcon(compass) },
   { href: '/react.html', label: 'React version', icon: svgIcon(code) },
 ] }]
 </script>

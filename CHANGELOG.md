@@ -5,6 +5,13 @@ may break, and the entry says so with `BREAKING:`.
 
 ## Unreleased
 
+## 0.3.0
+
+- BREAKING (React): `@arythmatic/ui/react` also needs `@radix-ui/react-dropdown-menu` (DropdownMenu and RowActionsMenu sit on it). The date pickers are in `@arythmatic/ui/react/dates` and need `react-day-picker@9` and `@radix-ui/react-popover`.
+- Navigation and data: React `DataTable` sorts and pages, `Pagination` (and the page helpers), `DropdownMenu`, `Breadcrumb`, `Badge`, `DatePicker` and `DateRangePicker`, and a `CommandPalette` for Vue and React. Ant's pagination, breadcrumb, menus, dates, badges and sorters match the library; the count badge is the filled red, readable in every look. All of it reads `messages`.
+- Date boxes read days typed in a locale's own digits (٢٤/١٢/٢٠٢٦), and always show the Gregorian calendar the values are in.
+- Escape closes the innermost layer first: a Popover inside a Modal or Drawer, an Ant date picker inside a Vue Drawer. A React tooltip no longer opens when a script puts focus back on its button.
+- Vue `ThemeProvider` mends Ant markup that screen readers trip on and no prop reaches (`antA11y.ts`): the table's sort arrows, the pager's page-size select and the small pager's page box. Apps without `ThemeProvider` can call `watchAnt()` themselves.
 - BREAKING: `style.css` no longer styles the page itself (body, headings, selection, placeholders, reduced motion). Import `@arythmatic/ui/base.css` for those page defaults; `scoped.css` is new for apps that want only the library and Ant.
 - BREAKING: `--tile-bg` is removed (nothing read it).
 - One colour source, `src/tokens/tokens.json`; `npm run tokens` writes `tokens.css` and Ant's values. New `--surface-raised`, `--radius-control` and `--line-input` (3:1 field borders; Ant fields only, buttons keep the light edge). Muted text is 4.5:1 in Clay and Glass.

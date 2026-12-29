@@ -235,15 +235,6 @@ const MenuItems = ({ items, close }) => /* @__PURE__ */ jsx(Fragment, { children
   },
   m.key
 )) });
-function RowActionsMenu({ actions, label, className }) {
-  const [asking, setAsking] = useState(null);
-  const items = actions.filter((a) => !a.hidden).sort((a, b) => Number(!!a.danger) - Number(!!b.danger)).map((a) => a.confirm ? { ...a, onClick: () => setAsking(a) } : a);
-  if (!items.length) return null;
-  return /* @__PURE__ */ jsxs(Fragment, { children: [
-    /* @__PURE__ */ jsx(Popover, { menu: label, trigger: (p) => /* @__PURE__ */ jsx(IconButton, { ...p, label, className, icon: /* @__PURE__ */ jsx(Own, { name: "ellipsisVertical" }) }), children: (close) => /* @__PURE__ */ jsx(MenuItems, { items, close }) }),
-    asking && /* @__PURE__ */ jsx(ConfirmDanger, { ...asking.confirm, onConfirm: asking.onClick, onClose: () => setAsking(null) })
-  ] });
-}
 export {
   ArythmaticLogo as A,
   Button as B,
@@ -253,7 +244,6 @@ export {
   MenuItems as M,
   Own as O,
   Popover as P,
-  RowActionsMenu as R,
   SelectField as S,
   TextArea as T,
   IconButton as a,

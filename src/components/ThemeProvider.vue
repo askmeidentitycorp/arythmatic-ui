@@ -13,7 +13,8 @@
  */
 import { ConfigProvider, theme as ant } from 'ant-design-vue'
 import type { ThemeConfig } from 'ant-design-vue/es/config-provider/context'
-import { computed, h, watchEffect } from 'vue'
+import { computed, h, onBeforeUnmount, onMounted, watchEffect } from 'vue'
+import { watchAnt } from '../antA11y'
 import { syncGlass } from '../glass'
 import { provideDirection, provideMessages, useLabels } from '../locale'
 import { antTheme, applyDirection, applyTheme, setAccent, type ThemeAttrs } from '../theme'
@@ -39,6 +40,11 @@ watchEffect(() => applyDirection(props.direction))
 watchEffect(() => { if (props.accent !== undefined) setAccent(props.accent) })
 // The cast: ant-design-vue's types lack the Tabs tokens, which React's antd reads.
 const config = computed(() => antTheme(style.value, dark.value, ant, props.accent) as ThemeConfig)
+
+// Names and ARIA that Ant's own markup lacks (antA11y.ts)
+let stopAnt = () => {}
+onMounted(() => { stopAnt = watchAnt(() => labels) })
+onBeforeUnmount(() => stopAnt())
 
 const PICKERS = ['Select', 'Cascader', 'TreeSelect', 'AutoComplete']
 const renderEmpty = (name?: string) =>
