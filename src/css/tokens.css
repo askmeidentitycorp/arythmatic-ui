@@ -9,7 +9,7 @@
   /* Arythmatic brand type: Stack Sans Text for UI, Stack Sans Headline for headings, names and big numbers */
   --font: 'Stack Sans Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Stack Sans Headline', 'Stack Sans Text', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ary-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   /* ---- Normal · light (default): plain white canvas, Arythmatic amber accent ---- */
   --bg: #ffffff;
   --bg-art: none;
@@ -46,12 +46,12 @@
   --warning: #946000; /* 5.3:1 (was #b97400, 3.8:1) */
   --success: #22a06b;
   --radius: 16px;
-  --radius-sm: 12px;
+  --ary-radius-sm: 12px;
   --radius-control: 10px; /* inputs and selects */
   --card-border: 1px solid var(--line);
   --card-shadow: 0 1px 2px rgba(41, 34, 28, .04);
   --card-blur: none;
-  --shadow-sm: var(--card-shadow);
+  --ary-shadow-sm: var(--card-shadow);
   /* Clay and Glass put their effect on controls, not on every card (the Figma Meetings screens):
      --fx-raised for buttons, icon buttons and the selected tab or nav item; --fx-raised-accent for filled buttons;
      --fx-avatar for avatars. Normal has none. */
@@ -84,15 +84,15 @@
   --space-0: 0; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
   --space-6: 24px; --space-7: 32px; --space-8: 40px; --space-9: 48px; --space-10: 64px;
   /* Type: 7 sizes replace the 15 in use; line heights to match */
-  --text-xs: 12px; --text-sm: 13px; --text-md: 14px; --text-lg: 16px; --text-xl: 20px; --text-2xl: 24px; --text-3xl: 32px; --text-4xl: 44px;
-  --leading-tight: 1.2; --leading-normal: 1.5;
+  --ary-text-xs: 12px; --ary-text-sm: 13px; --ary-text-md: 14px; --ary-text-lg: 16px; --ary-text-xl: 20px; --ary-text-2xl: 24px; --ary-text-3xl: 32px; --ary-text-4xl: 44px;
+  --ary-leading-tight: 1.2; --ary-leading-normal: 1.5;
   --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
   /* Layers, in Ant Design's order so library and Ant overlays stack the same way */
   --z-raised: 1; --z-sticky: 20; --z-header: 30; --z-drawer: 1000; --z-modal: 1000; --z-dropdown: 1050;
   --z-tooltip: 1070; --z-toast: 1080;
   /* Motion */
   --dur-fast: 120ms; --dur-base: 200ms; --dur-slow: 320ms;
-  --ease-out: cubic-bezier(.2, .8, .2, 1); --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --ary-ease-out: cubic-bezier(.2, .8, .2, 1); --ary-ease-in-out: cubic-bezier(.4, 0, .2, 1);
   /* Breakpoints, for reference in JS (CSS media queries can't read variables): phone < 640, tablet < 1024 */
   --bp-sm: 640px; --bp-md: 1024px; --bp-lg: 1280px;
 }
@@ -161,7 +161,7 @@
   --dot-track: #e9e7e1;
   --chip-wash: rgba(247, 246, 242, .84);
   --radius: 24px;
-  --radius-sm: 16px;
+  --ary-radius-sm: 16px;
   --radius-control: 14px; /* inputs and selects */
   /* Cards stay flat; the clay is on the controls. Values are the Figma file's, one-to-one (Figma's shadow blur is
      CSS's blur radius): light from straight above, a bright inner edge on top, a shaded one below, a 1-2 px contact shadow. */
@@ -227,7 +227,7 @@
   --dot-track: rgba(41, 34, 28, .08);
   --chip-wash: rgba(255, 255, 255, .8);
   --radius: 20px;
-  --radius-sm: 14px;
+  --ary-radius-sm: 14px;
   --radius-control: 12px; /* inputs and selects */
   --card-border: 1px solid rgba(255, 255, 255, .95);
   --card-shadow: 0 1px 1px rgba(41, 34, 28, .03), 0 12px 32px -12px rgba(41, 34, 28, .16), inset 0 1px 0 #fff;

@@ -15,7 +15,7 @@ See everything: `npm install && npm run dev`, then `/` for Vue and `/react.html`
 | `@arythmatic/ui/base.css` | Only the page defaults (see below) | |
 | `@arythmatic/ui/react` | The React components, plus everything in `theme` | React 19 and seven Radix packages (see below); `/react/dates` also needs `react-day-picker` 9 and `@radix-ui/react-popover` |
 | `@arythmatic/ui/react/chart`, `/react/editor` | React `Chart`, `RichTextEditor` | ECharts; Tiptap 3, plus the Radix packages above (the editor's toolbar uses the React components) |
-| `@arythmatic/ui/react.css` | For React: fonts, tokens, component styles. No page defaults, so it sits beside Tailwind | |
+| `@arythmatic/ui/react.css` | For React: fonts, tokens, component styles. No page defaults, so it sits beside Tailwind (no variable shares a Tailwind 4 theme name; the ones that would are `--ary-text-*`, `--ary-leading-*`, `--ary-ease-*`) | |
 | `@arythmatic/ui/theme` | Read, save and apply a person's look (with the app's own theme names); `setAccent()` for a tenant's colour; `antTheme()` for Ant's ConfigProvider | Nothing: any app |
 | `@arythmatic/ui/tokens.css`, `/fonts.css` | Only the CSS variables; only the fonts | Nothing: any app |
 

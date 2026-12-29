@@ -4,7 +4,7 @@ import { expect, it } from 'vitest'
 
 const css = readFileSync('src/css/components.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
 
-it('no font size, layer or transition time is typed in: use --text-*, --z-*, --dur-*', () => {
+it('no font size, layer or transition time is typed in: use --ary-text-*, --z-*, --dur-*', () => {
   expect(css.match(/font-size:\s*\d+(\.\d+)?px/g)).toBeNull()
   expect(css.match(/z-index:\s*-?\d+/g)).toBeNull()
   expect(css.match(/transition(-duration)?:[^;}]*\d*\.?\d+m?s\b/g)).toBeNull()
