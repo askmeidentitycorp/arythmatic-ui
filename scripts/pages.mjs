@@ -66,7 +66,6 @@ try {
 // Known issues: printed on every run but not failing it, so the check is a signal from its first run. Each names the
 // page, the axe rule and where it gets fixed; take an entry out in the PR that fixes it (the run says when one is gone).
 const KNOWN = [
-  { path: '/', id: 'aria-conditional-attr', why: "Ant's aria-checked=\"mixed\" on the native Select all box; fixed by the feedback PR" },
   { path: '/forms', id: 'aria-required-attr', why: "Ant Switch and Select without a name; fixed by Field/SelectField in the overlays-forms PR" },
   { path: '/forms', id: 'aria-valid-attr-value', why: 'Ant Select inside a label-only FormItem; fixed in the overlays-forms PR' },
   { path: '/forms', id: 'button-name', why: 'Ant Switch without a name; fixed in the overlays-forms PR' },

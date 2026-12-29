@@ -53,6 +53,8 @@ export declare const labels: {
     imageText: string;
     apply: string;
     remove: string;
+    notifications: string;
+    dismiss: string;
 };
 export interface Theme extends ThemeChoice {
     dark: boolean;

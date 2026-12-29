@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { h, nextTick } from 'vue'
-import { ThemeProvider as VueThemeProvider, useTheme as useVueTheme } from '../src'
+import { SkeletonTable as VueSkeletonTable, Spinner as VueSpinner, ThemeProvider as VueThemeProvider, useTheme as useVueTheme } from '../src'
 import { ThemeProvider, useTheme } from '../src/react'
 
 const html = document.documentElement
@@ -37,7 +37,7 @@ it("React ThemeProvider also sets the app's style attribute, with 'solid' for No
 // ---- Words and direction ----
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { AppShell as VueAppShell, ErrorState as VueErrorState, labels as vueLabels, provideMessages } from '../src'
-import { AppShell, ErrorState, MessagesProvider } from '../src/react'
+import { Alert, AppShell, ErrorState, MessagesProvider, Spinner } from '../src/react'
 import { readFileSync } from 'node:fs'
 import { defineComponent } from 'vue'
 
@@ -88,4 +88,12 @@ it('the shell is laid out with logical properties, so rtl puts the sidebar on th
   expect(shell).toMatch(/border-inline-end/)
   // and nothing in the components uses a physical side
   expect(css).not.toMatch(/(^|[;{\s])(margin|padding|border)-(left|right)\s*:/)
+})
+
+it('feedback components read messages too (Vue and React)', () => {
+  const v = mount(VueThemeProvider, { props: { messages: { loading: 'Chargement' } }, slots: { default: () => [h(VueSpinner), h(VueSkeletonTable)] } })
+  expect(v.findAll('.ary-sr').map((s) => s.text())).toEqual(['Chargement', 'Chargement'])
+  render(<ThemeProvider storageKey="x" messages={{ loading: 'Laden', dismiss: 'Schließen' }}><Spinner /><Alert onDismiss={() => {}}>x</Alert></ThemeProvider>)
+  expect(screen.getByText('Laden')).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Schließen' })).toBeTruthy()
 })

@@ -15,6 +15,9 @@ may break, and the entry says so with `BREAKING:`.
 - `@arythmatic/ui/core` (no Ant, no vue-router) and `/shell` entries; `svgIcon` is exported.
 - The AppShell drawer traps focus on phones, and leaves keys to a dialog or popover opened from it.
 - Vue `confirmDanger` takes `cancelText`, and DataTable's actions header follows `messages`. `applyDirection()`: going back from `rtl` clears `dir`.
+- BREAKING (React): `@arythmatic/ui/react` and `/react/editor` import `@radix-ui/react-tooltip`; install it. jsdom tests that focus an `IconButton` need a `ResizeObserver` stub.
+- Feedback for Vue and React: `toast()` with one `ToastHost`, `Spinner`, `SkeletonText`/`Table`/`Cards`/`List`, `Banner`, React `Alert` and `Tooltip` (`IconButton` shows its name; `noTooltip` turns it off). Ant's alert, tooltip, spin and skeleton match. `StatusPill` tones `info`, `live`, `scheduled`, `soon`. All of it is in `/core` too, and reads `messages`.
+- DataTable's Select all box is a native indeterminate checkbox, which screen readers announce correctly.
 - Glass marks controls with `data-ary-glass`, so hover and route changes no longer drop the rim.
 - Spacing, type, layer and motion scales (`--space-*`, `--text-*`, `--z-*`, `--dur-*`, `--ease-*`) and a `--focus-ring` token at 3:1 or more on light and dark.
 - CI on every PR: type check, tests, build, `dist/` in step with `src/`, an axe check and screenshots of every playground page in all six looks, compared with `main`. Tagged versions publish to GitHub Packages.

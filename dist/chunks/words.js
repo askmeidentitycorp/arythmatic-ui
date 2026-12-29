@@ -48,7 +48,10 @@ const words = {
   imageAddress: "Image address (https://…)",
   imageText: "What the image shows",
   apply: "Apply",
-  remove: "Remove"
+  remove: "Remove",
+  // feedback
+  notifications: "Notifications",
+  dismiss: "Dismiss"
 };
 export {
   words as w

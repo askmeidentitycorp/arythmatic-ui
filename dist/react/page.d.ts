@@ -8,7 +8,7 @@ export declare const PageHeader: ({ title, summary, breadcrumb, actions }: {
     breadcrumb?: ReactNode;
     actions?: ReactNode;
 }) => import("react").JSX.Element;
-/** A row's state: a coloured dot on a soft tint. `color` for sets of stages with one colour each. */
+/** A row's state: a coloured dot on a soft tint. `color` for sets of stages with one colour each; `live` pulses (not with reduced motion). */
 export declare const StatusPill: ({ tone, color, children }: {
     tone?: PillTone;
     color?: string;

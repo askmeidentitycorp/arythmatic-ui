@@ -203,9 +203,6 @@ a.ary-person__name:focus-visible { outline: var(--focus-ring-width) solid var(--
 
 /* ---- DataTable ---- */
 .ary-table { overflow: hidden; }
-.ary-table__skeleton { display: flex; align-items: center; gap: var(--space-6); height: 52px; padding: 0 var(--space-4); border-top: 1px solid var(--line); }
-.ary-table__skeleton:first-of-type { border-top: 0; }
-.ary-table__skeleton i { height: 12px; border-radius: 6px; background: var(--surface-3); }
 
 /* ---- CardGrid, EntityCard ---- */
 .ary-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--ary-card-min, 280px), 100%), 1fr)); gap: var(--space-5); }
@@ -399,3 +396,109 @@ a.ary-person__name:focus-visible { outline: var(--focus-ring-width) solid var(--
 @media (prefers-reduced-transparency: reduce) {
   :root[data-style="glass"] :is([data-ary-glass="on"], [data-ary-glass="bend"]) { background-image: none !important; backdrop-filter: none !important; }
 }
+
+/* ---- feedback ---- */
+/* Toast, Spinner, Skeleton, Tooltip, Alert, Banner and the live StatusPill. Only the variables: no colours, sizes or layers of their own. */
+
+/* The small round close button toasts, alerts and banners share */
+.ary-dismiss { flex: none; display: grid; place-items: center; width: var(--space-6); height: var(--space-6); padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--muted); font-size: var(--text-lg); cursor: pointer; }
+.ary-dismiss:hover { background: var(--hover); color: var(--ink); }
+:is(.ary-dismiss, .ary-toast__action):focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-width); }
+@media (pointer: coarse) { .ary-dismiss { width: var(--space-8); height: var(--space-8); } }
+
+/* ---- Toast ---- */
+.ary-toasts { position: fixed; z-index: var(--z-toast); inset-block-end: var(--space-6); inset-inline-end: var(--space-6);
+  width: min(calc(var(--space-10) * 6), calc(100vw - var(--space-7))); pointer-events: none; font-family: var(--font); }
+.ary-toasts__list { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.ary-toast { pointer-events: auto; display: flex; align-items: flex-start; gap: var(--space-3); box-sizing: border-box; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  background: var(--surface-solid); color: var(--text); border: var(--card-border); border-radius: var(--radius-sm); box-shadow: var(--shadow-pop);
+  font-size: var(--text-md); line-height: var(--leading-normal); animation: ary-toast-in var(--dur-base) var(--ease-out); }
+/* Glass: frosted, like its menus */
+:root[data-style="glass"] .ary-toast { background: var(--surface); -webkit-backdrop-filter: var(--card-blur); backdrop-filter: var(--card-blur); }
+@keyframes ary-toast-in { from { opacity: 0; transform: translateY(var(--space-2)); } }
+.ary-toast__icon { flex: none; display: grid; place-items: center; width: var(--space-6); height: var(--space-6); border-radius: 50%; font-size: var(--text-md); }
+.ary-toast.info .ary-toast__icon { background: var(--tint-2); color: var(--tint-2-ink); }
+.ary-toast.success .ary-toast__icon { background: var(--up-bg); color: var(--up-fg); }
+.ary-toast.warning .ary-toast__icon { background: var(--primary-soft); color: var(--warning); }
+.ary-toast.error .ary-toast__icon { background: var(--down-bg); color: var(--down-fg); }
+@media (prefers-reduced-motion: reduce) { .ary-toast { animation: none; } }
+/* The first line sits level with the icon */
+.ary-toast__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); padding-block-start: calc((var(--space-6) - var(--text-md) * var(--leading-normal)) / 2); overflow-wrap: anywhere; }
+.ary-toast__title { color: var(--ink); font-weight: var(--weight-semibold); }
+.ary-toast__desc { color: var(--text-2); font-size: var(--text-sm); }
+.ary-toast__action { flex: none; align-self: center; }
+@media (max-width: 640px) {
+  .ary-toasts { inset-inline: var(--space-4); inset-block-end: var(--space-4); width: auto; }
+}
+
+/* ---- Spinner ---- */
+.ary-spin { display: inline-grid; place-items: center; vertical-align: middle; color: var(--primary-ink); }
+.ary-spin__ring { display: block; width: var(--space-6); height: var(--space-6); box-sizing: border-box; border: 2px solid var(--line-strong); border-top-color: currentColor;
+  border-radius: 50%; animation: ary-spin calc(var(--dur-slow) * 2.5) linear infinite; }
+.ary-spin.sm .ary-spin__ring { width: var(--space-4); height: var(--space-4); }
+.ary-spin.lg .ary-spin__ring { width: var(--space-8); height: var(--space-8); border-width: 3px; }
+@media (prefers-reduced-motion: reduce) { .ary-spin__ring { animation-duration: calc(var(--dur-slow) * 10); } }
+
+/* ---- Skeleton ---- */
+/* Grey shapes where content will be; a soft light sweeps across them, and holds still for reduced motion. */
+.ary-skel { display: block; flex: none; height: var(--space-3); border-radius: 999px; background-color: var(--surface-3);
+  background-image: linear-gradient(90deg, transparent 33%, color-mix(in srgb, var(--text) 7%, transparent) 50%, transparent 67%);
+  background-size: 300% 100%; background-repeat: no-repeat; animation: ary-shimmer calc(var(--dur-slow) * 5) var(--ease-in-out) infinite; }
+@keyframes ary-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.ary-skel.title { height: var(--space-4); }
+.ary-skel.round { width: var(--space-6); height: var(--space-6); border-radius: 50%; }
+.ary-skel.round.lg { width: var(--space-8); height: var(--space-8); }
+.ary-skel.block { border-radius: 0; height: auto; }
+.ary-skel-row { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.ary-skel-text { display: flex; flex-direction: column; gap: var(--space-2); }
+.ary-skel-text .ary-skel { width: 100%; }
+/* Rows as tall as DataTable's */
+.ary-skel-table__row { display: flex; align-items: center; gap: var(--space-6); min-height: var(--space-8); padding: var(--space-2) var(--space-3); box-sizing: border-box; border-top: 1px solid var(--line); }
+.ary-skel-table__row.head { border-top: 0; }
+.ary-skel-table__row.head .ary-skel { height: var(--space-2); }
+.ary-skel-table__cell { flex: 1; display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.ary-skel-table__cell:first-child { flex: 2; }
+.ary-skel-card:hover { box-shadow: var(--card-shadow); }
+.ary-skel-list__row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; }
+.ary-skel-list__row + .ary-skel-list__row { border-top: 1px solid var(--line); }
+.ary-skel-list__text { flex: 1; display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .ary-skel { animation: none; } }
+
+/* ---- Tooltip (React; Vue's a-tooltip gets the same look in ant.css) ---- */
+.ary-tooltip { z-index: var(--z-tooltip); max-width: calc(var(--space-10) * 4); box-sizing: border-box; padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm);
+  background: var(--ink); color: var(--bg); box-shadow: var(--shadow-pop); font-family: var(--font); font-size: var(--text-sm); line-height: var(--leading-normal);
+  overflow-wrap: break-word; animation: ary-tooltip-in var(--dur-fast) var(--ease-out); }
+.ary-tooltip__arrow { fill: var(--ink); }
+@keyframes ary-tooltip-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ary-tooltip { animation: none; } }
+
+/* ---- Alert, Banner ---- */
+.ary-alert { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2) var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); color: var(--text); font-size: var(--text-md); line-height: var(--leading-normal); }
+.ary-alert__icon { display: flex; align-items: center; height: calc(var(--text-md) * var(--leading-normal)); font-size: var(--text-lg); }
+.ary-alert__text { flex: 1 1 calc(var(--space-10) * 3); display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.ary-alert__title { color: var(--ink); font-weight: var(--weight-semibold); }
+.ary-alert__action { display: flex; flex-wrap: wrap; gap: var(--space-2); align-self: center; }
+.ary-alert .ary-dismiss { margin-block: calc((var(--text-md) * var(--leading-normal) - var(--space-6)) / 2); }
+.ary-banner { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--line); color: var(--text);
+  font-family: var(--font); font-size: var(--text-md); line-height: var(--leading-normal); }
+.ary-banner__inner { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-3); min-width: 0; text-align: center; }
+.ary-banner__icon { font-size: var(--text-lg); }
+.ary-banner__action { display: inline-flex; gap: var(--space-2); }
+/* One colour per tone, shared: a tint behind, the stronger shade on the icon. Text stays --text, readable on every tint. */
+:is(.ary-alert, .ary-banner).info { background: var(--tint-2); }
+:is(.ary-alert, .ary-banner).success { background: var(--up-bg); }
+:is(.ary-alert, .ary-banner).warning { background: var(--primary-soft); }
+:is(.ary-alert, .ary-banner).error { background: var(--down-bg); }
+:is(.ary-alert, .ary-banner).info :is(.ary-alert__icon, .ary-banner__icon) { color: var(--tint-2-ink); }
+:is(.ary-alert, .ary-banner).success :is(.ary-alert__icon, .ary-banner__icon) { color: var(--up-fg); }
+:is(.ary-alert, .ary-banner).warning :is(.ary-alert__icon, .ary-banner__icon) { color: var(--warning); }
+:is(.ary-alert, .ary-banner).error :is(.ary-alert__icon, .ary-banner__icon) { color: var(--down-fg); }
+:is(.ary-alert, .ary-banner, .ary-toast) .ary-dismiss { color: var(--text-2); }
+
+/* ---- StatusPill: live ---- */
+.ary-pill.live { text-transform: uppercase; letter-spacing: .04em; }
+.ary-pill.live::before { animation: ary-live calc(var(--dur-slow) * 5) var(--ease-out) infinite; }
+@keyframes ary-live { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 60%, transparent); } to { box-shadow: 0 0 0 var(--space-1) transparent; } }
+@media (prefers-reduced-motion: reduce) { .ary-pill.live::before { animation: none; } }

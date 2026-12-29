@@ -4,7 +4,11 @@ const toneColor = {
   neutral: "var(--muted)",
   warn: "var(--warning)",
   danger: "var(--danger)",
-  brand: "var(--primary)"
+  brand: "var(--primary)",
+  info: "var(--tint-2-ink)",
+  live: "var(--danger)",
+  scheduled: "var(--primary)",
+  soon: "var(--warning)"
 };
 const UNITS = [
   ["year", 365 * 24 * 3600],

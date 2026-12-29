@@ -11,6 +11,7 @@ import App from './App.vue'
 import Cards from './Cards.vue'
 import Charts from './Charts.vue'
 import EditorPage from './EditorPage.vue'
+import Feedback from './Feedback.vue'
 import Forms from './Forms.vue'
 import List from './List.vue'
 import States from './States.vue'
@@ -20,5 +21,6 @@ createApp(App)
   .use(createRouter({ history: createWebHashHistory(), routes: [
     { path: '/', component: List }, { path: '/forms', component: Forms }, { path: '/states', component: States },
     { path: '/cards', component: Cards }, { path: '/charts', component: Charts }, { path: '/editor', component: EditorPage },
+    { path: '/feedback', component: Feedback },
   ] }))
   .mount('#app')

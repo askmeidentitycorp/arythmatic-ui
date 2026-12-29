@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { compactCount, distParts, exactDateTime, initials, money, percent, personColor, relativeTime, tint, toDate, toneColor, type DistPart, type PillTone } from '../format'
 import { Button, cx, MenuItems, Own, Popover, RowActionsMenu, type RowAction } from './basics'
+import { SkeletonTable } from './skeleton'
 import { useLabels, useLink } from './theme'
 
 /** The top of every page: title, one line saying what it holds right now, actions. */
@@ -15,9 +16,9 @@ export const PageHeader = ({ title, summary, breadcrumb, actions }: { title: str
   </header>
 )
 
-/** A row's state: a coloured dot on a soft tint. `color` for sets of stages with one colour each. */
+/** A row's state: a coloured dot on a soft tint. `color` for sets of stages with one colour each; `live` pulses (not with reduced motion). */
 export const StatusPill = ({ tone = 'neutral', color, children }: { tone?: PillTone; color?: string; children: ReactNode }) =>
-  <span className="ary-pill" style={{ backgroundColor: color ?? toneColor[tone] }}><span className="ary-pill__text">{children}</span></span>
+  <span className={cx('ary-pill', tone === 'live' && 'live')} style={{ backgroundColor: color ?? toneColor[tone] }}><span className="ary-pill__text">{children}</span></span>
 
 export interface StatCard { label: string; value: string | number; hint?: string; /** Good or bad, not the sign: fewer refunds is `up` */ trend?: { text: string; direction: 'up' | 'down' | 'flat' } }
 export const StatCards = ({ stats, loading }: { stats: StatCard[]; loading?: boolean }) => (
@@ -260,14 +261,7 @@ export function DataTable<T>({ rows = [], rowKey, columns, loading, error, error
 }) {
   const labels = useLabels()
   if (error) return <ErrorState title={errorTitle} message={error} retrying={loading} onRetry={onRetry} />
-  if (!rows.length && loading) {
-    return (
-      <div className="ary-surface ary-table" aria-busy>
-        <span className="ary-sr">{labels.loading}</span>
-        {Array.from({ length: 6 }, (_, i) => <div key={i} className="ary-table__skeleton" aria-hidden><i style={{ width: '32%' }} /><i style={{ width: '18%' }} /><i style={{ width: '14%' }} /></div>)}
-      </div>
-    )
-  }
+  if (!rows.length && loading) return <SkeletonTable columns={Math.min(6, Math.max(1, columns.length || 4))} />
   if (!rows.length) return <div className="ary-surface ary-table">{empty ?? <EmptyState title={labels.nothingHere} />}</div>
   const keys = rows.map(rowKey)
   const on = new Set(selected)
