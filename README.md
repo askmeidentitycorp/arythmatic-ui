@@ -163,4 +163,10 @@ The messages are reactive, so a language switch re-renders them. For one part of
 
 1. Edit `src/`. **Colours live in one place, `src/tokens/tokens.json`** (one block per look, plus the shared scales; `$comment` lines become the CSS comments). `npm run tokens` writes `src/css/tokens.css` and `src/tokens/generated.ts` (Ant's values, chart and avatar colours) from it, and `npm run build` does it first. Never edit those two files by hand: a test fails if they don't match the JSON, if a hex colour is typed into the TypeScript, or if text gets too faint.
 2. Look at it with `npm run dev` in all three styles, light and dark, and at phone width.
-3. `npm test && npm run build`, then commit `src/` and `dist/` together (apps install `dist/` straight from the tag) and tag a new version.
+3. `npm test && npm run build`, then commit `src/` and `dist/` together (apps install `dist/` straight from the tag). `npm run pages` checks every playground page in all six looks with axe and saves screenshots in `shots/`.
+4. Add a line under **Unreleased** in `CHANGELOG.md`. Start it with `BREAKING:` if apps must change code.
+5. Open a PR to `main`; nothing goes to `main` directly. CI runs the type check, tests, build, a check that `dist/` was rebuilt, and the page check, and attaches before-and-after screenshots of every look ("visual-diff").
+
+**Releasing:** bump `version` in `package.json`, move the Unreleased notes under the new version in `CHANGELOG.md`, merge, then tag `vX.Y.Z` on `main`. The Release workflow publishes it to GitHub Packages as `@askmeidentitycorp/arythmatic-ui` and makes a GitHub release. Versions follow semver; before 1.0 a minor version may break, and says so in the changelog.
+
+**Asking for something:** open an issue (component request or bug). A component a second app needs moves into the library rather than being copied.

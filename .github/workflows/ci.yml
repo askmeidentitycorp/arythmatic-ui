@@ -1,0 +1,56 @@
+# Every PR and every push to main: type check, tests, build, dist/ in step with src/, then every playground page
+# in all six looks (axe accessibility check and screenshots). On a PR the screenshots are compared with main's,
+# and the changed ones are attached to the run as "visual-diff".
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # main too, for the screenshot comparison
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run type-check
+      - run: npm test
+      - run: npm run build
+      - name: dist/ matches src/
+        # Apps install dist/ straight from the tag, so a PR that changes src/ must commit the rebuilt dist/ too.
+        run: |
+          if [ -n "$(git status --porcelain -- dist)" ]; then
+            echo "::error::dist/ is out of date. Run npm run build and commit dist/ with src/."
+            git status --short -- dist
+            exit 1
+          fi
+      - run: npx playwright install --with-deps chromium
+      - name: Pages in all six looks
+        run: node scripts/pages.mjs --out shots/after
+      - name: Screenshots of main, for comparison
+        if: github.event_name == 'pull_request' && !cancelled()
+        run: |
+          git worktree add ../base "origin/${{ github.base_ref }}"
+          cd ../base && npm ci && node "$GITHUB_WORKSPACE/scripts/pages.mjs" --out "$GITHUB_WORKSPACE/shots/before" --no-axe || true
+      - name: Compare
+        if: github.event_name == 'pull_request' && !cancelled()
+        run: |
+          node scripts/diff-shots.mjs shots/before shots/after shots/diff
+          cat shots/diff/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: visual-diff
+          path: shots/
+          retention-days: 14
