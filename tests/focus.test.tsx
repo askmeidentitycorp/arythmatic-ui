@@ -19,7 +19,8 @@ it.each(looks)('the focus ring is 3:1 on every surface: %s, dark %s', (style, da
 
 it('every outline is the ring, or none where a parent shows it', () => {
   // Where the outline is off, the ring is drawn on the thing around it: the card, the search box, the editor.
-  const OFF_OK = ['.ary-card__title a', '.ary-search input', '.ary-editor__content .tiptap']
+  // Dialog and drawer boxes only take focus from script on the way to their first field, which shows the ring.
+  const OFF_OK = ['.ary-card__title a', '.ary-search input', '.ary-editor__content .tiptap', '.ary-modal', '.ary-drawer', '.ary-drawer__panel']
   for (const [file, css] of Object.entries(sheets)) for (const { sel, body } of ruleList(css)) {
     const outline = body.match(/(?:^|;)\s*outline:\s*([^;!]+)/)?.[1]?.trim()
     if (!outline) continue

@@ -26,3 +26,6 @@ export { default as SkeletonTable } from './components/SkeletonTable.vue';
 export { default as SkeletonCards } from './components/SkeletonCards.vue';
 export { default as SkeletonList } from './components/SkeletonList.vue';
 export { default as Banner } from './components/Banner.vue';
+export { default as Field, type FieldAttrs } from './components/Field.vue';
+export { default as SelectField } from './components/SelectField.vue';
+export { default as Drawer } from './components/Drawer.vue';

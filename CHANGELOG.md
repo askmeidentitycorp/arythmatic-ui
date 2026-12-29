@@ -18,6 +18,8 @@ may break, and the entry says so with `BREAKING:`.
 - BREAKING (React): `@arythmatic/ui/react` and `/react/editor` import `@radix-ui/react-tooltip`; install it. jsdom tests that focus an `IconButton` need a `ResizeObserver` stub.
 - Feedback for Vue and React: `toast()` with one `ToastHost`, `Spinner`, `SkeletonText`/`Table`/`Cards`/`List`, `Banner`, React `Alert` and `Tooltip` (`IconButton` shows its name; `noTooltip` turns it off). Ant's alert, tooltip, spin and skeleton match. `StatusPill` tones `info`, `live`, `scheduled`, `soon`. All of it is in `/core` too, and reads `messages`.
 - DataTable's Select all box is a native indeterminate checkbox, which screen readers announce correctly.
+- BREAKING (React): `Modal` is on Radix Dialog, and React apps install `@radix-ui/react-dialog`, `-tabs`, `-checkbox`, `-switch` and `-radio-group` (optional peers). New props: `description`, `size`, `labelledBy`, `ariaLabel`, `initialFocusRef`, `closeOnBackdrop`; `title` is optional.
+- `Drawer` for Vue and React (a bottom sheet on phones), React `Tabs`, `Checkbox`, `Switch`, `RadioGroup`, Vue `Field` and `SelectField` that name Ant's controls. Ant's checkbox, radio and switch match; the indeterminate box is filled so its mark reads in dark looks. `Popover` follows its trigger on scroll.
 - Glass marks controls with `data-ary-glass`, so hover and route changes no longer drop the rim.
 - Spacing, type, layer and motion scales (`--space-*`, `--text-*`, `--z-*`, `--dur-*`, `--ease-*`) and a `--focus-ring` token at 3:1 or more on light and dark.
 - CI on every PR: type check, tests, build, `dist/` in step with `src/`, an axe check and screenshots of every playground page in all six looks, compared with `main`. Tagged versions publish to GitHub Packages.

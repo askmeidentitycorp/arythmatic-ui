@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Alert, Button, Card, Checkbox, DatePicker, Form, FormItem, Input, Modal, RadioButton, RadioGroup, Segmented, Select, Space, Switch, TabPane, Tabs, Tag } from 'ant-design-vue'
+import { Alert, Button, Card, Checkbox, DatePicker, Form, FormItem, Input, Modal, RadioButton, RadioGroup, Segmented, Space, Switch, TabPane, Tabs, Tag } from 'ant-design-vue'
 import { ref } from 'vue'
-import { PageHeader } from '../src'
+import { Field, PageHeader, SelectField } from '../src'
 
 const open = ref(false)
 const seg = ref('Week')
+const on = ref(true)
 </script>
 
 <template>
@@ -13,7 +14,7 @@ const seg = ref('Week')
     <Space wrap>
       <Button type="primary">Primary</Button><Button>Default</Button><Button danger>Danger</Button><Button type="primary" danger>Delete</Button>
       <Button type="link">Link</Button><Button type="primary" disabled>Disabled</Button><Button @click="open = true">Open modal</Button>
-      <Checkbox checked>Checked</Checkbox><Switch checked /><Segmented v-model:value="seg" :options="['Day', 'Week', 'Month']" />
+      <Checkbox :checked="true">Checked</Checkbox><Field v-slot="f" label="Switch"><Switch v-bind="f" v-model:checked="on" /></Field><Segmented v-model:value="seg" :options="['Day', 'Week', 'Month']" />
       <RadioGroup value="a" button-style="solid"><RadioButton value="a">Solid</RadioButton><RadioButton value="b">Radio</RadioButton></RadioGroup>
     </Space>
     <p style="margin-top: 16px"><Tag v-for="c in ['gold', 'orange', 'volcano', 'green', 'lime', 'cyan', 'blue', 'red']" :key="c" :color="c">{{ c }}</Tag></p>
@@ -22,8 +23,8 @@ const seg = ref('Week')
   <Card title="Form" style="margin-top: 20px">
     <Form layout="vertical" style="max-width: 420px">
       <FormItem label="Name"><Input placeholder="Asha Rao" /></FormItem>
-      <FormItem label="Plan"><Select placeholder="Pick one" :options="[{ value: 1, label: 'Starter' }, { value: 2, label: 'Pro' }]" /></FormItem>
-      <FormItem label="No options"><Select placeholder="Opens an empty list" :options="[]" /></FormItem>
+      <SelectField label="Plan" placeholder="Pick one" :options="[{ value: 1, label: 'Starter' }, { value: 2, label: 'Pro' }]" style="margin-bottom: 24px" />
+      <SelectField label="No options" placeholder="Opens an empty list" :options="[]" style="margin-bottom: 24px" />
       <FormItem label="Starts" validate-status="error" help="Pick a date after today."><DatePicker style="width: 100%" /></FormItem>
     </Form>
     <Alert type="warning" show-icon message="Your trial ends in 3 days." />

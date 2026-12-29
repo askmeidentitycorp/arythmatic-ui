@@ -1,5 +1,6 @@
 "use client";
 import { jsx, Fragment, jsxs } from "react/jsx-runtime";
+import * as Dialog from "@radix-ui/react-dialog";
 import { useState, useRef, useEffect, useId } from "react";
 import { l as logo } from "./logo.js";
 import { s as sized, a as svg } from "./svg.js";
@@ -84,47 +85,70 @@ function SelectField({ label, hint, error, className, ...rest }) {
   const f = useField({ hint, error });
   return /* @__PURE__ */ jsx(FieldBox, { ...f, ...{ label, hint, error }, children: /* @__PURE__ */ jsx("select", { id: f.id, className: cx("ary-input", className), "aria-invalid": !!error || void 0, "aria-describedby": f.note, ...rest }) });
 }
-function Modal({ open, title, onClose, footer, children }) {
-  const ref = useRef(null);
-  const id = useId();
-  const labels = useLabels();
-  useEffect(() => {
-    const d = ref.current;
-    if (!d || !open) return;
-    const before = document.activeElement;
-    d.showModal();
-    d.querySelector("[data-first], input:not(:disabled), select:not(:disabled), textarea:not(:disabled)")?.focus();
-    return () => {
-      d.close();
-      before?.focus();
-    };
-  }, [open]);
-  if (!open) return null;
-  return /* @__PURE__ */ jsx(
-    "dialog",
-    {
-      ref,
-      className: "ary-modal",
-      "aria-labelledby": id,
-      onCancel: (e) => {
-        if (e.target === e.currentTarget) {
-          e.preventDefault();
-          onClose();
-        }
-      },
-      onMouseDown: (e) => {
-        if (e.target === e.currentTarget) onClose();
-      },
-      children: /* @__PURE__ */ jsxs("div", { className: "ary-modal__box", children: [
-        /* @__PURE__ */ jsxs("div", { className: "ary-modal__head", children: [
-          /* @__PURE__ */ jsx("h2", { id, children: title }),
-          /* @__PURE__ */ jsx(IconButton, { label: labels.close, size: "small", icon: /* @__PURE__ */ jsx(Own, { name: "x" }), onClick: onClose })
-        ] }),
-        children,
-        footer && /* @__PURE__ */ jsx("div", { className: "ary-modal__foot", children: footer })
-      ] })
+const FIRST_FIELD = "[data-first], input:not(:disabled), select:not(:disabled), textarea:not(:disabled)";
+function useDialogFocus(initialFocusRef) {
+  const before = useRef(null);
+  return {
+    onOpenAutoFocus(e) {
+      e.preventDefault();
+      before.current = document.activeElement;
+      const box = e.currentTarget;
+      (initialFocusRef?.current ?? box.querySelector(FIRST_FIELD) ?? box).focus();
+    },
+    // Back to whatever was focused, even with no Radix trigger (Radix alone would drop it on <body>).
+    onCloseAutoFocus(e) {
+      e.preventDefault();
+      if (before.current?.isConnected) before.current.focus();
     }
-  );
+  };
+}
+const openPopover = (el) => {
+  const p = el?.closest("[popover]");
+  try {
+    return p?.matches(":popover-open") ? p : null;
+  } catch {
+    return null;
+  }
+};
+function useDialogContent({ labelledBy, ariaLabel, initialFocusRef, closeOnBackdrop = true }) {
+  return {
+    ...useDialogFocus(initialFocusRef),
+    ...labelledBy && { "aria-labelledby": labelledBy },
+    ...ariaLabel && { "aria-label": ariaLabel },
+    // Toasts sit above dialogs and stay clickable: a press on one (its ✕, its action) is not a press on the dimmed page.
+    onPointerDownOutside: (e) => {
+      if (!closeOnBackdrop || e.target instanceof Element && e.target.closest(".ary-toasts")) e.preventDefault();
+    },
+    // Radix takes Escape first (capture, on the document); a Popover open inside the dialog closes before the dialog does.
+    onEscapeKeyDown: (e) => {
+      const pop = openPopover(document.activeElement);
+      if (pop) {
+        e.preventDefault();
+        pop.hidePopover();
+      }
+    }
+  };
+}
+const DialogTitles = ({ title, description }) => /* @__PURE__ */ jsxs("div", { className: "ary-dialog__titles", children: [
+  title != null && /* @__PURE__ */ jsx(Dialog.Title, { children: title }),
+  description != null && /* @__PURE__ */ jsx(Dialog.Description, { className: "ary-dialog__description", children: description })
+] });
+function Modal({ size = "middle", ...p }) {
+  const { open, onClose, title, description, footer, className, children } = p;
+  const labels = useLabels();
+  return /* @__PURE__ */ jsx(Dialog.Root, { open, onOpenChange: (o) => {
+    if (!o) onClose();
+  }, children: /* @__PURE__ */ jsxs(Dialog.Portal, { children: [
+    /* @__PURE__ */ jsx(Dialog.Overlay, { className: "ary-overlay" }),
+    /* @__PURE__ */ jsx(Dialog.Content, { className: cx("ary-modal", size !== "middle" && size, className), ...useDialogContent(p), children: /* @__PURE__ */ jsxs("div", { className: "ary-modal__box", children: [
+      /* @__PURE__ */ jsxs("div", { className: cx("ary-modal__head", title == null && "bare"), children: [
+        /* @__PURE__ */ jsx(DialogTitles, { title, description }),
+        /* @__PURE__ */ jsx(Dialog.Close, { asChild: true, children: /* @__PURE__ */ jsx(IconButton, { label: labels.close, size: "small", icon: /* @__PURE__ */ jsx(Own, { name: "x" }) }) })
+      ] }),
+      children,
+      footer && /* @__PURE__ */ jsx("div", { className: "ary-modal__foot", children: footer })
+    ] }) })
+  ] }) });
 }
 function ConfirmDanger({ title, content, okText, onConfirm, onClose }) {
   const [busy, setBusy] = useState(false);
@@ -172,7 +196,11 @@ function Popover({ trigger, children, side = "bottom", menu }) {
     el.querySelector("[role=menuitem]:not(:disabled)")?.focus();
     const close = () => el.hidePopover();
     addEventListener("resize", close);
-    return () => removeEventListener("resize", close);
+    addEventListener("scroll", place, { capture: true, passive: true });
+    return () => {
+      removeEventListener("resize", close);
+      removeEventListener("scroll", place, { capture: true });
+    };
   }, [open, id, side]);
   function onKeyDown(e) {
     if (!menu || !["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
@@ -220,6 +248,7 @@ export {
   ArythmaticLogo as A,
   Button as B,
   ConfirmDanger as C,
+  DialogTitles as D,
   Icon as I,
   MenuItems as M,
   Own as O,
@@ -231,5 +260,6 @@ export {
   Modal as b,
   cx as c,
   TextField as d,
-  Tooltip as e
+  Tooltip as e,
+  useDialogContent as u
 };

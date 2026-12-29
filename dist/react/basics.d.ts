@@ -1,4 +1,4 @@
-import { type ComponentProps, type ReactNode } from 'react';
+import { type ComponentProps, type ReactNode, type RefObject } from 'react';
 import { type SvgName } from '../svg';
 export declare const cx: (...names: (string | false | null | undefined)[]) => string;
 /** An SVG string from @arythmatic/icons: <Icon svg={bell} />. Decorative; name the button or link around it. */
@@ -43,14 +43,48 @@ export declare function TextField({ label, hint, error, className, ...rest }: Fi
 export declare function TextArea({ label, hint, error, className, ...rest }: FieldOwn & ComponentProps<'textarea'>): import("react").JSX.Element;
 /** The browser's own select, with <option>s as children. */
 export declare function SelectField({ label, hint, error, className, ...rest }: FieldOwn & ComponentProps<'select'>): import("react").JSX.Element;
-/** A dialog over the page: <Modal open={open} title="Rename" onClose={close} footer={<Button variant="primary">Save</Button>}>…</Modal>. Escape and the backdrop close it. */
-export declare function Modal({ open, title, onClose, footer, children }: {
+export declare function useDialogFocus(initialFocusRef?: RefObject<HTMLElement | null>): {
+    onOpenAutoFocus(e: Event): void;
+    onCloseAutoFocus(e: Event): void;
+};
+/** What Modal and Drawer share: how they're named, and how they close. */
+export interface DialogProps {
     open: boolean;
-    title: string;
     onClose: () => void;
+    /** The heading, and the dialog's name. Leave out only with `labelledBy` or `ariaLabel`. */
+    title?: ReactNode;
+    /** A sentence under the title, read out with it */
+    description?: ReactNode;
+    /** id of your own heading inside, in place of `title` */
+    labelledBy?: string;
+    /** A name for a dialog with no heading, such as a search palette */
+    ariaLabel?: string;
+    /** Gets focus on open, in place of the first field */
+    initialFocusRef?: RefObject<HTMLElement | null>;
+    /** false: a click on the dimmed page doesn't close it (Escape and ✕ still do) */
+    closeOnBackdrop?: boolean;
     footer?: ReactNode;
+    className?: string;
     children?: ReactNode;
-}): import("react").JSX.Element | null;
+}
+export declare function useDialogContent({ labelledBy, ariaLabel, initialFocusRef, closeOnBackdrop }: DialogProps): {
+    onPointerDownOutside: (e: Event) => void;
+    onEscapeKeyDown: (e: globalThis.KeyboardEvent) => void;
+    'aria-label'?: string | undefined;
+    'aria-labelledby'?: string | undefined;
+    onOpenAutoFocus(e: Event): void;
+    onCloseAutoFocus(e: Event): void;
+};
+/** The title and description, for Modal and Drawer */
+export declare const DialogTitles: ({ title, description }: Pick<DialogProps, "title" | "description">) => import("react").JSX.Element;
+/**
+ * A dialog over the page: <Modal open={open} title="Rename" onClose={close} footer={<Button variant="primary">Save</Button>}>…</Modal>.
+ * Escape, the ✕ and the dimmed page close it; Tab stays inside; focus starts on the first field (or `initialFocusRef`) and goes back after.
+ * Only the top one of several closes on Escape.
+ */
+export declare function Modal({ size, ...p }: DialogProps & {
+    size?: 'small' | 'middle' | 'large';
+}): import("react").JSX.Element;
 export interface DangerConfirm {
     title: string; /** What will happen, in a sentence */
     content?: string; /** The verb: "Delete user", never "OK" */

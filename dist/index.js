@@ -1,7 +1,7 @@
-import { Modal, theme, ConfigProvider, Input, Button, Dropdown, Menu, Table, Tooltip } from "ant-design-vue";
+import { Modal, theme, ConfigProvider, Input, Button, Dropdown, Menu, Table, Tooltip, Select, Drawer } from "ant-design-vue";
 import { l as labels, a as provideMessages, p as provideDirection, b as useLabels } from "./chunks/locale.js";
 import { u } from "./chunks/locale.js";
-import { h, defineComponent, computed, watchEffect, openBlock, createBlock, unref, withCtx, renderSlot, ref, watch, onBeforeUnmount, createElementBlock, createVNode, createCommentVNode, createTextVNode, toDisplayString, useModel, normalizeClass, createElementVNode, Fragment, mergeModels, useSlots, useAttrs, mergeProps, createSlots, renderList, normalizeProps, guardReactiveProps, resolveDynamicComponent, withModifiers, normalizeStyle, withDirectives, vModelCheckbox } from "vue";
+import { h, defineComponent, computed, watchEffect, openBlock, createBlock, unref, withCtx, renderSlot, ref, watch, onBeforeUnmount, createElementBlock, createVNode, createCommentVNode, createTextVNode, toDisplayString, useModel, normalizeClass, createElementVNode, Fragment, mergeModels, useSlots, useAttrs, mergeProps, createSlots, renderList, normalizeProps, guardReactiveProps, resolveDynamicComponent, withModifiers, normalizeStyle, withDirectives, vModelCheckbox, useId, onMounted, nextTick } from "vue";
 import { s as syncGlass } from "./chunks/glass.js";
 import { G, a } from "./chunks/glass.js";
 import { e as applyTheme, d as applyDirection, f as setAccent, b as antTheme } from "./chunks/theme.js";
@@ -9,13 +9,14 @@ import { M, S, a as a2, c, r, s, t } from "./chunks/theme.js";
 import { u as useTheme } from "./chunks/useTheme.js";
 import { s as s2 } from "./chunks/useTheme.js";
 import { _, a as a3 } from "./chunks/AppShell.vue_vue_type_script_setup_true_lang.js";
-import { e as IconSearch, f as IconChevronDown, g as IconX, h as IconAlert, i as IconRefresh, j as IconEllipsis, a as _sfc_main$d } from "./chunks/PersonAvatar.vue_vue_type_script_setup_true_lang.js";
+import { e as IconSearch, f as IconChevronDown, g as IconX, h as IconAlert, i as IconRefresh, j as IconEllipsis, a as _sfc_main$g } from "./chunks/PersonAvatar.vue_vue_type_script_setup_true_lang.js";
 import { _ as _2, s as s3 } from "./chunks/PersonAvatar.vue_vue_type_script_setup_true_lang.js";
-import { j as _sfc_main$a, c as _sfc_main$b, n as _sfc_main$c } from "./chunks/Banner.vue_vue_type_script_setup_true_lang.js";
+import { j as _sfc_main$d, c as _sfc_main$e, n as _sfc_main$f } from "./chunks/Banner.vue_vue_type_script_setup_true_lang.js";
 import { _ as _3, a as a4, b, d, e, f, g, h as h2, i, k, l, m, o, p } from "./chunks/Banner.vue_vue_type_script_setup_true_lang.js";
 import { RouterLink } from "vue-router";
 import { b as tint, i as initials } from "./chunks/focusTrap.js";
 import { c as c2, d as d2, e as e2, h as h3, m as m2, p as p2, a as a5, r as r2, t as t2, f as f2, g as g2, j } from "./chunks/focusTrap.js";
+import { e as anyShown } from "./chunks/feedbackSvg.js";
 import { T, t as t3 } from "./chunks/feedbackSvg.js";
 function confirmDanger({ onConfirm, ...options }) {
   Modal.confirm({
@@ -41,7 +42,7 @@ const actionsColumn = (width = 56, title = labels.actions) => ({
   align: "center",
   fixed: "right"
 });
-const _sfc_main$9 = /* @__PURE__ */ defineComponent({
+const _sfc_main$c = /* @__PURE__ */ defineComponent({
   __name: "ThemeProvider",
   props: {
     fixed: { type: Boolean },
@@ -89,12 +90,12 @@ const _sfc_main$9 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$5 = { class: "ary-surface ary-filters" };
-const _hoisted_2$5 = {
+const _hoisted_1$7 = { class: "ary-surface ary-filters" };
+const _hoisted_2$7 = {
   key: 2,
   class: "ary-filters__end"
 };
-const _sfc_main$8 = /* @__PURE__ */ defineComponent({
+const _sfc_main$b = /* @__PURE__ */ defineComponent({
   __name: "FilterBar",
   props: {
     search: { default: void 0 },
@@ -123,7 +124,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
     }
     onBeforeUnmount(() => clearTimeout(timer));
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", _hoisted_1$5, [
+      return openBlock(), createElementBlock("div", _hoisted_1$7, [
         __props.search !== void 0 ? (openBlock(), createBlock(unref(Input), {
           key: 0,
           class: "ary-filters__search",
@@ -151,20 +152,20 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
           ]),
           _: 1
         })) : createCommentVNode("", true),
-        _ctx.$slots.end ? (openBlock(), createElementBlock("div", _hoisted_2$5, [
+        _ctx.$slots.end ? (openBlock(), createElementBlock("div", _hoisted_2$7, [
           renderSlot(_ctx.$slots, "end")
         ])) : createCommentVNode("", true)
       ]);
     };
   }
 });
-const _hoisted_1$4 = {
+const _hoisted_1$6 = {
   type: "button",
   class: "ary-filter__btn ary-filter__pick",
   "aria-haspopup": "menu"
 };
-const _hoisted_2$4 = ["aria-label"];
-const _sfc_main$7 = /* @__PURE__ */ defineComponent({
+const _hoisted_2$6 = ["aria-label"];
+const _sfc_main$a = /* @__PURE__ */ defineComponent({
   __name: "FilterChip",
   props: /* @__PURE__ */ mergeModels({
     label: {},
@@ -194,7 +195,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
             }, null, 8, ["items", "selected-keys"])
           ]),
           default: withCtx(() => [
-            createElementVNode("button", _hoisted_1$4, [
+            createElementVNode("button", _hoisted_1$6, [
               createTextVNode(toDisplayString(__props.label), 1),
               current.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
                 _cache[2] || (_cache[2] = createTextVNode(": ", -1)),
@@ -212,15 +213,15 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
           onClick: _cache[1] || (_cache[1] = ($event) => model.value = null)
         }, [
           createVNode(unref(IconX))
-        ], 8, _hoisted_2$4)) : createCommentVNode("", true)
+        ], 8, _hoisted_2$6)) : createCommentVNode("", true)
       ], 2);
     };
   }
 });
-const _hoisted_1$3 = ["aria-label"];
-const _hoisted_2$3 = { "aria-live": "polite" };
-const _hoisted_3$2 = { class: "ary-bulk__count" };
-const _sfc_main$6 = /* @__PURE__ */ defineComponent({
+const _hoisted_1$5 = ["aria-label"];
+const _hoisted_2$5 = { "aria-live": "polite" };
+const _hoisted_3$4 = { class: "ary-bulk__count" };
+const _sfc_main$9 = /* @__PURE__ */ defineComponent({
   __name: "BulkActionBar",
   props: {
     count: {}
@@ -236,8 +237,8 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
         role: "region",
         "aria-label": unref(labels2).actions
       }, [
-        createElementVNode("span", _hoisted_2$3, [
-          createElementVNode("b", _hoisted_3$2, toDisplayString(__props.count), 1),
+        createElementVNode("span", _hoisted_2$5, [
+          createElementVNode("b", _hoisted_3$4, toDisplayString(__props.count), 1),
           createTextVNode(" " + toDisplayString(unref(labels2).selected), 1)
         ]),
         renderSlot(_ctx.$slots, "default"),
@@ -251,16 +252,16 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
           ]),
           _: 1
         })
-      ], 8, _hoisted_1$3)) : createCommentVNode("", true);
+      ], 8, _hoisted_1$5)) : createCommentVNode("", true);
     };
   }
 });
-const _hoisted_1$2 = {
+const _hoisted_1$4 = {
   class: "ary-error",
   role: "alert"
 };
-const _hoisted_2$2 = { class: "ary-error__text" };
-const _sfc_main$5 = /* @__PURE__ */ defineComponent({
+const _hoisted_2$4 = { class: "ary-error__text" };
+const _sfc_main$8 = /* @__PURE__ */ defineComponent({
   __name: "ErrorState",
   props: {
     title: {},
@@ -271,9 +272,9 @@ const _sfc_main$5 = /* @__PURE__ */ defineComponent({
   setup(__props) {
     const labels2 = useLabels();
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", _hoisted_1$2, [
+      return openBlock(), createElementBlock("div", _hoisted_1$4, [
         createVNode(unref(IconAlert), { class: "ary-error__icon" }),
-        createElementVNode("div", _hoisted_2$2, [
+        createElementVNode("div", _hoisted_2$4, [
           createElementVNode("strong", null, toDisplayString(__props.title ?? unref(labels2).loadFailed), 1),
           createElementVNode("span", null, toDisplayString(__props.message ?? unref(labels2).loadFailedHint), 1)
         ]),
@@ -294,7 +295,7 @@ const _sfc_main$5 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_main$4 = /* @__PURE__ */ defineComponent({
+const _sfc_main$7 = /* @__PURE__ */ defineComponent({
   ...{ inheritAttrs: false },
   __name: "DataTable",
   props: {
@@ -334,13 +335,13 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
       onCleanup(() => watcher.disconnect());
     }, { flush: "post" });
     return (_ctx, _cache) => {
-      return __props.error ? (openBlock(), createBlock(_sfc_main$5, {
+      return __props.error ? (openBlock(), createBlock(_sfc_main$8, {
         key: 0,
         title: __props.errorTitle,
         message: __props.error,
         retrying: __props.loading,
         "on-retry": __props.onRetry
-      }, null, 8, ["title", "message", "retrying", "on-retry"])) : none.value && __props.loading ? (openBlock(), createBlock(_sfc_main$a, {
+      }, null, 8, ["title", "message", "retrying", "on-retry"])) : none.value && __props.loading ? (openBlock(), createBlock(_sfc_main$d, {
         key: 1,
         columns: skeletonColumns.value
       }, null, 8, ["columns"])) : (openBlock(), createElementBlock("div", {
@@ -350,7 +351,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
         class: "ary-surface ary-table"
       }, [
         none.value ? renderSlot(_ctx.$slots, "empty", {}, () => [
-          createVNode(_sfc_main$b, {
+          createVNode(_sfc_main$e, {
             title: unref(labels2).nothingHere
           }, null, 8, ["title"])
         ], void 0, 0) : (openBlock(), createBlock(unref(Table), mergeProps({
@@ -375,7 +376,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_main$3 = /* @__PURE__ */ defineComponent({
+const _sfc_main$6 = /* @__PURE__ */ defineComponent({
   ...{ inheritAttrs: false },
   __name: "IconButton",
   props: {
@@ -408,7 +409,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_main$2 = /* @__PURE__ */ defineComponent({
+const _sfc_main$5 = /* @__PURE__ */ defineComponent({
   __name: "RowActionsMenu",
   props: {
     actions: {},
@@ -442,7 +443,7 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
           }, null, 8, ["items"])
         ]),
         default: withCtx(() => [
-          createVNode(_sfc_main$3, {
+          createVNode(_sfc_main$6, {
             label: __props.label,
             tooltip: unref(labels2).moreActions,
             icon: unref(IconEllipsis),
@@ -458,22 +459,22 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$1 = ["src"];
-const _hoisted_2$1 = {
+const _hoisted_1$3 = ["src"];
+const _hoisted_2$3 = {
   class: "ary-card__initials",
   "aria-hidden": "true"
 };
-const _hoisted_3$1 = {
+const _hoisted_3$3 = {
   key: 0,
   class: "ary-card__cover-label ary-ellipsis"
 };
-const _hoisted_4$1 = { class: "ary-card__head" };
-const _hoisted_5$1 = { class: "ary-card__tools" };
-const _hoisted_6 = {
+const _hoisted_4$2 = { class: "ary-card__head" };
+const _hoisted_5$2 = { class: "ary-card__tools" };
+const _hoisted_6$1 = {
   key: 0,
   class: "ary-card__check"
 };
-const _hoisted_7 = ["aria-label"];
+const _hoisted_7$1 = ["aria-label"];
 const _hoisted_8 = { class: "ary-card__body" };
 const _hoisted_9 = ["title"];
 const _hoisted_10 = {
@@ -488,7 +489,7 @@ const _hoisted_12 = {
   key: 2,
   class: "ary-card__foot"
 };
-const _sfc_main$1 = /* @__PURE__ */ defineComponent({
+const _sfc_main$4 = /* @__PURE__ */ defineComponent({
   __name: "EntityCard",
   props: /* @__PURE__ */ mergeModels({
     title: {},
@@ -533,19 +534,19 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
             alt: "",
             loading: "lazy",
             onError: _cache[0] || (_cache[0] = ($event) => broken.value = true)
-          }, null, 40, _hoisted_1$1)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-            createElementVNode("span", _hoisted_2$1, toDisplayString(unref(initials)(__props.title)), 1),
-            __props.coverLabel ? (openBlock(), createElementBlock("span", _hoisted_3$1, toDisplayString(__props.coverLabel), 1)) : createCommentVNode("", true)
+          }, null, 40, _hoisted_1$3)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
+            createElementVNode("span", _hoisted_2$3, toDisplayString(unref(initials)(__props.title)), 1),
+            __props.coverLabel ? (openBlock(), createElementBlock("span", _hoisted_3$3, toDisplayString(__props.coverLabel), 1)) : createCommentVNode("", true)
           ], 64))
         ], 4)) : createCommentVNode("", true),
-        createElementVNode("div", _hoisted_4$1, [
+        createElementVNode("div", _hoisted_4$2, [
           __props.variant === "file" ? (openBlock(), createElementBlock("span", {
             key: 0,
             class: "ary-card__tile",
             style: normalizeStyle(colors.value),
             "aria-hidden": "true"
           }, toDisplayString(__props.fileType), 5)) : createCommentVNode("", true),
-          __props.status ? (openBlock(), createBlock(_sfc_main$c, {
+          __props.status ? (openBlock(), createBlock(_sfc_main$f, {
             key: 1,
             tone: __props.status.tone,
             color: __props.status.color
@@ -555,17 +556,17 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["tone", "color"])) : createCommentVNode("", true),
-          createElementVNode("span", _hoisted_5$1, [
-            __props.selectable ? (openBlock(), createElementBlock("label", _hoisted_6, [
+          createElementVNode("span", _hoisted_5$2, [
+            __props.selectable ? (openBlock(), createElementBlock("label", _hoisted_6$1, [
               withDirectives(createElementVNode("input", {
                 "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => selected.value = $event),
                 type: "checkbox",
                 "aria-label": `${unref(labels2).select}: ${__props.title}`
-              }, null, 8, _hoisted_7), [
+              }, null, 8, _hoisted_7$1), [
                 [vModelCheckbox, selected.value]
               ])
             ])) : createCommentVNode("", true),
-            createVNode(_sfc_main$2, {
+            createVNode(_sfc_main$5, {
               class: "ary-card__menu",
               actions: __props.actions,
               label: `${unref(labels2).actions}: ${__props.title}`
@@ -607,18 +608,18 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1 = {
+const _hoisted_1$2 = {
   key: 0,
   class: "ary-muted"
 };
-const _hoisted_2 = {
+const _hoisted_2$2 = {
   key: 1,
   class: "ary-person"
 };
-const _hoisted_3 = { class: "ary-person__text" };
-const _hoisted_4 = ["title"];
-const _hoisted_5 = ["title"];
-const _sfc_main = /* @__PURE__ */ defineComponent({
+const _hoisted_3$2 = { class: "ary-person__text" };
+const _hoisted_4$1 = ["title"];
+const _hoisted_5$1 = ["title"];
+const _sfc_main$3 = /* @__PURE__ */ defineComponent({
   __name: "PersonCell",
   props: {
     name: {},
@@ -628,12 +629,12 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
   },
   setup(__props) {
     return (_ctx, _cache) => {
-      return !__props.name ? (openBlock(), createElementBlock("span", _hoisted_1, "—")) : (openBlock(), createElementBlock("span", _hoisted_2, [
-        createVNode(_sfc_main$d, {
+      return !__props.name ? (openBlock(), createElementBlock("span", _hoisted_1$2, "—")) : (openBlock(), createElementBlock("span", _hoisted_2$2, [
+        createVNode(_sfc_main$g, {
           name: __props.name,
           src: __props.avatar
         }, null, 8, ["name", "src"]),
-        createElementVNode("span", _hoisted_3, [
+        createElementVNode("span", _hoisted_3$2, [
           __props.to ? (openBlock(), createBlock(unref(RouterLink), {
             key: 0,
             to: __props.to,
@@ -648,14 +649,306 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
             key: 1,
             class: "ary-person__name ary-ellipsis",
             title: __props.name
-          }, toDisplayString(__props.name), 9, _hoisted_4)),
+          }, toDisplayString(__props.name), 9, _hoisted_4$1)),
           __props.sub ? (openBlock(), createElementBlock("span", {
             key: 2,
             class: "ary-muted ary-small ary-ellipsis",
             title: __props.sub
-          }, toDisplayString(__props.sub), 9, _hoisted_5)) : createCommentVNode("", true)
+          }, toDisplayString(__props.sub), 9, _hoisted_5$1)) : createCommentVNode("", true)
         ])
       ]));
+    };
+  }
+});
+const _hoisted_1$1 = ["for"];
+const _hoisted_2$1 = {
+  key: 0,
+  class: "ary-field__required",
+  "aria-hidden": "true"
+};
+const _hoisted_3$1 = ["id"];
+const _sfc_main$2 = /* @__PURE__ */ defineComponent({
+  __name: "Field",
+  props: {
+    label: {},
+    hint: {},
+    error: {},
+    required: { type: Boolean },
+    id: {}
+  },
+  setup(__props) {
+    const props = __props;
+    const auto = useId();
+    const control = computed(() => props.id ?? `ary-field-${auto}`);
+    const note = computed(() => props.error || props.hint ? `${control.value}-note` : void 0);
+    const attrs = computed(() => ({
+      id: control.value,
+      "aria-describedby": note.value,
+      "aria-invalid": props.error ? "true" : void 0,
+      "aria-required": props.required ? "true" : void 0,
+      status: props.error ? "error" : void 0
+    }));
+    const root = ref();
+    function fix() {
+      const el = root.value?.querySelector(`[id="${control.value}"]`);
+      if (!el) return;
+      for (const name of ["aria-describedby", "aria-invalid", "aria-required"]) {
+        const v = attrs.value[name];
+        if (v === void 0) {
+          if (el.hasAttribute(name)) el.removeAttribute(name);
+        } else if (el.getAttribute(name) !== v) el.setAttribute(name, v);
+      }
+    }
+    let watcher;
+    onMounted(() => {
+      fix();
+      watcher = new MutationObserver(fix);
+      if (root.value) watcher.observe(root.value, { subtree: true, childList: true, attributes: true, attributeFilter: ["id", "aria-describedby", "aria-invalid", "aria-required"] });
+    });
+    onBeforeUnmount(() => watcher?.disconnect());
+    watch(attrs, fix, { flush: "post" });
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("div", {
+        ref_key: "root",
+        ref: root,
+        class: normalizeClass(["ary-field", { invalid: !!__props.error }])
+      }, [
+        createElementVNode("label", { for: control.value }, [
+          createTextVNode(toDisplayString(__props.label), 1),
+          __props.required ? (openBlock(), createElementBlock("span", _hoisted_2$1, "*")) : createCommentVNode("", true)
+        ], 8, _hoisted_1$1),
+        renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps(attrs.value))),
+        note.value ? (openBlock(), createElementBlock("span", {
+          key: 0,
+          id: note.value,
+          class: normalizeClass({ error: !!__props.error })
+        }, toDisplayString(__props.error || __props.hint), 11, _hoisted_3$1)) : createCommentVNode("", true)
+      ], 2);
+    };
+  }
+});
+const _sfc_main$1 = /* @__PURE__ */ defineComponent({
+  ...{ inheritAttrs: false },
+  __name: "SelectField",
+  props: /* @__PURE__ */ mergeModels({
+    label: {},
+    hint: {},
+    error: {},
+    required: { type: Boolean },
+    id: {}
+  }, {
+    "value": {},
+    "valueModifiers": {}
+  }),
+  emits: ["update:value"],
+  setup(__props) {
+    const props = __props;
+    const value = useModel(__props, "value");
+    const open = ref(false);
+    const box = ref();
+    function set(el, name, v) {
+      if (v === void 0) {
+        if (el.hasAttribute(name)) el.removeAttribute(name);
+      } else if (el.getAttribute(name) !== v) el.setAttribute(name, v);
+    }
+    function fix() {
+      const input = box.value?.querySelector('[role="combobox"]');
+      if (!input) return;
+      set(input, "aria-expanded", String(open.value));
+      const list = document.getElementById(input.getAttribute("aria-controls") ?? "");
+      if (!open.value || !list) {
+        set(input, "aria-owns", void 0);
+        set(input, "aria-activedescendant", void 0);
+      }
+    }
+    let watcher;
+    onMounted(() => {
+      fix();
+      watcher = new MutationObserver(fix);
+      if (box.value) watcher.observe(box.value, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-owns", "aria-activedescendant", "aria-expanded"] });
+    });
+    onBeforeUnmount(() => watcher?.disconnect());
+    watch(open, fix, { flush: "post" });
+    return (_ctx, _cache) => {
+      return openBlock(), createBlock(_sfc_main$2, normalizeProps(guardReactiveProps(props)), {
+        default: withCtx((f3) => [
+          createElementVNode("div", {
+            ref_key: "box",
+            ref: box,
+            class: "ary-select-field"
+          }, [
+            createVNode(unref(Select), mergeProps(_ctx.$attrs, {
+              id: f3.id,
+              status: f3.status,
+              value: value.value,
+              "onUpdate:value": _cache[0] || (_cache[0] = ($event) => value.value = $event),
+              onDropdownVisibleChange: _cache[1] || (_cache[1] = ($event) => open.value = $event)
+            }), null, 16, ["id", "status", "value"])
+          ], 512)
+        ]),
+        _: 1
+      }, 16);
+    };
+  }
+});
+const _hoisted_1 = ["aria-modal", "aria-labelledby", "aria-describedby"];
+const _hoisted_2 = { class: "ary-drawer__head" };
+const _hoisted_3 = { class: "ary-dialog__titles" };
+const _hoisted_4 = ["id"];
+const _hoisted_5 = ["id"];
+const _hoisted_6 = { class: "ary-drawer__body" };
+const _hoisted_7 = {
+  key: 0,
+  class: "ary-drawer__foot"
+};
+const stack = [];
+const _sfc_main = /* @__PURE__ */ defineComponent({
+  ...{ inheritAttrs: false },
+  __name: "Drawer",
+  props: /* @__PURE__ */ mergeModels({
+    title: {},
+    description: {},
+    side: { default: "right" },
+    size: { default: "middle" },
+    phoneSheet: { type: Boolean, default: true },
+    initialFocus: {},
+    closeOnBackdrop: { type: Boolean, default: true }
+  }, {
+    "open": { type: Boolean, ...{ required: true } },
+    "openModifiers": {}
+  }),
+  emits: ["update:open"],
+  setup(__props) {
+    const labels2 = useLabels();
+    const props = __props;
+    const open = useModel(__props, "open");
+    const SIZES = { small: "22.5rem", middle: "30rem", large: "45rem" };
+    const id = `ary-drawer-${useId()}`;
+    const panel = ref();
+    const phoneQuery = typeof window !== "undefined" ? window.matchMedia?.("(max-width: 640px)") : void 0;
+    const phone = ref(!!phoneQuery?.matches);
+    const onPhone = (e3) => {
+      phone.value = e3.matches;
+    };
+    phoneQuery?.addEventListener("change", onPhone);
+    const placement = computed(() => props.phoneSheet && phone.value ? "bottom" : props.side);
+    const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
+    const FIRST_FIELD = "[data-first], input:not(:disabled), select:not(:disabled), textarea:not(:disabled)";
+    let before = null;
+    function focusIn(el, tries = 30) {
+      if (!open.value || el.contains(document.activeElement)) return;
+      const first = props.initialFocus && el.querySelector(props.initialFocus) || el.querySelector(FIRST_FIELD) || el;
+      first.focus();
+      if (!el.contains(document.activeElement) && tries > 0) requestAnimationFrame(() => focusIn(el, tries - 1));
+    }
+    watch([open, panel], ([isOpen, el], [wasOpen]) => {
+      if (isOpen && el && (!wasOpen || !before)) {
+        before ??= document.activeElement;
+        nextTick(() => focusIn(el));
+      } else if (!isOpen && wasOpen) {
+        const back = before;
+        before = null;
+        if (back?.isConnected) back.focus();
+      }
+    }, { flush: "post" });
+    const me = Symbol(id);
+    function onEscape(e3) {
+      if (e3.key !== "Escape" || e3.defaultPrevented || stack[stack.length - 1] !== me) return;
+      const t4 = e3.target;
+      if (t4?.getAttribute?.("aria-expanded") === "true") return;
+      if (t4?.closest?.(".ant-modal-wrap")) return;
+      if (anyShown(".ant-picker-dropdown")) return;
+      open.value = false;
+    }
+    watch(open, (isOpen) => {
+      const i2 = stack.indexOf(me);
+      if (isOpen && i2 < 0) {
+        stack.push(me);
+        document.addEventListener("keydown", onEscape);
+      }
+      if (!isOpen && i2 >= 0) {
+        stack.splice(i2, 1);
+        document.removeEventListener("keydown", onEscape);
+      }
+    }, { immediate: true });
+    onBeforeUnmount(() => {
+      const i2 = stack.indexOf(me);
+      if (i2 >= 0) stack.splice(i2, 1);
+      document.removeEventListener("keydown", onEscape);
+      phoneQuery?.removeEventListener("change", onPhone);
+    });
+    function onKeydown(e3) {
+      const box = e3.currentTarget;
+      if (e3.key !== "Tab") return;
+      const all = [...box.querySelectorAll(FOCUSABLE)].filter((el) => el.checkVisibility?.() ?? true).sort((a6, b2) => a6.compareDocumentPosition(b2) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+      if (!all.length) {
+        e3.preventDefault();
+        return;
+      }
+      const first = all[0], last = all[all.length - 1];
+      if (e3.shiftKey && (document.activeElement === first || document.activeElement === box)) {
+        e3.preventDefault();
+        last.focus();
+      } else if (!e3.shiftKey && document.activeElement === last) {
+        e3.preventDefault();
+        first.focus();
+      }
+    }
+    return (_ctx, _cache) => {
+      return openBlock(), createBlock(unref(Drawer), mergeProps(_ctx.$attrs, {
+        open: open.value,
+        placement: placement.value,
+        width: placement.value === "bottom" ? void 0 : `min(${SIZES[__props.size]}, 100vw)`,
+        height: placement.value === "bottom" ? "auto" : void 0,
+        closable: false,
+        keyboard: false,
+        autofocus: false,
+        "mask-closable": __props.closeOnBackdrop,
+        "root-class-name": `ary-drawer-ant${placement.value === "bottom" ? " sheet" : ""}`,
+        onClose: _cache[1] || (_cache[1] = ($event) => open.value = false)
+      }), {
+        default: withCtx(() => [
+          createElementVNode("div", {
+            ref_key: "panel",
+            ref: panel,
+            class: "ary-drawer__panel",
+            role: "dialog",
+            "aria-modal": open.value || void 0,
+            "aria-labelledby": `${id}-title`,
+            "aria-describedby": __props.description ? `${id}-description` : void 0,
+            tabindex: "-1",
+            onKeydown
+          }, [
+            createElementVNode("div", _hoisted_2, [
+              createElementVNode("div", _hoisted_3, [
+                createElementVNode("h2", {
+                  id: `${id}-title`
+                }, toDisplayString(__props.title), 9, _hoisted_4),
+                __props.description ? (openBlock(), createElementBlock("p", {
+                  key: 0,
+                  id: `${id}-description`,
+                  class: "ary-dialog__description"
+                }, toDisplayString(__props.description), 9, _hoisted_5)) : createCommentVNode("", true)
+              ]),
+              renderSlot(_ctx.$slots, "extra"),
+              createVNode(_sfc_main$6, {
+                label: unref(labels2).close,
+                icon: unref(IconX),
+                type: "text",
+                size: "small",
+                onClick: _cache[0] || (_cache[0] = ($event) => open.value = false)
+              }, null, 8, ["label", "icon"])
+            ]),
+            createElementVNode("div", _hoisted_6, [
+              renderSlot(_ctx.$slots, "default")
+            ]),
+            _ctx.$slots.footer ? (openBlock(), createElementBlock("div", _hoisted_7, [
+              renderSlot(_ctx.$slots, "footer")
+            ])) : createCommentVNode("", true)
+          ], 40, _hoisted_1)
+        ]),
+        _: 3
+      }, 16, ["open", "placement", "width", "height", "mask-closable", "root-class-name"]);
     };
   }
 });
@@ -665,37 +958,40 @@ export {
   a3 as AppearancePicker,
   _2 as ArythmaticLogo,
   _3 as Banner,
-  _sfc_main$6 as BulkActionBar,
+  _sfc_main$9 as BulkActionBar,
   a4 as CardGrid,
-  _sfc_main$4 as DataTable,
+  _sfc_main$7 as DataTable,
   b as DistBar,
-  _sfc_main$b as EmptyState,
-  _sfc_main$1 as EntityCard,
-  _sfc_main$5 as ErrorState,
-  _sfc_main$8 as FilterBar,
-  _sfc_main$7 as FilterChip,
+  _sfc_main as Drawer,
+  _sfc_main$e as EmptyState,
+  _sfc_main$4 as EntityCard,
+  _sfc_main$8 as ErrorState,
+  _sfc_main$2 as Field,
+  _sfc_main$b as FilterBar,
+  _sfc_main$a as FilterChip,
   G as GLASS_DEFAULTS,
   a as GLASS_SELECTOR,
-  _sfc_main$3 as IconButton,
+  _sfc_main$6 as IconButton,
   M as MODES,
   d as MoneyCell,
   e as PageHeader,
-  _sfc_main$d as PersonAvatar,
-  _sfc_main as PersonCell,
+  _sfc_main$g as PersonAvatar,
+  _sfc_main$3 as PersonCell,
   f as ProgressCell,
   g as RelativeTime,
-  _sfc_main$2 as RowActionsMenu,
+  _sfc_main$5 as RowActionsMenu,
   S as STYLES,
+  _sfc_main$1 as SelectField,
   h2 as SkeletonCards,
   i as SkeletonList,
-  _sfc_main$a as SkeletonTable,
+  _sfc_main$d as SkeletonTable,
   k as SkeletonText,
   l as Spinner,
   m as StatCards,
-  _sfc_main$c as StatusPill,
+  _sfc_main$f as StatusPill,
   o as StatusTabs,
   T as TOAST_LIMIT,
-  _sfc_main$9 as ThemeProvider,
+  _sfc_main$c as ThemeProvider,
   p as ToastHost,
   a2 as accentTokens,
   actionsColumn,
