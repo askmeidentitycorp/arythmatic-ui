@@ -72,10 +72,31 @@
   /* A filled destructive button, with white text; the layer behind drawers and dialogs. The same in light and dark. */
   --danger-fill: #c93136; --danger-fill-2: #ae262b; --on-danger: #fff;
   --scrim: rgba(10, 9, 8, .5);
+  /* Keyboard focus: 3:1 or more against every surface (WCAG 2.2, 1.4.11). The amber alone is under 2:1 on white. */
+  --focus-ring: #8a5a00;
+  --focus-ring-width: 2px;
+
+  /* ---- Scales: the same in every look. Use these, never a px literal. ---- */
+  /* Spacing, on a 4 px grid */
+  --space-0: 0px; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-7: 32px; --space-8: 40px; --space-9: 48px; --space-10: 64px;
+  /* Type: 8 sizes replace the 15 in use; line heights to match */
+  --text-xs: 12px; --text-sm: 13px; --text-md: 14px; --text-lg: 16px; --text-xl: 20px; --text-2xl: 24px; --text-3xl: 32px; --text-4xl: 44px;
+  --leading-tight: 1.2; --leading-normal: 1.5;
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+  /* Layers, in Ant Design's order so library and Ant overlays stack the same way */
+  --z-raised: 1; --z-sticky: 20; --z-header: 30; --z-drawer: 1000; --z-modal: 1000; --z-dropdown: 1050;
+  --z-tooltip: 1070; --z-toast: 1080;
+  /* Motion */
+  --dur-fast: 120ms; --dur-base: 200ms; --dur-slow: 320ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1); --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  /* Breakpoints, for reference in JS (CSS media queries can't read variables): phone < 640, tablet < 1024 */
+  --bp-sm: 640px; --bp-md: 1024px; --bp-lg: 1280px;
 }
 
 /* ---- Normal · dark — warm brown-black, amber accent ---- */
 :root[data-mode="dark"] {
+  --focus-ring: #ffc53d; /* amber reads at 3:1+ on every dark surface */
   --danger: #ff6b70; /* the light red is 4.3:1 on dark panels */
   --placeholder: #a39a8b;
   --bg: #171513;
